@@ -981,6 +981,7 @@
         <p class="title-kicker">Faculty of Arts · Department of English &amp; Humanities Archive</p>
         <h1>University Course Library &amp; Exam Companion</h1>
         <p class="lede">All six college textbooks organized side by side. Open any volume for a complete, self-sufficient study guide and an interactive exam bank drawn directly from your course packs and model examinations.</p>
+        <p>ذاكر يعلق</p>
       </div>
       <div class="band-actions">
         <button type="button" id="btn-home-nav" class="band-btn hidden" onclick="goHome()">
@@ -2382,6 +2383,8 @@
         .replace(/'/g, `&#39;`);
     }
 
+const STORAGE_KEY = 'faculty_of_arts_library_progress_v1';
+
     function persistState() {
       const payload = {
         studiedChapters: appState.studiedChapters,
@@ -2389,6 +2392,9 @@
         revealedModel: appState.revealedModel,
         clozeAnswers: appState.clozeAnswers
       };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         window.notebookAppApi.setAppState(payload).catch(function() {});
       }
@@ -3162,18 +3168,21 @@
     // INITIALIZATION & SHIM STATE RESTORATION
     // =========================================================================
     async function initApp() {
+      let saved = null;
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (Array.isArray(saved.studiedChapters)) appState.studiedChapters = saved.studiedChapters;
-            if (saved.mcqAnswers && typeof saved.mcqAnswers === `object`) appState.mcqAnswers = saved.mcqAnswers;
-            if (Array.isArray(saved.revealedModel)) appState.revealedModel = saved.revealedModel;
-            if (saved.clozeAnswers && typeof saved.clozeAnswers === `object`) appState.clozeAnswers = saved.clozeAnswers;
-          }
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          saved = JSON.parse(localRaw);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          saved = await window.notebookAppApi.getAppState();
         }
-      } catch (e) {
-        // Proceed gracefully with default empty state
+      } catch (e) {}
+
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.studiedChapters)) appState.studiedChapters = saved.studiedChapters;
+        if (saved.mcqAnswers && typeof saved.mcqAnswers === `object`) appState.mcqAnswers = saved.mcqAnswers;
+        if (Array.isArray(saved.revealedModel)) appState.revealedModel = saved.revealedModel;
+        if (saved.clozeAnswers && typeof saved.clozeAnswers === `object`) appState.clozeAnswers = saved.clozeAnswers;
       }
 
       renderApp();
