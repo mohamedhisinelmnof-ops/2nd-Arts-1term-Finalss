@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="sonnet">
+<title>THE CHASSIS CURTAIN — An Antique Theatre Companion to Juno and the Paycock</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Strict 5-Color Antique Theatre Palette */
+  --espresso: #3E2723;
+  --walnut: #5D4037;
+  --beige: #D7C4A3;
+  --parchment: #EDE0C8;
+  --offwhite: #F8F4EC;
+
+  /* Semantic & Surface Tokens mapped strictly to the 5 colors */
+  --background: var(--parchment);
+  --surface-container-low: var(--offwhite);
+  --surface-container: var(--parchment);
+  --surface-container-high: var(--beige);
+  --on-surface: var(--espresso);
+  --on-surface-variant: var(--walnut);
+  --outline: var(--espresso);
+  --outline-variant: var(--walnut);
+  --primary: var(--espresso);
+  --on-primary: var(--offwhite);
+  --primary-container: var(--beige);
+  --on-primary-container: var(--espresso);
+  --secondary: var(--walnut);
+  --tertiary: var(--beige);
+  --error: var(--walnut);
+  --on-error: var(--offwhite);
+  --positive: var(--espresso);
+  --warning: var(--walnut);
+  --focus: var(--espresso);
+
+  /* Translucent effects derived solely from Espresso & Walnut */
+  --paper-vignette: inset 0 0 90px rgb(62 39 35 / 0.16);
+  --paper-grain-line: rgb(62 39 35 / 0.04);
+  --rule-hairline: 1px solid rgb(93 64 55 / 0.42);
+  --rule-double: 2px solid var(--outline);
+  --soft-wash: rgb(215 196 163 / 0.38);
+
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-headline: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-label: 'Playfair Display', Georgia, serif;
+  --font-arabic: 'Amiri', Georgia, serif;
+
+  /* Type Scale (Narrative with stepped Cormorant body) */
+  --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.1rem);
+  --headline-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.35rem);
+  --subhead-size: clamp(1.22rem, 1.05rem + 0.55vw, 1.48rem);
+  --body-size: clamp(1.1rem, 1.02rem + 0.25vw, 1.22rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Radii */
+  --rounded: 0px;
+  --rounded-sm: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 500;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 28px, var(--paper-grain-line) 28px, var(--paper-grain-line) 29px),
+    radial-gradient(circle at 50% 0%, var(--offwhite), var(--parchment) 72%, var(--beige) 100%);
+  box-shadow: var(--paper-vignette);
+  min-height: 100vh;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+
+/* Focus Ring */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Page Container */
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Double-Bordered Playbill Framing */
+.playbill-frame {
+  background-color: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  outline: 1px solid var(--outline);
+  outline-offset: -6px;
+  padding: var(--space-xl);
+}
+.double-card {
+  background-color: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  outline: 1px solid var(--outline-variant);
+  outline-offset: -5px;
+  padding: var(--space-lg);
+}
+.double-card-tinted {
+  background-color: var(--surface-container);
+  border: 1.5px solid var(--outline);
+  outline: 1px solid var(--outline);
+  outline-offset: -5px;
+  padding: var(--space-lg);
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--on-surface);
+  margin: 0;
+  font-weight: 700;
+}
+h1 {
+  font-size: var(--display-size);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-size: var(--headline-size);
+  line-height: 1.15;
+}
+h3 {
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+}
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 68ch;
+}
+p:last-child { margin-bottom: 0; }
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--on-surface-variant);
+}
+.ar-text {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+}
+
+/* Masthead */
+.masthead {
+  text-align: center;
+  position: relative;
+}
+.masthead-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.masthead-rule {
+  height: 1px;
+  flex: 1;
+  max-width: 160px;
+  background-color: var(--outline);
+}
+.masthead-ar {
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  color: var(--walnut);
+  margin-top: var(--space-xs);
+  display: inline-block;
+}
+.masthead-subtitle {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  color: var(--on-surface-variant);
+  margin: var(--space-sm) auto var(--space-lg);
+  max-width: 60ch;
+}
+.ledger-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+  margin-top: var(--space-md);
+}
+.ledger-cell {
+  padding: var(--space-md) var(--space-sm);
+  border-right: var(--rule-hairline);
+  text-align: center;
+}
+.ledger-cell:last-child { border-right: none; }
+.ledger-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  display: block;
+  line-height: 1.1;
+}
+.ledger-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+  display: block;
+}
+
+/* Epigraph */
+.masthead-epigraph {
+  margin: var(--space-lg) auto 0;
+  padding-top: var(--space-md);
+  border-top: var(--rule-hairline);
+  max-width: 58ch;
+  font-style: italic;
+  color: var(--on-surface-variant);
+}
+
+/* Playbill Navigation Tabs */
+.playbill-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--surface-container-low);
+  border-top: 2px solid var(--outline);
+  border-bottom: 2px solid var(--outline);
+}
+.nav-tab {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  background-color: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.nav-tab:hover {
+  background-color: var(--surface-container-high);
+}
+.nav-tab.is-active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.nav-tab .ar-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Section Headers */
+.study-section {
+  display: block;
+}
+.study-section.is-hidden {
+  display: none;
+}
+.section-head {
+  border-bottom: 2px solid var(--outline);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+.section-head-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.section-ar {
+  font-size: 1.25rem;
+  color: var(--on-surface-variant);
+}
+
+/* Drop Cap for Opening Paragraph */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.35em;
+  line-height: 0.85;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--on-surface);
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1.5px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--walnut);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Badges / Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.tag-spotlight {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Verse / Pull Quote Block */
+.quote-block {
+  border-left: 3px solid var(--outline);
+  background-color: var(--soft-wash);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-md) 0;
+  font-style: italic;
+  font-size: 1.16rem;
+  color: var(--on-surface);
+}
+.quote-attribution {
+  display: block;
+  margin-top: var(--space-xs);
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* Adaptive Card Grids */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Context Overview Two-Column Asymmetric Layout */
+.context-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fact-list li {
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-hairline);
+}
+.fact-list li:last-child { border-bottom: none; }
+.fact-term {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--on-surface-variant);
+  display: block;
+}
+
+/* Accordions */
+.accordion-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+.accordion-item {
+  background-color: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  outline: 1px solid var(--outline-variant);
+  outline-offset: -5px;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.accordion-trigger:hover {
+  background-color: var(--soft-wash);
+}
+.accordion-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.accordion-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+.accordion-trigger[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-panel {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: var(--rule-hairline);
+}
+.accordion-panel[hidden] {
+  display: none;
+}
+
+.act-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+.sub-heading {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  border-bottom: var(--rule-hairline);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+/* Character & Symbol Cards */
+.char-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.char-card.is-hidden { display: none; }
+.char-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  border-bottom: var(--rule-hairline);
+  padding-bottom: var(--space-sm);
+}
+.char-role {
+  font-style: italic;
+  color: var(--on-surface-variant);
+  font-size: 1rem;
+}
+
+/* MCQ Arena */
+.mcq-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  border: 1.5px solid var(--outline);
+  background-color: var(--surface-container-low);
+  margin-bottom: var(--space-lg);
+}
+.mcq-stat {
+  padding: var(--space-md);
+  border-right: var(--rule-hairline);
+  text-align: center;
+}
+.mcq-stat:last-child { border-right: none; }
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.mcq-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+.mcq-card.is-hidden { display: none; }
+.mcq-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.mcq-question-text {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: var(--space-md);
+}
+.mcq-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+.mcq-option {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 1.06rem;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.mcq-option:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.mcq-option:disabled {
+  cursor: default;
+}
+.mcq-letter {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.mcq-option.is-correct {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.mcq-option.is-correct .mcq-letter {
+  border-color: var(--on-primary);
+}
+.mcq-option.is-wrong {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  border-style: dashed;
+  border-width: 2px;
+}
+.mcq-explanation {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-left: 3px solid var(--outline);
+  background-color: var(--surface-container);
+}
+.mcq-explanation[hidden] { display: none; }
+.mcq-status-line {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Themes Vault */
+.essay-card {
+  background-color: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  outline: 1px solid var(--outline);
+  outline-offset: -6px;
+  padding: var(--space-xl);
+}
+.outline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.outline-box {
+  border-top: 2px solid var(--outline);
+  padding-top: var(--space-sm);
+}
+.outline-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.outline-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Quotation Lab */
+.template-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1.5px solid var(--outline);
+  background-color: var(--surface-container-low);
+  margin-bottom: var(--space-lg);
+}
+.template-step {
+  padding: var(--space-sm);
+  border-right: var(--rule-hairline);
+  text-align: center;
+}
+.template-step:last-child { border-right: none; }
+.template-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  display: block;
+}
+.template-name {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.seven-step-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-md);
+}
+.seven-step-table th,
+.seven-step-table td {
+  border-bottom: var(--rule-hairline);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  vertical-align: top;
+}
+.seven-step-table th {
+  width: 24%;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  background-color: var(--soft-wash);
+}
+
+/* Mind Maps */
+.mindmap-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.svg-frame {
+  border: 1.5px solid var(--outline);
+  background-color: var(--surface-container-low);
+  padding: var(--space-sm);
+  min-height: 360px;
+}
+.mindmap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-node {
+  cursor: pointer;
+}
+.svg-node-box {
+  fill: var(--surface-container-low);
+  stroke: var(--outline);
+  stroke-width: 1.8;
+  transition: fill var(--dur-short) var(--ease-out);
+}
+.svg-node-box-center {
+  fill: var(--primary);
+  stroke: var(--outline);
+  stroke-width: 2;
+}
+.svg-node-box-inner {
+  fill: none;
+  stroke: var(--outline-variant);
+  stroke-width: 0.9;
+}
+.svg-node:hover .svg-node-box,
+.svg-node.is-selected .svg-node-box {
+  fill: var(--surface-container-high);
+  stroke-width: 2.6;
+}
+.svg-edge {
+  stroke: var(--outline-variant);
+  stroke-width: 1.6;
+  fill: none;
+}
+.svg-edge-bold {
+  stroke: var(--outline);
+  stroke-width: 2.1;
+  fill: none;
+}
+.svg-edge-dashed {
+  stroke: var(--outline-variant);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  fill: none;
+}
+.svg-edge.is-highlighted {
+  stroke: var(--outline);
+  stroke-width: 2.8;
+}
+.svg-label-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--on-surface);
+}
+.svg-label-center {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--on-primary);
+}
+.svg-label-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--on-surface-variant);
+}
+.svg-label-center-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--beige);
+}
+.svg-edge-label-bg {
+  fill: var(--offwhite);
+  stroke: var(--outline-variant);
+  stroke-width: 0.8;
+}
+.svg-edge-label {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--on-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.svg-arrow {
+  fill: var(--outline);
+}
+
+/* Footer */
+.playbill-footer {
+  border-top: 2px solid var(--outline);
+  padding: var(--space-lg) 0 var(--space-xl);
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: 0.98rem;
+}
+
+/* Reveal Animation */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .context-layout,
+  .mindmap-layout {
+    grid-template-columns: 1fr;
+  }
+  .template-strip {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .ledger-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ledger-cell:nth-child(2) { border-right: none; }
+  .ledger-cell:nth-child(1),
+  .ledger-cell:nth-child(2) { border-bottom: var(--rule-hairline); }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-sm);
+  }
+  .playbill-frame,
+  .double-card,
+  .double-card-tinted,
+  .essay-card {
+    padding: var(--space-md);
+  }
+  .mcq-dashboard {
+    grid-template-columns: 1fr;
+  }
+  .mcq-stat {
+    border-right: none;
+    border-bottom: var(--rule-hairline);
+  }
+  .mcq-stat:last-child { border-bottom: none; }
+  .seven-step-table th,
+  .seven-step-table td {
+    display: block;
+    width: 100%;
+  }
+  .seven-step-table th {
+    border-bottom: none;
+    padding-bottom: var(--space-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="playbill-frame masthead">
+      <div class="masthead-ornament">
+        <span class="masthead-rule" aria-hidden="true"></span>
+        <span class="kicker">Abbey Theatre Playbill · Drama Final Exam Edition</span>
+        <span class="masthead-rule" aria-hidden="true"></span>
+      </div>
+
+      <h1>THE CHASSIS CURTAIN</h1>
+      <div class="ar-text masthead-ar" lang="ar" dir="rtl">ستارة الفوضى</div>
+      <p class="masthead-subtitle">
+        An Antique Theatre Companion to Sean O’Casey’s <strong>Juno and the Paycock</strong> (1924)
+      </p>
+
+      <div class="ledger-strip" aria-label="Playbill Summary Metrics">
+        <div class="ledger-cell">
+          <span class="ledger-value">1922</span>
+          <span class="ledger-label">Dublin Tenements</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-value">III Acts</span>
+          <span class="ledger-label">Tragicomedy</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-value" id="masthead-quiz-score">0 / 15</span>
+          <span class="ledger-label">MCQ Exam Score</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-value">2 + 8</span>
+          <span class="ledger-label">Essays &amp; Themes</span>
+        </div>
+      </div>
+
+      <p class="masthead-epigraph">
+        “I’m telling you… Joxer… th’ whole worl’s… in a terr… ible state o’ …chassis!”
+      </p>
+    </header>
+
+    <!-- PLAYBILL SECTION TABS -->
+    <nav class="playbill-nav" aria-label="Study Sections">
+      <button type="button" class="nav-tab is-active" data-tab="all" onclick="switchTab('all', this)">
+        <span>Full Playbill</span>
+        <span class="ar-text" lang="ar" dir="rtl">الكل</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="play" onclick="switchTab('play', this)">
+        <span>I. Complete Play</span>
+        <span class="ar-text" lang="ar" dir="rtl">الشرح الكامل</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="mcq" onclick="switchTab('mcq', this)">
+        <span>II. MCQ Arena (15)</span>
+        <span class="ar-text" lang="ar" dir="rtl">بنك الأسئلة</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="themes" onclick="switchTab('themes', this)">
+        <span>III. Themes Vault</span>
+        <span class="ar-text" lang="ar" dir="rtl">شرح كل ثيم</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="quotes" onclick="switchTab('quotes', this)">
+        <span>IV. Quotation Lab</span>
+        <span class="ar-text" lang="ar" dir="rtl">الاقتباسات</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="maps" onclick="switchTab('maps', this)">
+        <span>V. Mind Maps</span>
+        <span class="ar-text" lang="ar" dir="rtl">الخرائط الذهنية</span>
+      </button>
+    </nav>
+
+    <!-- SECTION I: COMPLETE PLAY EXPLANATION -->
+    <section id="section-play" class="study-section" data-section="play">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="kicker">Act I · Historical Context, Acts, Dramatis Personae &amp; Symbols</span>
+          <h2>I. Complete Play Explanation</h2>
+        </div>
+        <span class="ar-text section-ar" lang="ar" dir="rtl">الشرح الكامل للمسرحية</span>
+      </div>
+
+      <!-- Background & Genre -->
+      <div class="context-layout reveal-item">
+        <article class="double-card">
+          <h3 class="sub-heading">Dublin Tenements, Civil War &amp; Tragicomedy</h3>
+          <p class="drop-cap">
+            Premiered at Dublin’s Abbey Theatre on March 3, 1924, <em>Juno and the Paycock</em> is the second play of Sean O’Casey’s celebrated “Dublin trilogy,” standing alongside <em>The Shadow of a Gunman</em> (1923) and <em>The Plough and the Stars</em> (1926). Drawing directly on O’Casey’s firsthand experience of slum tenements and workers’ suffering during the 1913 Dublin Lockout, the drama unfolds in a cramped two-room apartment in 1922 during the Irish Civil War.
+          </p>
+          <p>
+            After the 1916 Easter Rising and the Anglo-Irish guerrilla war (1919–1921), the 1921 peace treaty with Britain granted self-government to 16 of 22 Irish counties, splitting former comrades into Free State supporters (“Staters”) and uncompromising Republicans (“Diehards” or “Irregulars”). Against this factional bloodshed, O’Casey fashions a groundbreaking <strong>tragicomedy</strong>: blustering comedy, malapropisms, and vivid idiomatic Dublin speech (“chiselurs”, “chassis”, “braces”) collide directly with poverty, betrayal, and violent death.
+          </p>
+        </article>
+
+        <aside class="double-card-tinted">
+          <h3 class="sub-heading">Playwright &amp; Historical Dossier</h3>
+          <ul class="fact-list">
+            <li>
+              <span class="fact-term">Playwright</span>
+              Sean O’Casey (John Casey, 1880–1964), self-educated Dublin Protestant labourer active with Jim Larkin’s union movement and the Irish Citizen Army.
+            </li>
+            <li>
+              <span class="fact-term">Abbey Milestone</span>
+              An immediate triumph in March 1924; the first play in Abbey Theatre history to run for a second week (later adapted to film by Alfred Hitchcock in 1930).
+            </li>
+            <li>
+              <span class="fact-term">Tragicomic Method</span>
+              Ironic juxtaposition of slapstick routines (Boyle and Joxer) with tenement hunger, Robbie Tancred’s funeral, and Johnny’s execution.
+            </li>
+            <li>
+              <span class="fact-term">Setting</span>
+              A two-room Dublin slum apartment beneath a picture of the Virgin Mary and a red votive candle.
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Act-by-Act Accordion -->
+      <div style="margin-top: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3>Act-by-Act Summary &amp; Critical Analysis</h3>
+          <div class="btn-group">
+            <button type="button" class="btn" onclick="toggleAllActs(true)">Expand All Acts</button>
+            <button type="button" class="btn" onclick="toggleAllActs(false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="accordion-stack" id="acts-accordion">
+          <!-- ACT I -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="act-1-panel" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">
+                <span class="kicker">Opening Movement · Poverty, Avoidance &amp; The Legacy</span>
+                <strong>Act I — Tenement Hardship &amp; Charlie Bentham’s Will</strong>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="act-1-panel" class="accordion-panel">
+              <div class="act-columns">
+                <div>
+                  <h4 class="sub-heading">Plot Summary</h4>
+                  <p>
+                    In the sparsely furnished Boyle tenement, Juno and her striking daughter Mary read a newspaper account of the murder of neighbour Mrs. Tancred’s son (shot seven times). Injured veteran Johnny, fearful and pale, snaps at them to stop reading about “butcherin’.” Juno complains that her husband, “Captain” Jack Boyle, is out drinking with Joxer Daly while she works to keep the home afloat.
+                  </p>
+                  <p>
+                    Jerry Devine brings word that Father Farrell has secured Boyle a labouring job at Rathmines. When Boyle and Joxer sneak in for tea, Juno’s arrival forces Joxer to scramble out the window. Boyle denies seeing Joxer and invents sudden “pains in me legs” to evade putting on his moleskin trousers. Later, Mary introduces her refined fiancé, schoolteacher Charlie Bentham, who reads the will of Boyle’s late cousin William Ellison of Santry (dated 6th February 1922), announcing Boyle will inherit £1,500–£2,000. Overjoyed, Boyle vows he is “done with Joxer” and serenades Juno as a “new man.”
+                  </p>
+                </div>
+                <div>
+                  <h4 class="sub-heading">Critical Analysis</h4>
+                  <p>
+                    O’Casey constructs a “slice of life” anchored by stark contrast: Boyle’s selfish fabrication (forgetting his family’s hunger, ignoring Mary’s cry when Jerry grabs her) versus Juno’s grounded endurance. Comedy abounds—coal and sewing-machine vendors, Joxer’s rooftop escape, and mock-philosophical talk of “What is the stars?”—yet tragedy hums underneath in Johnny’s limp, lost arm, and panic at every knock on the door.
+                  </p>
+                  <p>
+                    The Act also introduces dehumanizing animal language tied to poverty (peacock, “mulin”, “huntress”), Mary’s fragile escape through books and union principles, and Dublin dialect alongside comic malapropisms like “Antanarctic Ocean.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACT II -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="act-2-panel" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">
+                <span class="kicker">Two Days Later · Credit Illusion &amp; Civil War Shadow</span>
+                <strong>Act II — Gaudy Furniture, Theosophy &amp; The Funeral Procession</strong>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="act-2-panel" class="accordion-panel" hidden>
+              <div class="act-columns">
+                <div>
+                  <h4 class="sub-heading">Plot Summary</h4>
+                  <p>
+                    Two days later, the apartment overflows with garish upholstered furniture, cheap pictures, artificial flowers, and paper chains bought on credit. Joxer brings money raised by neighbour Mrs. Maisie Madigan, who pawned blankets and a table, and Boyle suddenly defends Father Farrell. Juno and Mary carry home a gramophone (£1 down, £5 in instalments), though Juno worries about mounting debt.
+                  </p>
+                  <p>
+                    Bentham, now engaged to Mary and training for law, expounds his <strong>Theosophy</strong>—eastern Vedas, the universal “Prawna” (Life-Breath), Yogi, and lingering psychic energy left by violent killings—sending Johnny into terror. Neighbours drink whiskey, sing, and applaud Boyle’s poem until Mrs. Tancred’s funeral procession passes outside. Needle Nugent rebukes them for playing music during a funeral (while Mrs. Madigan accuses Nugent of supporting both factions). Left alone when everyone goes downstairs, Johnny is confronted by a Republican Mobilizer demanding he attend a Battalion Staff inquiry into Robbie Tancred’s death; Johnny refuses, crying he has “done enough for Ireland.”
+                  </p>
+                </div>
+                <div>
+                  <h4 class="sub-heading">Critical Analysis</h4>
+                  <p>
+                    Act II exposes how the mere rumour of money transforms social respectability: neighbours rush to lend, Boyle postures about falling “Consols” and San Francisco “Yogi,” and the dehumanizing animal metaphors vanish beneath gaudy consumption. Yet the celebration rings hollow—especially when Mrs. Tancred’s grief intrudes on the gramophone revelry.
+                  </p>
+                  <p>
+                    Juno initially excuses Robbie’s death because Mrs. Tancred let Diehards into the house—a failure of empathy she will bitterly repent in Act III. Meanwhile, the Mobilizer’s appearance tightens the tragic net around Johnny’s guilty secret.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACT III -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="act-3-panel" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">
+                <span class="kicker">Two Months Later (November) · Collapse &amp; Moral Awakening</span>
+                <strong>Act III — Ruin, Abandonment, Execution &amp; “State o’ Chassis”</strong>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="act-3-panel" class="accordion-panel" hidden>
+              <div class="act-columns">
+                <div>
+                  <h4 class="sub-heading">Plot Summary</h4>
+                  <p>
+                    Two months later, the votive candle glows deeply red and Bentham has fled to England without an address. While Juno takes an unwell Mary to the doctor, Needle Nugent informs Joxer that the solicitor declared the will a “washout”: Bentham ambiguously wrote “first and second cousins,” letting hundreds claim shares while lawyers consume the estate. Nugent repossesses Boyle’s unpaid suit from his bedside; Joxer pockets Juno’s bottle of stout and blames Nugent.
+                  </p>
+                  <p>
+                    Juno reveals Mary is pregnant. Boyle rages about gossip and blames Mary’s reading; Johnny wants her driven out; Juno declares, “If Mary goes, I’ll go with her,” forcing Boyle to confess the legacy is worthless. Furniture men empty the flat. Jerry Devine returns professing love, only to retreat in horror upon hearing of Mary’s pregnancy. The votive candle goes out; armed Irregulars drag Johnny away for betraying Robbie Tancred, and police soon report a bullet-riddled body identified as Johnny. Juno spares Mary the morgue, echoes Mrs. Tancred’s prayer for “hearts o’ flesh,” and leaves Boyle to raise the baby with Mary (“it’ll have two mothers”). Drunk and oblivious, Boyle and Joxer stagger into the bare room, where Boyle murmurs the play’s closing line on the world’s “state o’ chassis.”
+                  </p>
+                </div>
+                <div>
+                  <h4 class="sub-heading">Critical Analysis</h4>
+                  <p>
+                    O’Casey’s stagecraft peaks visually: stripping the credit-bought furniture leaves a stark, empty room mirroring Ireland’s civil devastation and the family’s ruin. As Heinz Kosok and Ronald Ayling observe, Juno undergoes a profound spiritual evolution—rising from narrow family egotism to universal maternal compassion, echoing Ibsen’s <em>A Doll’s House</em> by walking out to build an independent “society of women.”
+                  </p>
+                  <p>
+                    Even amid bleak tragedy, dark farce persists in Joxer’s agile hypocrisy (quoting Robert Burns on “man’s inhumanity to man” after stealing stout) and Boyle’s final retreat into drunken heroic delusion.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dramatis Personae -->
+      <div style="margin-top: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <h3>Dramatis Personae — All 10 Essential Characters</h3>
+          <div class="btn-group" role="group" aria-label="Filter Characters">
+            <button type="button" class="btn btn-primary" data-char-filter="all" onclick="filterCharacters('all', this)">All (10)</button>
+            <button type="button" class="btn" data-char-filter="family" onclick="filterCharacters('family', this)">Boyle Household (4)</button>
+            <button type="button" class="btn" data-char-filter="suitors" onclick="filterCharacters('suitors', this)">Suitors &amp; Cronies (3)</button>
+            <button type="button" class="btn" data-char-filter="neighbours" onclick="filterCharacters('neighbours', this)">Tenement Neighbours (3)</button>
+          </div>
+        </div>
+
+        <div class="card-grid-2" id="character-grid">
+          <article class="double-card char-card" data-group="family">
+            <div class="char-header">
+              <div>
+                <h4>Juno Boyle</h4>
+                <span class="char-role">The Pragmatic Mother &amp; Breadwinner</span>
+              </div>
+              <span class="tag">Household</span>
+            </div>
+            <p>Named for June milestones (born, christened, married, and bore Johnny in June), she echoes the Roman goddess Juno (whose chariot is drawn by peacocks), Deirdre of the Sorrows, Cathleen ni Houlihan, and the Virgin Mary. The sole family realist and worker, she evolves from protective family egotism into universal compassion, leaving Jack to help Mary raise her child.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="family">
+            <div class="char-header">
+              <div>
+                <h4>“Captain” Jack Boyle</h4>
+                <span class="char-role">The “Paycock” · Deluded Patriarch</span>
+              </div>
+              <span class="tag">Household</span>
+            </div>
+            <p>Nicknamed “paycock” for strutting uselessly at his wife’s expense. Having been aboard a ship only once, he invents seafaring yarns and convenient leg pains whenever work appears. Self-centered and cowardly, he squanders credit on vanity, shames pregnant Mary, and ends drunk in an empty room, oblivious to Johnny’s murder.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="family">
+            <div class="char-header">
+              <div>
+                <h4>Johnny Boyle</h4>
+                <span class="char-role">Haunted Republican Veteran</span>
+              </div>
+              <span class="tag">Household</span>
+            </div>
+            <p>Shot in the hip during the 1916 Easter Rising and maimed when his arm was blown off in O’Connell Street—a “hobbling emblem of the crippled nation.” Terrified by guilt, he betrayed his comrade Robbie Tancred to the Free Staters, lacks compassion for Mary, and is executed by Republicans in Act III.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="family">
+            <div class="char-header">
+              <div>
+                <h4>Mary Boyle</h4>
+                <span class="char-role">22-Year-Old Striker &amp; Immature Idealist</span>
+              </div>
+              <span class="tag">Household</span>
+            </div>
+            <p>On strike for a dismissed colleague (“a principle’s a principle”), she reads Ibsen and polishes her speech to escape the slums, yet fusses over ribbons while broke. Seduced and abandoned while pregnant by Bentham—and shunned by Boyle, Johnny, and Jerry—she ultimately finds strength beside Juno.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="suitors">
+            <div class="char-header">
+              <div>
+                <h4>“Joxer” Daly</h4>
+                <span class="char-role">Parasitic Drinking Companion</span>
+              </div>
+              <span class="tag">Cronies</span>
+            </div>
+            <p>Boyle’s work-shy “butty” who dodges Juno, flatters whoever stands nearest, and flips sides instantly—denouncing Boyle with Nugent one moment and commiserating with Boyle the next. Source of comic folk tags (“darlin’”) and literary irony when stealing Boyle’s stout.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="suitors">
+            <div class="char-header">
+              <div>
+                <h4>Charlie Bentham</h4>
+                <span class="char-role">Schoolteacher (N.T.) &amp; Shallow Suitor</span>
+              </div>
+              <span class="tag">Suitor</span>
+            </div>
+            <p>Tall, smooth-talking aspirant to law who preaches vague Theosophy (“Prawna” and Yogi). A “man of words, not of action” (paralleling Ibsen’s Rorlund), he bungles Ellison’s will with “first and second cousins,” impregnates Mary, and flees to England.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="suitors">
+            <div class="char-header">
+              <div>
+                <h4>Jerry Devine</h4>
+                <span class="char-role">Union Activist &amp; Former Suitor</span>
+              </div>
+              <span class="tag">Suitor</span>
+            </div>
+            <p>Ambitious trade unionist seeking the secretaryship who tries to win Mary back by securing Boyle a job. Though he preaches lofty slogans (“With Labour, Mary, humanity is above everything”), his ideals collapse the instant he hears she is pregnant.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="neighbours">
+            <div class="char-header">
+              <div>
+                <h4>Mrs. Maisie Madigan</h4>
+                <span class="char-role">Voluble Tenement Neighbour</span>
+              </div>
+              <span class="tag">Neighbour</span>
+            </div>
+            <p>Joxer’s female counterpart—warm, nostalgic, and forward. She pawns blankets and a table to lend Boyle money during his brief “fortune,” yet strips him ruthlessly once the legacy fails (“I’ll pull some o’ th’ gorgeous feathers out o’ your tail!”) and brings police word of Johnny.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="neighbours">
+            <div class="char-header">
+              <div>
+                <h4>“Needle” Nugent</h4>
+                <span class="char-role">Tailor &amp; Opportunistic Creditor</span>
+              </div>
+              <span class="tag">Neighbour</span>
+            </div>
+            <p>Scolds the Boyles for playing the gramophone during Robbie Tancred’s funeral, though Madigan accuses him of backing both Republicans and Free Staters. He verifies the ruined will at the solicitor’s and takes Boyle’s unpaid suit straight from his bedside.</p>
+          </article>
+
+          <article class="double-card char-card" data-group="neighbours">
+            <div class="char-header">
+              <div>
+                <h4>Mrs. Tancred</h4>
+                <span class="char-role">Bereaved Republican Mother</span>
+              </div>
+              <span class="tag">Neighbour</span>
+            </div>
+            <p>Mother of murdered Diehard Robbie Tancred. Mourning her only son in Act II, she voices O’Casey’s moral plea against civil hatred—praying for “hearts o’ flesh” instead of “hearts o’ stone,” words Juno repeats verbatim after Johnny’s death.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Key Symbols -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="margin-bottom: var(--space-md);">Key Dramatic Symbols</h3>
+        <div class="card-grid-2">
+          <div class="double-card-tinted">
+            <span class="kicker">Symbol 01 · Title Metaphor</span>
+            <h4 style="margin-top: var(--space-xs);">The Paycock (Peacock)</h4>
+            <p>Stands for empty pride, vain display, and strutting at another’s expense. Deeply ironic: in Roman mythology, the goddess Juno’s chariot is drawn by peacocks, yet here the “paycock” Jack Boyle drags Juno down.</p>
+          </div>
+          <div class="double-card-tinted">
+            <span class="kicker">Symbol 02 · Stagecraft</span>
+            <h4 style="margin-top: var(--space-xs);">Gaudy Furniture &amp; Its Removal</h4>
+            <p>Credit-bought luxury in Act II embodies false bourgeois hopes built on illusion. When removal men strip the room bare in Act III, the empty stage physically dramatizes family collapse and “chassis.”</p>
+          </div>
+          <div class="double-card-tinted">
+            <span class="kicker">Symbol 03 · Moral Irony</span>
+            <h4 style="margin-top: var(--space-xs);">The Gramophone</h4>
+            <p>Represents escapism, superficial modernity, and reckless debt—and becomes an emblem of callousness when its music blares out while Mrs. Tancred’s murdered son passes the tenement door.</p>
+          </div>
+          <div class="double-card-tinted">
+            <span class="kicker">Symbol 04 · Superstition &amp; Guilt</span>
+            <h4 style="margin-top: var(--space-xs);">The Votive Light (Virgin Mary)</h4>
+            <p>Johnny treats the red floating candle as a magical talisman keeping death at bay. It gleams redder in Act III and extinguishes moments before soldiers drag him to execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: MCQ ARENA -->
+    <section id="section-mcq" class="study-section" data-section="mcq">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="kicker">Act II · Interactive Self-Assessment (15 PDF-Grounded Questions)</span>
+          <h2>II. MCQ Arena</h2>
+        </div>
+        <span class="ar-text section-ar" lang="ar" dir="rtl">بنك الأسئلة التفاعلي</span>
+      </div>
+
+      <div class="mcq-dashboard" aria-label="Quiz Scoreboard">
+        <div class="mcq-stat">
+          <span class="ledger-value" id="mcq-answered">0 / 15</span>
+          <span class="ledger-label">Answered</span>
+        </div>
+        <div class="mcq-stat">
+          <span class="ledger-value" id="mcq-correct">0</span>
+          <span class="ledger-label">Correct</span>
+        </div>
+        <div class="mcq-stat">
+          <span class="ledger-value" id="mcq-accuracy">0%</span>
+          <span class="ledger-label">Accuracy</span>
+        </div>
+        <div class="mcq-stat" style="display:flex; align-items:center; justify-content:center;">
+          <button type="button" class="btn btn-primary" id="retake-quiz-btn" onclick="retakeQuiz(this)">Retake Quiz</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="Quiz Completion Progress">
+        <div class="progress-fill" id="mcq-progress-bar"></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+        <div class="btn-group" role="group" aria-label="Filter Questions">
+          <button type="button" class="btn btn-primary" data-mcq-filter="all" onclick="filterMcq('all', this)">All Questions (15)</button>
+          <button type="button" class="btn" data-mcq-filter="unanswered" onclick="filterMcq('unanswered', this)">Unanswered</button>
+          <button type="button" class="btn" data-mcq-filter="wrong" onclick="filterMcq('wrong', this)">Review Missed</button>
+        </div>
+        <span class="kicker" id="mcq-status-hint">Select an option A–D for instant feedback &amp; PDF explanation</span>
+      </div>
+
+      <div class="mcq-list" id="mcq-container"></div>
+    </section>
+
+    <!-- SECTION III: THEMES VAULT -->
+    <section id="section-themes" class="study-section" data-section="themes">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="kicker">Act III · Essay Outlines &amp; Core Thematic Dossier</span>
+          <h2>III. Themes Vault</h2>
+        </div>
+        <span class="ar-text section-ar" lang="ar" dir="rtl">شرح كل ثيم ونماذج المقالات</span>
+      </div>
+
+      <!-- Priority Exam Essay Themes -->
+      <div style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="tag tag-spotlight">Exam Essay Priority ★</span>
+          <h3>The Two Final Exam Essay Themes (Full Essay Outlines)</h3>
+        </div>
+
+        <div class="accordion-stack">
+          <!-- ESSAY THEME 1: MAN-WOMAN RELATIONSHIP -->
+          <article class="essay-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <span class="tag tag-spotlight">Essay Theme ★ 01</span>
+                <h3 style="margin-top:var(--space-xs);">Man–Woman Relationship (Feminism &amp; Male Cowardice)</h3>
+              </div>
+              <span class="kicker">Juno vs. Boyle · Mary vs. Bentham &amp; Devine</span>
+            </div>
+            <p>
+              As critic John O’Riordan notes, the women in <em>Juno and the Paycock</em> (Juno, Mary, and Mrs. Tancred) “carry the eventual burden of reality,” while the men evade responsibility in talk, drink, and empty slogans—making the play, like Ibsen’s <em>A Doll’s House</em>, a feminist drama “devoid of male heroes.”
+            </p>
+            <div class="outline-grid">
+              <div class="outline-box">
+                <h4 class="sub-heading">1. Introduction &amp; Thesis</h4>
+                <p>Introduce 1922 Dublin tenement life and the sharp gender divide: men boast, drink, and preach abstract ideals, whereas women endure poverty, bear family burdens, and show moral courage.</p>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">2. Juno vs. Captain Boyle</h4>
+                <ul class="outline-list">
+                  <li><strong>Work vs. Idleness:</strong> Juno slaves while Boyle struts “like a paycock” with Joxer, feigning leg pains.</li>
+                  <li><strong>Mythic Irony:</strong> Roman Juno’s chariot is drawn by peacocks, yet Boyle ruins his household.</li>
+                  <li><strong>Crisis Response:</strong> When Mary is pregnant, Boyle fears neighbourhood gossip; Juno chooses love and leaves him, echoing Ibsen’s Nora Helmer.</li>
+                </ul>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">3. Mary vs. Bentham &amp; Devine</h4>
+                <ul class="outline-list">
+                  <li><strong>Charlie Bentham:</strong> A “man of words, not of action” (like Ibsen’s Rorlund) who seduces Mary with superficial polish and Theosophy, bungles the will, and flees to England.</li>
+                  <li><strong>Jerry Devine:</strong> Proclaims “With Labour, Mary, humanity is above everything,” yet immediately deserts her upon learning of her pregnancy.</li>
+                </ul>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">4. Conclusion &amp; Key Quotes</h4>
+                <p>Quote Juno’s clarion declaration of a new “society of women” (Ronald Ayling): <em>“It’ll have what’s far betther—it’ll have two mothers.”</em> Conclude that Irish women rescue themselves through solidarity when ineffectual men fail.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESSAY THEME 2: SON-PARENTS RELATIONSHIP -->
+          <article class="essay-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <span class="tag tag-spotlight">Essay Theme ★ 02</span>
+                <h3 style="margin-top:var(--space-xs);">Son–Parents Relationship (Idealism, Neglect &amp; Parallel Grief)</h3>
+              </div>
+              <span class="kicker">Juno/Boyle &amp; Johnny · Mrs. Tancred · Juno &amp; Mary</span>
+            </div>
+            <p>
+              Modeled partly on Ibsen’s <em>The Wild Duck</em> (realistic parents vs. idealistic youth) yet centered on the mother, O’Casey’s tenement tragedy explores what critic Declan Kiberd identifies as the “all-powerful Irish mother” acting as both wife and “surrogate father” in the space vacated by an incompetent husband.
+            </p>
+            <div class="outline-grid">
+              <div class="outline-box">
+                <h4 class="sub-heading">1. Introduction &amp; Thesis</h4>
+                <p>Frame the generational clash between pragmatic maternal survival and fragile youthful idealism in a war-torn slum, contrasting Jack’s paternal neglect with Juno’s fierce devotion and ultimate spiritual growth.</p>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">2. Juno &amp; Boyle vs. Johnny</h4>
+                <ul class="outline-list">
+                  <li><strong>Absent Father:</strong> Boyle hates being asked to help Johnny and leaves the invalid alone in fear.</li>
+                  <li><strong>Pragmatism vs. Slogans:</strong> Against Johnny’s “a principle’s a principle,” Juno retorts: <em>“You lost your best principle, me boy, when you lost your arm.”</em></li>
+                  <li><strong>Self-Inflicted Ruin:</strong> Unlike Ibsen’s sons, Johnny chose war against his mother’s wishes and betrayed Robbie Tancred.</li>
+                </ul>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">3. Parallel Grief &amp; Generational Healing</h4>
+                <ul class="outline-list">
+                  <li><strong>Mrs. Tancred’s Mirror:</strong> Juno once judged Mrs. Tancred for harbouring Diehards; after Johnny’s murder, she repents (“only a poor dead son!”) and repeats Tancred’s prayer.</li>
+                  <li><strong>Mother &amp; Daughter:</strong> Mary’s “Oh, mother, me poor, darlin’ mother” heals their divide; Juno loses a son yet “finds a daughter” (Ayling) and faces the morgue alone to protect Mary.</li>
+                </ul>
+              </div>
+              <div class="outline-box">
+                <h4 class="sub-heading">4. Conclusion &amp; Key Quotes</h4>
+                <p>End with Juno’s universal maternal plea: <em>“Sacred Heart o’ Jesus, take away our hearts o’ stone, and give us hearts o’ flesh!”</em>—proving that parental love, stripped of partisan hatred, is O’Casey’s sole antidote to civil strife.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Remaining Themes Grid -->
+      <h3 style="margin-bottom: var(--space-md);">All Other Core Themes from the Play</h3>
+      <div class="card-grid-2">
+        <article class="double-card">
+          <h4>1. Poverty &amp; Dehumanization</h4>
+          <p>Poverty shapes every choice: Juno guards tea and coal from Joxer, Jerry measures marriage by salary, and Bentham abandons a penniless bride. In Act I, animal imagery (“paycock,” “mulin,” “huntress,” “gobbling”) shows how slum deprivation brutalizes people—imagery that disappears during Act II’s fleeting illusion of wealth.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>2. Truth vs. Illusion</h4>
+          <p>Boyle inhabits constant fantasy (invented sea voyages, fake leg pains, stock-exchange swagger, and drunken battlefield memories at the curtain). Mary seeks escape through books, ribbons, and Bentham’s gentility. Only Juno confronts harsh reality—reminding Mary that principles cannot settle debts at oul’ Murphy’s.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>3. Civil Strife &amp; Senseless War</h4>
+          <p>Set during the 1922–23 Civil War between Republicans and Free Staters, the play exposes the futility of killing neighbours. Robbie Tancred’s seven wounds, Johnny’s execution, and Mrs. Madigan’s dismissal of the police (“Null an’ Void!”) indict a society consumed by brother-against-brother violence.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>4. Nationalism &amp; Fanaticism</h4>
+          <p>Having grown disillusioned with nationalism divorced from workers’ welfare, O’Casey critiques blind patriotism through Johnny’s crippled body and the Mobilizer’s chilling reply: “Boyle, no man can do enough for Ireland!” Patriotism and religion function like alcohol as escapes from slum reality.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>5. Betrayal &amp; Hypocrisy</h4>
+          <p>Betrayal operates publicly and privately: Johnny betrays comrade Robbie Tancred; Bentham and Devine desert Mary; Joxer flatters Boyle yet steals his stout while quoting Robert Burns; Needle Nugent condemns funeral music while opportunistically backing both sides; neighbours turn from eager lenders into ruthless collectors.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>6. Religion &amp; Superstition</h4>
+          <p>O’Casey displays four attitudes: Juno’s sincere Catholic faith (“what can God do agen the stupidity o’ men!”); Mary’s crisis of doubt after Johnny’s death; Johnny’s magical dependence on the Virgin’s votive light; Bentham’s hollow Eastern Theosophy (“Prawna”); and Boyle’s comic anticlerical satire.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>7. Tragicomedy &amp; Public / Private Drama</h4>
+          <p>National partition mirrors domestic collapse: just as Ireland is split by civil war, Ellison’s estate is partitioned among countless cousins and the Boyle family breaks apart. Boyle even equates himself with Ireland’s fate (“The counthry’ll have to steady itself…”), blending farce seamlessly into tragedy.</p>
+        </article>
+
+        <article class="double-card">
+          <h4>8. Female Resilience &amp; Solidarity</h4>
+          <p>While male rhetoric collapses into cowardice or violence, tenement women preserve life. Juno’s transition from defending only her household to grieving for all mothers—and forging a fatherless household with Mary—stands as the moral triumph of O’Casey’s drama.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION IV: QUOTATION LAB -->
+    <section id="section-quotes" class="study-section" data-section="quotes">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="kicker">Act IV · Fixed 7-Step Comment Template, Worked Models &amp; Self-Test</span>
+          <h2>IV. Quotation Lab</h2>
+        </div>
+        <span class="ar-text section-ar" lang="ar" dir="rtl">نماذج وأشهر الاقتباسات</span>
+      </div>
+
+      <!-- Fixed 7-Step Template -->
+      <div class="template-strip" aria-label="Fixed 7-Step Quotation Comment Template">
+        <div class="template-step">
+          <span class="template-num">Step 01</span>
+          <span class="template-name">Speaker</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 02</span>
+          <span class="template-name">Listener</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 03</span>
+          <span class="template-name">Occasion</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 04</span>
+          <span class="template-name">Theme</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 05</span>
+          <span class="template-name">Main Idea</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 06</span>
+          <span class="template-name">Main Characters</span>
+        </div>
+        <div class="template-step">
+          <span class="template-num">Step 07</span>
+          <span class="template-name">Dramatic Technique</span>
+        </div>
+      </div>
+
+      <!-- 3 Full Worked Academic Model Answers -->
+      <h3 style="margin-bottom: var(--space-md);">Three Full Worked Academic Model Answers</h3>
+      <div class="accordion-stack" style="margin-bottom: var(--space-xl);">
+
+        <!-- MODEL 1 -->
+        <article class="essay-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-spotlight">Lecture Spotlight ★ · Worked Model 01</span>
+            <span class="kicker">Act III · Final Curtain</span>
+          </div>
+          <blockquote class="quote-block">
+            “I’m telling you… Joxer… th’ whole worl’s… in a terr… ible state o’ …chassis!”
+          </blockquote>
+          <table class="seven-step-table">
+            <tbody>
+              <tr><th>1. Speaker</th><td>“Captain” Jack Boyle (the “Paycock”), dead drunk and nearly penniless.</td></tr>
+              <tr><th>2. Listener</th><td>“Joxer” Daly, Boyle’s equally intoxicated, fair-weather drinking companion.</td></tr>
+              <tr><th>3. Occasion</th><td>At the very end of Act III, after returning to the stripped, empty tenement apartment. Unaware that Johnny has been murdered and that Juno and Mary have left him forever, Boyle flings down his last coin and slumps to the floor.</td></tr>
+              <tr><th>4. Theme</th><td><strong>Truth vs. Illusion</strong> and <strong>Public / Private Drama</strong> (domestic disintegration mirroring Ireland’s Civil War chaos).</td></tr>
+              <tr><th>5. Main Idea</th><td>Boyle attempts to blame the “whole world” and the nation for a ruin largely caused by his own laziness, debt, and refusal to face truth—escaping once more into drunken self-pity.</td></tr>
+              <tr><th>6. Main Characters</th><td>Reveals <strong>Boyle’s</strong> incurable blindness and cowardice, alongside <strong>Joxer’s</strong> hollow parasitism, standing in stark contrast to <strong>Juno’s</strong> courageous departure.</td></tr>
+              <tr><th>7. Dramatic Technique</th><td><strong>Dramatic irony</strong> (the audience knows of Johnny’s death and Juno’s exit while Boyle remains oblivious), <strong>visual symbolism</strong> (the bare, furniture-less stage), and <strong>idiomatic dialect / malapropism</strong> (“chassis” for chaos, broken by drunken ellipses) ending the tragicomedy on a bitterly ironic curtain line.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- MODEL 2 -->
+        <article class="essay-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-spotlight">Lecture Spotlight ★ · Worked Model 02</span>
+            <span class="kicker">Act III · Moral Climax</span>
+          </div>
+          <blockquote class="quote-block">
+            “Sacred Heart o’ Jesus, take away our hearts o’ stone, and give us hearts o’ flesh! Take away this murdherin’ hate, an’ give us Thine own eternal love!”
+          </blockquote>
+          <table class="seven-step-table">
+            <tbody>
+              <tr><th>1. Speaker</th><td>Juno Boyle, speaking aloud in prayerful anguish (echoing Mrs. Tancred’s Act II lament).</td></tr>
+              <tr><th>2. Listener</th><td>Mary Boyle, Mrs. Madigan, and silently the Virgin Mary’s portrait above them (addressed to God and all humanity).</td></tr>
+              <tr><th>3. Occasion</th><td>Late in Act III, immediately after police summon Juno to identify Johnny’s bullet-riddled body. Having decided to spare pregnant Mary the horror of the morgue, Juno remembers Mrs. Tancred’s grief over Robbie and speaks her neighbour’s exact prayer before leaving the tenement forever.</td></tr>
+              <tr><th>4. Theme</th><td><strong>Civil Strife</strong>, <strong>Son–Parents Relationship (Parallel Grief)</strong>, and <strong>Religion / Maternal Compassion</strong>.</td></tr>
+              <tr><th>5. Main Idea</th><td>Partisan labels (“Diehard” or “Stater”) vanish before a mother’s loss; only a spiritual change of heart—replacing political hatred with human love—can heal Ireland’s senseless violence.</td></tr>
+              <tr><th>6. Main Characters</th><td>Marks <strong>Juno’s</strong> spiritual evolution from narrow family egotism into a universal symbol of bereaved motherhood, linking her directly to <strong>Mrs. Tancred</strong> and deepening her bond with <strong>Mary</strong>.</td></tr>
+              <tr><th>7. Dramatic Technique</th><td><strong>Structural parallelism &amp; verbal echo</strong> (repeating Mrs. Tancred’s Act II speech word-for-word), <strong>stage symbolism</strong> (standing beneath the Virgin Mary’s picture), and <strong>Catholic pathos</strong> elevating working-class speech into tragic dignity.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- MODEL 3 -->
+        <article class="essay-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-spotlight">Lecture Spotlight ★ · Worked Model 03</span>
+            <span class="kicker">Act I · Idealism vs. Pragmatism</span>
+          </div>
+          <blockquote class="quote-block">
+            “Ah, you lost your best principle, me boy, when you lost your arm; them’s the only sort o’ principles that’s any good to a workin’ man.”
+          </blockquote>
+          <table class="seven-step-table">
+            <tbody>
+              <tr><th>1. Speaker</th><td>Juno Boyle.</td></tr>
+              <tr><th>2. Listener</th><td>Her maimed son Johnny Boyle, in the presence of Mary and Charlie Bentham.</td></tr>
+              <tr><th>3. Occasion</th><td>In Act I, shortly before Bentham reads the will, Juno proudly introduces Johnny as someone who fought in Easter Week and O’Connell Street. When Johnny insists he would do it again because “a principle’s a principle,” Juno cuts across his slogan with this blunt retort.</td></tr>
+              <tr><th>4. Theme</th><td><strong>Son–Parents Relationship</strong>, <strong>Nationalism</strong>, and <strong>Pragmatism vs. Abstract Idealism</strong>.</td></tr>
+              <tr><th>5. Main Idea</th><td>Abstract nationalist or union principles cannot feed a starving working-class family; bodily health and ability to labour are a worker’s true assets, whereas political fanaticism leaves behind only ruin.</td></tr>
+              <tr><th>6. Main Characters</th><td>Highlights <strong>Juno’s</strong> fierce maternal realism and “family egotism” in clash with <strong>Johnny’s</strong> reckless, unrepentant idealism (as well as <strong>Mary’s</strong> earlier strike slogan).</td></tr>
+              <tr><th>7. Dramatic Technique</th><td><strong>Pun / wordplay</strong> on “principle” (shifting from abstract political dogma to practical physical limb), <strong>sharp tragicomic irony</strong> (Juno boasts of his sacrifice one second and undercuts it the next), and <strong>dramatic foreshadowing</strong> of Johnny’s doom.</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <!-- Self-Test Collapsible Quote Bank -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+        <h3>Famous Exam Quotations — Self-Test 7-Step Drill</h3>
+        <div class="btn-group">
+          <button type="button" class="btn" onclick="toggleAllQuotes(true)">Reveal All Answers</button>
+          <button type="button" class="btn" onclick="toggleAllQuotes(false)">Hide All Answers</button>
+        </div>
+      </div>
+
+      <div class="accordion-stack" id="quotes-self-test-list"></div>
+    </section>
+
+    <!-- SECTION V: TWO ANTIQUE MIND MAPS -->
+    <section id="section-maps" class="study-section" data-section="maps">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="kicker">Act V · Interactive Visual Schematics for Rapid Recall</span>
+          <h2>V. Two Antique Mind Maps</h2>
+        </div>
+        <span class="ar-text section-ar" lang="ar" dir="rtl">الخرائط الذهنية للمراجعة</span>
+      </div>
+
+      <!-- MIND MAP 1 -->
+      <div style="margin-bottom: var(--space-xl);">
+        <h3 style="margin-bottom: var(--space-sm);">Mind Map 1 — The 7 Quotation Comment Steps</h3>
+        <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+          Click any branch in the playbill schematic to inspect exam-writing tips for that step.
+        </p>
+
+        <div class="mindmap-layout">
+          <div class="svg-frame">
+            <svg id="svg-map-steps" class="mindmap-svg" viewBox="0 0 920 520" role="img" aria-label="Mind map of the 7 quotation comment steps">
+              <!-- Branch Lines -->
+              <line class="svg-edge-bold" x1="460" y1="260" x2="175" y2="90"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="460" y2="75"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="745" y2="90"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="155" y2="275"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="765" y2="275"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="255" y2="440"></line>
+              <line class="svg-edge-bold" x1="460" y1="260" x2="665" y2="440"></line>
+
+              <!-- Center Node -->
+              <g>
+                <rect class="svg-node-box-center" x="345" y="212" width="230" height="96"></rect>
+                <rect class="svg-node-box-inner" x="351" y="218" width="218" height="84"></rect>
+                <text class="svg-label-center" x="460" y="252" text-anchor="middle">7-Step Comment</text>
+                <text class="svg-label-center-sub" x="460" y="274" text-anchor="middle">Fixed Exam Template</text>
+              </g>
+
+              <!-- Step 1 -->
+              <g class="svg-node is-selected" data-step-id="1" onclick="selectStepNode(1, this)">
+                <rect class="svg-node-box" x="65" y="42" width="220" height="78"></rect>
+                <text class="svg-label-title" x="175" y="72" text-anchor="middle">1. Speaker</text>
+                <text class="svg-label-sub" x="175" y="94" text-anchor="middle">Name, role &amp; emotional state</text>
+              </g>
+              <!-- Step 2 -->
+              <g class="svg-node" data-step-id="2" onclick="selectStepNode(2, this)">
+                <rect class="svg-node-box" x="350" y="24" width="220" height="78"></rect>
+                <text class="svg-label-title" x="460" y="54" text-anchor="middle">2. Listener</text>
+                <text class="svg-label-sub" x="460" y="76" text-anchor="middle">Addressee + onstage witnesses</text>
+              </g>
+              <!-- Step 3 -->
+              <g class="svg-node" data-step-id="3" onclick="selectStepNode(3, this)">
+                <rect class="svg-node-box" x="635" y="42" width="220" height="78"></rect>
+                <text class="svg-label-title" x="745" y="72" text-anchor="middle">3. Occasion</text>
+                <text class="svg-label-sub" x="745" y="94" text-anchor="middle">Exact Act, setting &amp; trigger</text>
+              </g>
+              <!-- Step 4 -->
+              <g class="svg-node" data-step-id="4" onclick="selectStepNode(4, this)">
+                <rect class="svg-node-box" x="45" y="236" width="220" height="78"></rect>
+                <text class="svg-label-title" x="155" y="266" text-anchor="middle">4. Theme</text>
+                <text class="svg-label-sub" x="155" y="288" text-anchor="middle">Core thematic axis in PDF</text>
+              </g>
+              <!-- Step 5 -->
+              <g class="svg-node" data-step-id="5" onclick="selectStepNode(5, this)">
+                <rect class="svg-node-box" x="655" y="236" width="220" height="78"></rect>
+                <text class="svg-label-title" x="765" y="266" text-anchor="middle">5. Main Idea</text>
+                <text class="svg-label-sub" x="765" y="288" text-anchor="middle">Paraphrase + deeper meaning</text>
+              </g>
+              <!-- Step 6 -->
+              <g class="svg-node" data-step-id="6" onclick="selectStepNode(6, this)">
+                <rect class="svg-node-box" x="145" y="402" width="220" height="78"></rect>
+                <text class="svg-label-title" x="255" y="432" text-anchor="middle">6. Main Characters</text>
+                <text class="svg-label-sub" x="255" y="454" text-anchor="middle">Traits &amp; contrasts exposed</text>
+              </g>
+              <!-- Step 7 -->
+              <g class="svg-node" data-step-id="7" onclick="selectStepNode(7, this)">
+                <rect class="svg-node-box" x="555" y="402" width="220" height="78"></rect>
+                <text class="svg-label-title" x="665" y="432" text-anchor="middle">7. Dramatic Technique</text>
+                <text class="svg-label-sub" x="665" y="454" text-anchor="middle">Irony, symbol, dialect, parallel</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="double-card-tinted" id="step-inspector" aria-live="polite">
+            <span class="kicker">Step Guidance</span>
+            <h4 id="step-detail-title" style="margin-top:var(--space-xs);">1. Speaker</h4>
+            <p id="step-detail-body" style="margin-top:var(--space-sm);">
+              Identify the exact character speaking, their social or family role, and their emotional or physical state at this moment (e.g., “Captain Jack Boyle, drunk and penniless” or “Juno Boyle, grief-stricken yet resolute”).
+            </p>
+            <div style="border-top:var(--rule-hairline); padding-top:var(--space-sm); margin-top:var(--space-md);">
+              <span class="fact-term">Exam Tip</span>
+              <span id="step-detail-tip">Never write only a first name—state the character’s dramatic role to earn full marks immediately.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- MIND MAP 2 -->
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">Mind Map 2 — Characters &amp; Relationships Web</h3>
+        <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+          Click any character node or relationship label to examine how O’Casey links private conflict with public civil war.
+        </p>
+
+        <div class="mindmap-layout">
+          <div class="svg-frame">
+            <svg id="svg-map-web" class="mindmap-svg" viewBox="0 0 960 620" role="img" aria-label="Character and relationship web centered on the Boyle Tenement">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="svg-arrow" d="M 0 1 L 10 5 L 0 9 z"></path>
+                </marker>
+              </defs>
+
+              <!-- Relationship Edges -->
+              <!-- Juno <-> Boyle: Conflict -->
+              <line class="svg-edge-bold" x1="250" y1="120" x2="710" y2="120" marker-end="url(#arrow-head)" marker-start="url(#arrow-head)"></line>
+              <!-- Boyle <-> Joxer: Parasitism -->
+              <line class="svg-edge-bold" x1="770" y1="155" x2="825" y2="275" marker-end="url(#arrow-head)" marker-start="url(#arrow-head)"></line>
+              <!-- Juno <-> Mary: Solidarity -->
+              <line class="svg-edge-bold" x1="175" y1="155" x2="175" y2="415" marker-end="url(#arrow-head)" marker-start="url(#arrow-head)"></line>
+              <!-- Juno <-> Mrs. Tancred: Parallel Grief -->
+              <line class="svg-edge-dashed" x1="120" y1="145" x2="95" y2="265" marker-end="url(#arrow-head)" marker-start="url(#arrow-head)"></line>
+              <!-- Johnny <-> Mrs. Tancred: Betrayal -->
+              <line class="svg-edge-bold" x1="415" y1="455" x2="165" y2="325" marker-end="url(#arrow-head)"></line>
+              <!-- Johnny <-> Center/War: Trauma -->
+              <line class="svg-edge-bold" x1="480" y1="340" x2="480" y2="425" marker-end="url(#arrow-head)" marker-start="url(#arrow-head)"></line>
+              <!-- Bentham -> Mary: Desertion -->
+              <path class="svg-edge-bold" d="M 550 544 Q 395 545 245 488" marker-end="url(#arrow-head)"></path>
+              <!-- Devine -> Mary: Conditional Love -->
+              <path class="svg-edge-dashed" d="M 735 466 Q 480 532 255 478" marker-end="url(#arrow-head)"></path>
+              <!-- Madigan & Nugent -> Boyle: Opportunism -->
+              <path class="svg-edge-dashed" d="M 728 372 Q 672 260 724 152" marker-end="url(#arrow-head)"></path>
+
+              <!-- Hub Connectors (subtle) -->
+              <line class="svg-edge" x1="480" y1="295" x2="230" y2="145"></line>
+              <line class="svg-edge" x1="480" y1="295" x2="725" y2="145"></line>
+              <line class="svg-edge" x1="480" y1="295" x2="245" y2="430"></line>
+
+              <!-- Central Hub: Boyle Tenement -->
+              <g class="svg-node is-selected" data-rel-id="hub" onclick="selectWebNode('hub', this)">
+                <rect class="svg-node-box-center" x="370" y="252" width="220" height="86"></rect>
+                <rect class="svg-node-box-inner" x="376" y="258" width="208" height="74"></rect>
+                <text class="svg-label-center" x="480" y="289" text-anchor="middle">Boyle Tenement</text>
+                <text class="svg-label-center-sub" x="480" y="311" text-anchor="middle">Dublin 1922 · Civil War</text>
+              </g>
+
+              <!-- Edge Labels (Interactive pills) -->
+              <g onclick="selectWebNode('conflict', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="415" y="106" width="130" height="24"></rect>
+                <text class="svg-edge-label" x="480" y="122" text-anchor="middle">Conflict</text>
+              </g>
+              <g onclick="selectWebNode('parasitism', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="742" y="203" width="110" height="24"></rect>
+                <text class="svg-edge-label" x="797" y="219" text-anchor="middle">Parasitism</text>
+              </g>
+              <g onclick="selectWebNode('grief', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="34" y="192" width="122" height="24"></rect>
+                <text class="svg-edge-label" x="95" y="208" text-anchor="middle">Parallel Grief</text>
+              </g>
+              <g onclick="selectWebNode('betrayal', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="235" y="366" width="100" height="24"></rect>
+                <text class="svg-edge-label" x="285" y="382" text-anchor="middle">Betrayal</text>
+              </g>
+              <g onclick="selectWebNode('trauma', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="425" y="370" width="110" height="24"></rect>
+                <text class="svg-edge-label" x="480" y="386" text-anchor="middle">Trauma</text>
+              </g>
+              <g onclick="selectWebNode('mary', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="122" y="224" width="106" height="24"></rect>
+                <text class="svg-edge-label" x="175" y="240" text-anchor="middle">Solidarity</text>
+              </g>
+              <g onclick="selectWebNode('bentham', null)" style="cursor:pointer;">
+                <rect class="svg-edge-label-bg" x="340" y="528" width="110" height="24"></rect>
+                <text class="svg-edge-label" x="395" y="544" text-anchor="middle">Desertion</text>
+              </g>
+
+              <!-- Character Nodes -->
+              <!-- Juno -->
+              <g class="svg-node" data-rel-id="juno" onclick="selectWebNode('juno', this)">
+                <rect class="svg-node-box" x="100" y="82" width="150" height="68"></rect>
+                <text class="svg-label-title" x="175" y="110" text-anchor="middle">Juno Boyle</text>
+                <text class="svg-label-sub" x="175" y="130" text-anchor="middle">Realist Breadwinner</text>
+              </g>
+              <!-- Captain Boyle -->
+              <g class="svg-node" data-rel-id="boyle" onclick="selectWebNode('boyle', this)">
+                <rect class="svg-node-box" x="685" y="82" width="165" height="68"></rect>
+                <text class="svg-label-title" x="767" y="110" text-anchor="middle">Captain Boyle</text>
+                <text class="svg-label-sub" x="767" y="130" text-anchor="middle">The Vain “Paycock”</text>
+              </g>
+              <!-- Mrs. Tancred -->
+              <g class="svg-node" data-rel-id="tancred" onclick="selectWebNode('tancred', this)">
+                <rect class="svg-node-box" x="22" y="266" width="150" height="64"></rect>
+                <text class="svg-label-title" x="97" y="294" text-anchor="middle">Mrs. Tancred</text>
+                <text class="svg-label-sub" x="97" y="313" text-anchor="middle">Bereaved Mother</text>
+              </g>
+              <!-- Joxer Daly -->
+              <g class="svg-node" data-rel-id="joxer" onclick="selectWebNode('joxer', this)">
+                <rect class="svg-node-box" x="760" y="276" width="165" height="64"></rect>
+                <text class="svg-label-title" x="842" y="304" text-anchor="middle">“Joxer” Daly</text>
+                <text class="svg-label-sub" x="842" y="323" text-anchor="middle">Sycophant Crony</text>
+              </g>
+              <!-- Mary -->
+              <g class="svg-node" data-rel-id="mary" onclick="selectWebNode('mary', this)">
+                <rect class="svg-node-box" x="95" y="420" width="160" height="68"></rect>
+                <text class="svg-label-title" x="175" y="448" text-anchor="middle">Mary Boyle</text>
+                <text class="svg-label-sub" x="175" y="468" text-anchor="middle">Striker &amp; “Two Mothers”</text>
+              </g>
+              <!-- Johnny -->
+              <g class="svg-node" data-rel-id="johnny" onclick="selectWebNode('johnny', this)">
+                <rect class="svg-node-box" x="400" y="426" width="160" height="68"></rect>
+                <text class="svg-label-title" x="480" y="454" text-anchor="middle">Johnny Boyle</text>
+                <text class="svg-label-sub" x="480" y="474" text-anchor="middle">Informer &amp; Victim</text>
+              </g>
+              <!-- Bentham -->
+              <g class="svg-node" data-rel-id="bentham" onclick="selectWebNode('bentham', this)">
+                <rect class="svg-node-box" x="550" y="514" width="170" height="64"></rect>
+                <text class="svg-label-title" x="635" y="542" text-anchor="middle">Charlie Bentham</text>
+                <text class="svg-label-sub" x="635" y="561" text-anchor="middle">Will Bungler · Deserter</text>
+              </g>
+              <!-- Jerry Devine -->
+              <g class="svg-node" data-rel-id="devine" onclick="selectWebNode('devine', this)">
+                <rect class="svg-node-box" x="735" y="424" width="170" height="64"></rect>
+                <text class="svg-label-title" x="820" y="452" text-anchor="middle">Jerry Devine</text>
+                <text class="svg-label-sub" x="820" y="471" text-anchor="middle">Hollow Union Suitor</text>
+              </g>
+              <!-- Madigan & Nugent -->
+              <g class="svg-node" data-rel-id="creditors" onclick="selectWebNode('creditors', this)">
+                <rect class="svg-node-box" x="728" y="352" width="210" height="58"></rect>
+                <text class="svg-label-title" x="833" y="376" text-anchor="middle">Madigan &amp; Nugent</text>
+                <text class="svg-label-sub" x="833" y="395" text-anchor="middle">Neighbours Turned Creditors</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="double-card-tinted" id="web-inspector" aria-live="polite">
+            <span class="kicker">Relationship Brief</span>
+            <h4 id="web-detail-title" style="margin-top:var(--space-xs);">The Boyle Tenement (1922)</h4>
+            <p id="web-detail-body" style="margin-top:var(--space-sm);">
+              A two-room Dublin slum apartment serving as a microcosm of Ireland during the Civil War. Every domestic bond—marriage, parenthood, courtship, and neighbourliness—is tested by poverty, illusion, and political violence.
+            </p>
+            <div style="border-top:var(--rule-hairline); padding-top:var(--space-sm); margin-top:var(--space-md);">
+              <span class="fact-term">Key Dynamic</span>
+              <span id="web-detail-edge">Public / Private Parallel — as Ireland partitions and tears itself apart, Ellison’s will splits and the Boyle family fractures.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <footer class="playbill-footer">
+      <p style="margin:0 auto;">
+        <strong>THE CHASSIS CURTAIN</strong> · Grounded strictly in the compiled study guide to Sean O’Casey’s <em>Juno and the Paycock</em> (Dr. Ayman I. Elhalafawy). Built for Drama Final Exam preparation.
+      </p>
+    </footer>
+
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ---------------------------------------------------------------------------
+// DATA: MCQ ARENA (15 Questions grounded strictly in the PDF)
+// ---------------------------------------------------------------------------
+const MCQ_QUESTIONS = [
+  {
+    id: 1,
+    category: `Historical Context`,
+    question: `In what historical setting does Sean O’Casey set Juno and the Paycock (premiered March 3, 1924)?`,
+    options: [
+      `The 1913 Dublin Lockout before World War I`,
+      `The 1916 Easter Rising inside the General Post Office`,
+      `The 1922 Dublin tenement slums during the Irish Civil War`,
+      `London in 1926 after the Abbey Theatre riots`
+    ],
+    answer: 2,
+    explanation: `The second play of O’Casey’s Dublin trilogy is set in 1922 Dublin tenement slums during the Irish Civil War between Republicans (Diehards) and Free State forces following the 1921 treaty.`
+  },
+  {
+    id: 2,
+    category: `Characters & Mythology`,
+    question: `Why does Juno Boyle’s nickname carry ironic mythological significance alongside Jack’s nickname “the Paycock”?`,
+    options: [
+      `She is named after the Roman goddess Juno, whose chariot is drawn by peacocks`,
+      `She was born in Dublin’s Phoenix Park near the peacock gardens`,
+      `She worked as a seamstress making peacock-feather hats on Henry Street`,
+      `She invented the name after reading Charlie Bentham’s eastern Vedas`
+    ],
+    answer: 0,
+    explanation: `Jack claims he called her Juno because major life events occurred in June, yet the play’s irony ties her to the Roman goddess Juno (guardian of hearth and matrimony) whose chariot is drawn by peacocks.`
+  },
+  {
+    id: 3,
+    category: `Act I Plot`,
+    question: `How does “Captain” Jack Boyle avoid taking the labouring job at Rathmines offered through Father Farrell?`,
+    options: [
+      `He emigrates to England with Charlie Bentham`,
+      `He complains of sudden “pains in me legs” whenever work is mentioned`,
+      `He locks himself in the bedroom to read The Exile of Siberia`,
+      `He lends his moleskin trousers to Needle Nugent`
+    ],
+    answer: 1,
+    explanation: `Whenever a genuine job appears—such as Jerry Devine bringing Father Farrell’s offer—Boyle invents terrible pains in his legs to avoid putting on his moleskin trousers.`
+  },
+  {
+    id: 4,
+    category: `Act I & III Will Plot`,
+    question: `Why does William Ellison’s inheritance turn out to be completely worthless in Act III?`,
+    options: [
+      `Michael Finnegan contested the signature in the Court of Probate`,
+      `Bentham forgot to get the will witnessed by Hugh Brierly`,
+      `Bentham wrote “between my first and second cousins” without naming Boyle, letting hundreds claim shares`,
+      `The St. Vincent de Paul Society claimed the entire property for charity`
+    ],
+    answer: 2,
+    explanation: `Instead of naming John Boyle and Michael Finnegan specifically, Bentham drafted the will leaving the residue to “my first and second cousins,” so cousins sprang up in hundreds while lawyers gobbled up the estate.`
+  },
+  {
+    id: 5,
+    category: `Act II Beliefs`,
+    question: `Which belief system does Charlie Bentham explain to the Boyles in Act II using terms like “the Prawna” and “Yogi”?`,
+    options: [
+      `Fabian Socialism`,
+      `Theosophy, founded on the eastern Vedas`,
+      `Traditional Irish Catholicism`,
+      `Stoic Rationalism`
+    ],
+    answer: 1,
+    explanation: `Bentham declares himself a Theosophist, explaining the universal “Life-Breath” (Prawna) and Yogi, and adding that violent deaths leave lingering energy—remarks that terrify Johnny.`
+  },
+  {
+    id: 6,
+    category: `Symbols & Stagecraft`,
+    question: `What does the votive light burning beneath the Virgin Mary’s picture symbolize for Johnny Boyle?`,
+    options: [
+      `His devotion to Father Farrell’s parish charity`,
+      `His superstitious belief that he remains safe only while the candle stays lit`,
+      `Mary’s commitment to her Trade Union strike`,
+      `The Boyles’ newfound wealth from Ellison’s legacy`
+    ],
+    answer: 1,
+    explanation: `Johnny holds a magical, guilt-ridden view of religion, trusting the votive light for protection; its redder glow and sudden extinguishing in Act III foreshadow his execution.`
+  },
+  {
+    id: 7,
+    category: `Act II & III Mystery`,
+    question: `Why do two Republican soldiers drag Johnny away to his death in Act III?`,
+    options: [
+      `He refused to pay Needle Nugent for his father’s suit`,
+      `He gave the information to Free Staters that led to the murder of comrade Robbie Tancred`,
+      `He stole Mrs. Madigan’s pawned blankets and table`,
+      `He assaulted Jerry Devine during the labour strike`
+    ],
+    answer: 1,
+    explanation: `Despite once being comrades in the same battalion, Johnny betrayed Commandant Robbie Tancred’s whereabouts; his execution is retaliation for that treachery.`
+  },
+  {
+    id: 8,
+    category: `Characters & Literary Parallels`,
+    question: `Which pair of characters are described by critics in the PDF as “men of words, not of action” who desert Mary when crisis hits?`,
+    options: [
+      `Jack Boyle and Joxer Daly`,
+      `Needle Nugent and Father Farrell`,
+      `Charlie Bentham and Jerry Devine`,
+      `Johnny Boyle and Robbie Tancred`
+    ],
+    answer: 2,
+    explanation: `Bentham (compared to Ibsen’s Rorlund) abandons pregnant Mary for England, while Jerry Devine preaches that “humanity is above everything” until he learns of her pregnancy and immediately withdraws.`
+  },
+  {
+    id: 9,
+    category: `Act II Conflict`,
+    question: `Why does tailor Needle Nugent enter the Boyles’ flat and reprimand them in Act II?`,
+    options: [
+      `They are playing the gramophone loudly as Mrs. Tancred’s son’s funeral passes outside`,
+      `Boyle refuses to join the Irish Citizen Army`,
+      `Joxer has spilled whiskey on Boyle’s new moleskin trousers`,
+      `Mary is reading Ibsen instead of helping her mother`
+    ],
+    answer: 0,
+    explanation: `Nugent scolds the family for blasting music while Robbie Tancred’s body is carried to church, though Mrs. Madigan accuses Nugent himself of backing both Republicans and Free Staters.`
+  },
+  {
+    id: 10,
+    category: `Quotes & Character`,
+    question: `After secretly taking Juno’s bottle of stout in Act III, which line does Joxer hypocritically quote while letting Boyle blame Nugent?`,
+    options: [
+      `“Better to be a coward than a corpse”`,
+      `“Ah, man’s inhumanity to man makes countless thousands mourn!”`,
+      `“The whole world’s in a terrible state o’ chassis!”`,
+      `“Boyle, no man can do enough for Ireland!”`
+    ],
+    answer: 1,
+    explanation: `Joxer steals the stout left on the table and then quotes Robert Burns—“man’s inhumanity to man makes countless thousands mourn!”—to mockingly sympathize with Boyle.`
+  },
+  {
+    id: 11,
+    category: `Act I & III Themes`,
+    question: `How does Juno counter Mary and Johnny’s repeated slogan, “a principle’s a principle”?`,
+    options: [
+      `She agrees that every worker must starve rather than compromise`,
+      `She insists abstract principles cannot pay oul’ Murphy and tells Johnny his best principle was his lost arm`,
+      `She joins Mary’s Trade Union picket line outside Henry Street`,
+      `She asks Charlie Bentham to lecture them on Theosophy`
+    ],
+    answer: 1,
+    explanation: `Juno embodies practical survival over abstract idealism, pointing out that oul’ Murphy will not accept “a principle’s a principle” instead of debt payments, and telling Johnny his lost arm was his only useful principle as a working man.`
+  },
+  {
+    id: 12,
+    category: `Themes & Language`,
+    question: `Why do animal-related allusions (“paycock,” “mulin,” “huntress,” “gobbling”) disappear in Act II of the play?`,
+    options: [
+      `Because O’Casey forgot the motif after Act I`,
+      `Because the temporary illusion of wealth lifts the brutalizing pressure of poverty until ruin returns`,
+      `Because Bentham forbids animal talk under Theosophy`,
+      `Because the family moves out of the Dublin tenements in Act II`
+    ],
+    answer: 1,
+    explanation: `Criticism in the PDF notes that animal verbs and metaphors reflect the dehumanizing conditions of poverty in Act I; when the Boyles believe they are rich in Act II, those references disappear.`
+  },
+  {
+    id: 13,
+    category: `Stagecraft & Symbolism`,
+    question: `What visual action in Act III powerfully symbolizes the total collapse of the Boyles’ illusions before the final scene?`,
+    options: [
+      `Boyle burns Ellison’s will in the fireplace`,
+      `Two furniture removal men empty the apartment of all upholstered items bought on credit`,
+      `Juno smashes the gramophone with a long-handled shovel`,
+      `Jerry Devine tears down the paper chains from the ceiling`
+    ],
+    answer: 1,
+    explanation: `Because Boyle failed to pay the instalments for two months, furniture men strip the room bare—leaving Boyle and Joxer to stagger into an empty space mirroring “chassis.”`
+  },
+  {
+    id: 14,
+    category: `Comparative Drama`,
+    question: `How does Juno’s departure at the end of the play compare to Nora Helmer’s departure in Ibsen’s A Doll’s House?`,
+    options: [
+      `Both leave their husbands solely to pursue careers in London`,
+      `Nora leaves to realize her own identity, whereas Juno leaves Boyle to help Mary raise her fatherless child`,
+      `Juno refuses to leave Jack even after Johnny’s murder`,
+      `Both women return to their husbands before the final curtain`
+    ],
+    answer: 1,
+    explanation: `As Ronald Ayling notes, O’Casey adapts Ibsen’s ending toward a “society of women”: while Nora leaves to find herself, Juno leaves Boyle positively and clear-sightedly to support Mary and her baby (“it’ll have two mothers”).`
+  },
+  {
+    id: 15,
+    category: `Tragicomedy & Climax`,
+    question: `What spiritual transformation does Juno undergo after learning of Johnny’s murder?`,
+    options: [
+      `She vows revenge against all Free Staters and Diehards`,
+      `She doubts God’s existence alongside Mary`,
+      `She repents not feeling enough sorrow for Mrs. Tancred’s “poor dead son” and prays for eternal love over hate`,
+      `She blames Mary’s books for destroying the household`
+    ],
+    answer: 2,
+    explanation: `Unlike Boyle, Juno grows through suffering: she realizes Robbie Tancred was not merely a Diehard but “only a poor dead son,” and echoes Mrs. Tancred’s prayer to replace “hearts o’ stone” with “hearts o’ flesh.”`
+  }
+];
+
+// ---------------------------------------------------------------------------
+// DATA: SELF-TEST QUOTES FOR QUOTATION LAB
+// ---------------------------------------------------------------------------
+const SELF_TEST_QUOTES = [
+  {
+    id: `q1`,
+    spotlight: true,
+    act: `Act I`,
+    quote: `“I killin’ meself workin’, an’ he sthruttin’ about from mornin’ till night like a paycock!”`,
+    steps: {
+      speaker: `Juno Boyle, exhausted and frustrated.`,
+      listener: `Jerry Devine (and indirectly Mary before she exits).`,
+      occasion: `In Act I, after Jerry rushes out to Ryan’s pub to tell Boyle about Father Farrell’s job offer at Rathmines.`,
+      theme: `Man–Woman Relationship; Poverty; Truth vs. Illusion.`,
+      mainIdea: `Juno exposes the unfairness of her marriage: she performs all labour to feed the household while her husband wastes his days strutting in vain idleness with Joxer.`,
+      characters: `Contrasts Juno’s self-sacrificing practicality with Boyle’s peacock vanity and Joxer’s bad influence.`,
+      technique: `Titular metaphor (“like a paycock”), vivid Dublin vernacular (“killin’ meself,” “sthruttin’”), and ironic foreshadowing of Boyle’s leg-pain excuse.`
+    }
+  },
+  {
+    id: `q2`,
+    spotlight: true,
+    act: `Act I`,
+    quote: `“What’s the use of belongin’ to a Trades Union if you won’t stand up for your principles? Why did they sack her? It was a clear case of victimization.”`,
+    steps: {
+      speaker: `Mary Boyle, 22-year-old factory worker on strike.`,
+      listener: `Her mother, Juno Boyle.`,
+      occasion: `Early in Act I, as Mary ties a ribbon around her head while Juno criticizes her for walking out in defence of Jennie Claffey, whom Mary never even liked.`,
+      theme: `Son–Parents (Youth–Parent) Relationship; Poverty vs. Idealism.`,
+      mainIdea: `Mary defends union solidarity on abstract moral principle, whereas Juno insists principles cannot buy groceries on credit from oul’ Murphy.`,
+      characters: `Shows Mary’s immature yet sincere idealism (and vanity over ribbons) against Juno’s pragmatic “family egotism.”`,
+      technique: `Dialectical dialogue pitting slogan (“a principle’s a principle”) against domestic realism; echoes O’Casey’s own 1913 Lockout memories.`
+    }
+  },
+  {
+    id: `q3`,
+    spotlight: true,
+    act: `Act I`,
+    quote: `“Oh, quit that readin’ for God’s sake! Are yous losin’ all your feelin’s? It’ll soon be that none of you’ll read anythin’ that’s not about butcherin’!”`,
+    steps: {
+      speaker: `Johnny Boyle, pale, wounded, and trembling by the fire.`,
+      listener: `Juno and Mary Boyle.`,
+      occasion: `At the very opening of Act I, when Mary reads aloud the newspaper details of Robbie Tancred’s seven bullet wounds.`,
+      theme: `Civil Strife; Guilt, Trauma & Retribution.`,
+      mainIdea: `Johnny cannot endure any mention of violence because it awakens his guilty terror over having betrayed his former comrade Robbie Tancred.`,
+      characters: `Immediately establishes Johnny’s shattered nerves and foreshadows his hidden treachery beneath apparent war trauma.`,
+      technique: `In medias res exposition and dramatic irony—only later does the audience grasp why Robbie’s wounds torture Johnny so acutely.`
+    }
+  },
+  {
+    id: `q4`,
+    spotlight: true,
+    act: `Act III`,
+    quote: `“It’ll have what’s far betther—it’ll have two mothers.”`,
+    steps: {
+      speaker: `Juno Boyle.`,
+      listener: `Her pregnant, abandoned daughter Mary Boyle (with Mrs. Madigan present).`,
+      occasion: `Near the end of Act III, after Johnny’s murder is announced and Juno resolves never to return to Boyle, inviting Mary to live with her sister until the baby is born; Mary laments that her child will have no father.`,
+      theme: `Man–Woman Relationship; Female Resilience & Solidarity.`,
+      mainIdea: `Maternal love and female solidarity fully replace cowardly, absent men; two devoted women offer a better home than an irresponsible patriarch.`,
+      characters: `Completes Juno’s heroic stature and heals the generational gap with Mary (“Juno has lost a son but found a daughter”).`,
+      technique: `Antithesis and feminist climax echoing Ibsen’s A Doll’s House—an epigrammatic reversal of traditional patriarchal assumptions.`
+    }
+  },
+  {
+    id: `q5`,
+    spotlight: true,
+    act: `Act II / Act III`,
+    quote: `“What was the pain I suffered, Johnny, bringin’ you into the world to carry you to your cradle, to the pains I’ll suffer carryin’ you out o’ the world to bring you to your grave!”`,
+    steps: {
+      speaker: `Juno Boyle (repeating Mrs. Tancred’s Act II lament).`,
+      listener: `Mary Boyle and Mrs. Madigan (originally spoken by Mrs. Tancred to neighbours).`,
+      occasion: `Act III, just before Juno walks downstairs alone to identify Johnny’s corpse at the hospital.`,
+      theme: `Son–Parents Relationship; Civil Strife; Parallel Grief.`,
+      mainIdea: `Civil war inverts the natural order of motherhood—the agony of childbirth is eclipsed by the agony of burying a murdered son.`,
+      characters: `Unites Juno and Mrs. Tancred as universal tragic mothers, contrasting starkly with Jack Boyle’s drunken oblivion.`,
+      technique: `Chiasmus / balanced antithesis (“into the world… cradle” vs. “out o’ the world… grave”) and verbatim structural echo across Acts II and III.`
+    }
+  },
+  {
+    id: `q6`,
+    spotlight: false,
+    act: `Act III`,
+    quote: `“… Mary, I am pleading for your love. With Labour Mary, humanity is above everything.”`,
+    steps: {
+      speaker: `Jerry Devine, labour activist and aspiring union secretary.`,
+      listener: `Mary Boyle.`,
+      occasion: `In Act III, after Bentham’s flight to England and the furniture removal, Jerry returns believing he can win Mary back despite her earlier rejection—seconds before discovering she is pregnant.`,
+      theme: `Betrayal & Hypocrisy; Man–Woman Relationship.`,
+      mainIdea: `Jerry’s lofty socialist humanitarianism is purely verbal; the moment real human suffering tests him, his proclaimed principles evaporate.`,
+      characters: `Exposes Jerry as another “ineffectual braggart” alongside Bentham, sharpening Mary’s disillusionment.`,
+      technique: `Situational irony and bathos—followed immediately by Mary reciting verses from Jerry’s own lecture on “Humanity’s Strife with Nature” to convict him with his own words.`
+    }
+  },
+  {
+    id: `q7`,
+    spotlight: false,
+    act: `Act III`,
+    quote: `“What did th’ likes of her, born in a tenement house, want with readin’? Her readin’s afther bringin’ her to a nice pass—oh, it’s madnin’, madnin’, madnin’!”`,
+    steps: {
+      speaker: `“Captain” Jack Boyle.`,
+      listener: `Juno and Johnny Boyle.`,
+      occasion: `In Act III, right after Juno tells Boyle that Mary is pregnant and abandoned by Bentham.`,
+      theme: `Truth vs. Illusion; Class & Education; Man–Woman Relationship.`,
+      mainIdea: `Unwilling to examine his own failures as a father or his role in welcoming Bentham for money, Boyle scapegoats Mary’s books and class background for her tragedy.`,
+      characters: `Reveals Boyle’s prejudice, cruelty, and obsession with appearances, while hinting at O’Casey’s view that half-education without realism leaves Mary vulnerable.`,
+      technique: `Rhetorical question and triple repetition (“madnin’, madnin’, madnin’!”) capturing blustering paternal fury.`
+    }
+  },
+  {
+    id: `q8`,
+    spotlight: false,
+    act: `Act III`,
+    quote: `“there isn’t a God, there isn’t a God; if there was He wouldn’t let these things happen!” — “Ah, what can God do agen the stupidity o’ men!”`,
+    steps: {
+      speaker: `Mary Boyle, followed immediately by Juno Boyle.`,
+      listener: `Each other and Mrs. Madigan.`,
+      occasion: `Act III, seconds after Mrs. Madigan brings police confirmation that Johnny’s bullet-riddled body has been found.`,
+      theme: `Religion & Superstition; Civil Strife.`,
+      mainIdea: `Mary’s faith shatters under cumulative tragedy (pregnancy and murder), while Juno defends God by placing moral blame squarely on human folly and political hatred.`,
+      characters: `Contrasts Mary’s brittle idealism with Juno’s resilient, realistic faith.`,
+      technique: `Stichomythic exchange (despairing repetition from Mary answered by epigrammatic wisdom from Juno) bridging tragedy into Juno’s final prayer.`
+    }
+  }
+];
+
+// ---------------------------------------------------------------------------
+// DATA: MIND MAP 1 & 2 INSPECTORS
+// ---------------------------------------------------------------------------
+const STEP_GUIDE = {
+  1: {
+    title: `1. Speaker`,
+    body: `Identify the exact character speaking, their social or family role, and their emotional or physical state at this moment (e.g., “Captain Jack Boyle, drunk and penniless” or “Juno Boyle, grief-stricken yet resolute”).`,
+    tip: `Never write only a first name—state the character’s dramatic role to earn full marks immediately.`
+  },
+  2: {
+    title: `2. Listener`,
+    body: `Name who is being directly addressed AND any silent onlookers onstage (e.g., “spoken to Joxer, with no Juno or Mary left,” or “to Johnny in front of Bentham and Mary”).`,
+    tip: `Mentioning silent listeners shows command of O’Casey’s stagecraft and dramatic tension.`
+  },
+  3: {
+    title: `3. Occasion`,
+    body: `Pinpoint the Act, setting, and immediate event that triggered the line (e.g., “Act III, after furniture removal men strip the flat and police confirm Johnny’s death”).`,
+    tip: `Place the quote cleanly in the timeline: Act I (poverty & will), Act II (credit & funeral), or Act III (ruin & death).`
+  },
+  4: {
+    title: `4. Theme`,
+    body: `Name 1–3 major PDF themes illustrated by the lines: Man–Woman Relationship, Son–Parents Relationship, Poverty, Truth vs. Illusion, Civil Strife, Betrayal, or Religion.`,
+    tip: `Connect domestic trouble to the national tragedy (Public / Private Drama) whenever possible.`
+  },
+  5: {
+    title: `5. Main Idea`,
+    body: `Paraphrase what the speaker literally means in clear academic English, then explain the deeper dramatic truth the playwright wants the audience to grasp.`,
+    tip: `Distinguish what the character thinks they are saying (e.g., Boyle blaming the world) from O’Casey’s critique.`
+  },
+  6: {
+    title: `6. Main Characters`,
+    body: `Analyze what the speech reveals about the speaker’s traits (vanity, pragmatism, guilt, hypocrisy) and how it contrasts with other characters (e.g., Juno vs. Boyle, or Mrs. Tancred).`,
+    tip: `Compare two characters briefly—O’Casey builds meaning through sharp character contrasts.`
+  },
+  7: {
+    title: `7. Dramatic Technique`,
+    body: `Identify O’Casey’s craft: dramatic irony, tragicomic juxtaposition, Dublin dialect/malapropism (“chassis”, “paycock”), symbolism (votive candle, empty room), or parallel structure.`,
+    tip: `Always name at least two specific dramatic devices and link each to its emotional impact.`
+  }
+};
+
+const WEB_NODES = {
+  hub: {
+    title: `The Boyle Tenement (1922)`,
+    body: `A two-room Dublin slum apartment serving as a microcosm of Ireland during the Civil War. Every domestic bond—marriage, parenthood, courtship, and neighbourliness—is tested by poverty, illusion, and political violence.`,
+    edge: `Public / Private Parallel — as Ireland partitions and tears itself apart, Ellison’s will splits and the Boyle family fractures.`
+  },
+  conflict: {
+    title: `Conflict: Juno ↔ Captain Boyle`,
+    body: `The central axis of the play. Juno slaves to keep food on the table while Boyle invents leg pains, drinks with Joxer, and struts “like a paycock.” In Act III, Boyle cares only for gossip over Mary’s pregnancy, forcing Juno to walk out permanently.`,
+    edge: `Pragmatic Realism vs. Vain Illusion (paralleling Nora and Torvald in Ibsen’s A Doll’s House).`
+  },
+  parasitism: {
+    title: `Parasitism: Boyle ↔ Joxer Daly`,
+    body: `Boyle and Joxer feed each other’s idleness and fantasies in snugs. Yet when Ellison’s will fails, Joxer immediately sides with Needle Nugent, steals Juno’s bottle of stout, and mocks Boyle’s ruin behind his back.`,
+    edge: `Fair-weather flattery and mutual self-deception collapsing into comic hypocrisy.`
+  },
+  grief: {
+    title: `Parallel Grief: Mrs. Tancred ↔ Juno`,
+    body: `In Act II, Juno lacks sympathy for Mrs. Tancred’s loss because Robbie was a Diehard. In Act III, after Johnny is murdered, Juno repents (“only a poor dead son!”) and repeats Mrs. Tancred’s prayer for “hearts o’ flesh” verbatim.`,
+    edge: `Spiritual evolution from partisan judgement to universal maternal compassion.`
+  },
+  betrayal: {
+    title: `Betrayal: Johnny → Robbie Tancred`,
+    body: `Once comrades in the same battalion, Johnny gave Free Staters information leading to Robbie’s ambush and seven wounds. Haunted by guilt and the Mobilizer’s summons, Johnny is executed by Republicans in Act III.`,
+    edge: `Civil War treachery pitting former comrade against comrade, answered by violent retribution.`
+  },
+  trauma: {
+    title: `Trauma: Johnny ↔ Civil War`,
+    body: `Shot in the hip in 1916 and missing an arm from O’Connell Street, Johnny is a “hobbling emblem of the crippled nation.” His father offers no care, his mother shields him as long as she can, and the Virgin’s votive candle cannot save him.`,
+    edge: `The human cost of political fanaticism (“no man can do enough for Ireland!”).`
+  },
+  juno: {
+    title: `Juno Boyle`,
+    body: `Named after June milestones and ironically linked to the Roman goddess Juno. She supports the entire family, defends Mary (“two mothers”), and leaves Jack to build a resilient “society of women.”`,
+    edge: `Moral anchor of the play—both mother and “surrogate father” (Declan Kiberd).`
+  },
+  boyle: {
+    title: `“Captain” Jack Boyle`,
+    body: `The “Paycock.” Boastful, work-shy, and cowardly. He wastes credit on furniture and a suit, blames Mary’s reading for her pregnancy, and ends drunk in an empty room unaware of his son’s murder.`,
+    edge: `Escapes reality into alcohol, fake sea tales, and “state o’ chassis.”`
+  },
+  tancred: {
+    title: `Mrs. Tancred`,
+    body: `Bereaved mother of murdered Diehard Robbie Tancred. Her Act II funeral procession interrupts the Boyles’ gramophone party and introduces the play’s moral prayer against civil hatred.`,
+    edge: `Moral precursor to Juno’s Act III awakening.`
+  },
+  joxer: {
+    title: `“Joxer” Daly`,
+    body: `Boyle’s two-faced drinking companion. Fears Juno, flatters whoever is in power, quotes proverbs and Robert Burns ironically, and steals Boyle’s stout while pretending outrage.`,
+    edge: `Comic foil exposing the hollowness of Boyle’s “brotherhood.”`
+  },
+  mary: {
+    title: `Mary Boyle`,
+    body: `22-year-old striker reading Ibsen to rise above tenement squalor, yet seduced and left pregnant by Bentham. Rejected by all four men around her (Bentham, Jerry, Jack, Johnny), she reunites deeply with Juno.`,
+    edge: `Transition from immature idealist to resolute new mother beside Juno.`
+  },
+  johnny: {
+    title: `Johnny Boyle`,
+    body: `Maimed veteran who repeats “a principle’s a principle” yet betrayed Robbie Tancred and condemns his own pregnant sister. Executed by Irregulars once the votive candle dies.`,
+    edge: `Tragic link between the Boyle household and Ireland’s civil war.`
+  },
+  bentham: {
+    title: `Charlie Bentham`,
+    body: `Smooth-talking schoolteacher and superficial Theosophist (“Prawna”, Yogi). He drafts Ellison’s will incompetently (“first and second cousins”), impregnates Mary, and flees to England.`,
+    edge: `“Man of words, not of action” (paralleling Ibsen’s Rorlund).`
+  },
+  devine: {
+    title: `Jerry Devine`,
+    body: `Ambitious Trade Union activist who helps Boyle get a job offer to win Mary back, preaching that “humanity is above everything”—only to desert Mary instantly upon learning of her pregnancy.`,
+    edge: `Conditional love exposing the gap between socialist slogans and moral courage.`
+  },
+  creditors: {
+    title: `Mrs. Madigan & Needle Nugent`,
+    body: `Tenement neighbours who embody how money governs loyalty. Madigan pawns goods to lend Boyle cash, then demands repayment ruthlessly; Nugent scolds their funeral music, yet strips Boyle’s unpaid suit off his bed once the will fails.`,
+    edge: `Fair-weather hospitality turning into merciless debt collection.`
+  }
+};
+
+// ---------------------------------------------------------------------------
+// PERSISTENT STATE
+// ---------------------------------------------------------------------------
+let appState = {
+  activeTab: `all`,
+  mcqAnswers: {},   // { [qId]: chosenIndex }
+  mcqFilter: `all`,
+  charFilter: `all`
+};
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (err) {
+      // Ignore transient host persistence errors
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// NAVIGATION TABS
+// ---------------------------------------------------------------------------
+function switchTab(tabKey, btnEl) {
+  appState.activeTab = tabKey;
+
+  const tabButtons = document.querySelectorAll('.nav-tab');
+  tabButtons.forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.tab === tabKey);
+  });
+
+  const sections = document.querySelectorAll('.study-section');
+  sections.forEach((sec) => {
+    if (tabKey === 'all' || sec.dataset.section === tabKey) {
+      sec.classList.remove('is-hidden');
+    } else {
+      sec.classList.add('is-hidden');
+    }
+  });
+
+  if (btnEl && tabKey !== 'all') {
+    const target = document.getElementById('section-' + tabKey);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  saveState();
+}
+
+// ---------------------------------------------------------------------------
+// ACCORDIONS (ACTS & QUOTES)
+// ---------------------------------------------------------------------------
+function toggleAccordion(triggerBtn) {
+  if (!triggerBtn) return;
+  const panelId = triggerBtn.getAttribute('aria-controls');
+  const panel = panelId ? document.getElementById(panelId) : null;
+  if (!panel) return;
+  const isExpanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+  triggerBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+  panel.hidden = isExpanded;
+}
+
+function toggleAllActs(expand) {
+  const container = document.getElementById('acts-accordion');
+  if (!container) return;
+  const triggers = container.querySelectorAll('.accordion-trigger');
+  triggers.forEach((btn) => {
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    if (panel) panel.hidden = !expand;
+  });
+}
+
+function toggleAllQuotes(expand) {
+  const container = document.getElementById('quotes-self-test-list');
+  if (!container) return;
+  const triggers = container.querySelectorAll('.accordion-trigger');
+  triggers.forEach((btn) => {
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    if (panel) panel.hidden = !expand;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// CHARACTER FILTER
+// ---------------------------------------------------------------------------
+function filterCharacters(group, btnEl) {
+  appState.charFilter = group;
+  const buttons = document.querySelectorAll('[data-char-filter]');
+  buttons.forEach((b) => {
+    b.classList.toggle('btn-primary', b.dataset.charFilter === group);
+  });
+
+  const cards = document.querySelectorAll('.char-card');
+  cards.forEach((card) => {
+    const show = group === 'all' || card.dataset.group === group;
+    card.classList.toggle('is-hidden', !show);
+  });
+  saveState();
+}
+
+// ---------------------------------------------------------------------------
+// MCQ RENDER & INTERACTION
+// ---------------------------------------------------------------------------
+function renderMcq() {
+  const container = document.getElementById('mcq-container');
+  if (!container) return;
+
+  const letters = [`A`, `B`, `C`, `D`];
+  container.innerHTML = '';
+
+  MCQ_QUESTIONS.forEach((q, idx) => {
+    const chosen = appState.mcqAnswers[String(q.id)];
+    const hasAnswered = typeof chosen === 'number';
+    const isCorrect = hasAnswered && chosen === q.answer;
+
+    const card = document.createElement('article');
+    card.className = 'double-card mcq-card';
+    card.id = 'mcq-card-' + q.id;
+    card.dataset.qid = String(q.id);
+
+    // Filter visibility
+    if (appState.mcqFilter === 'unanswered' && hasAnswered) {
+      card.classList.add('is-hidden');
+    } else if (appState.mcqFilter === 'wrong' && (!hasAnswered || isCorrect)) {
+      card.classList.add('is-hidden');
+    }
+
+    const head = document.createElement('div');
+    head.className = 'mcq-q-head';
+    head.innerHTML = `<span class="kicker">Question ${idx + 1} of ${MCQ_QUESTIONS.length}</span><span class="tag">${q.category}</span>`;
+    card.appendChild(head);
+
+    const qText = document.createElement('div');
+    qText.className = 'mcq-question-text';
+    qText.textContent = q.question;
+    card.appendChild(qText);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'mcq-options';
+
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mcq-option';
+      if (hasAnswered) {
+        btn.disabled = true;
+        if (optIdx === q.answer) {
+          btn.classList.add('is-correct');
+        } else if (optIdx === chosen && chosen !== q.answer) {
+          btn.classList.add('is-wrong');
+        }
+      }
+      btn.setAttribute('onclick', `selectMcqOption(${q.id}, ${optIdx})`);
+
+      const letterSpan = document.createElement('span');
+      letterSpan.className = 'mcq-letter';
+      letterSpan.textContent = letters[optIdx];
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = optText;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+
+    const exp = document.createElement('div');
+    exp.className = 'mcq-explanation';
+    exp.hidden = !hasAnswered;
+    if (hasAnswered) {
+      const statusIcon = isCorrect
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      const statusText = isCorrect
+        ? `Verified Correct — Answer ${letters[q.answer]}`
+        : `Incorrect — Correct Answer is ${letters[q.answer]}`;
+      exp.innerHTML = `<div class="mcq-status-line">${statusIcon}<span>${statusText}</span></div><p>${q.explanation}</p>`;
+    }
+    card.appendChild(exp);
+
+    container.appendChild(card);
+  });
+
+  updateMcqDashboard();
+}
+
+function selectMcqOption(qId, optIdx) {
+  if (typeof appState.mcqAnswers[String(qId)] === 'number') return;
+  appState.mcqAnswers[String(qId)] = optIdx;
+  renderMcq();
+  saveState();
+}
+
+function updateMcqDashboard() {
+  const total = MCQ_QUESTIONS.length;
+  let answeredCount = 0;
+  let correctCount = 0;
+
+  MCQ_QUESTIONS.forEach((q) => {
+    const chosen = appState.mcqAnswers[String(q.id)];
+    if (typeof chosen === 'number') {
+      answeredCount++;
+      if (chosen === q.answer) correctCount++;
+    }
+  });
+
+  const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+  const progressPct = Math.round((answeredCount / total) * 100);
+
+  const elAns = document.getElementById('mcq-answered');
+  const elCor = document.getElementById('mcq-correct');
+  const elAcc = document.getElementById('mcq-accuracy');
+  const elBar = document.getElementById('mcq-progress-bar');
+  const elMast = document.getElementById('masthead-quiz-score');
+
+  if (elAns) elAns.textContent = `${answeredCount} / ${total}`;
+  if (elCor) elCor.textContent = String(correctCount);
+  if (elAcc) elAcc.textContent = `${pct}%`;
+  if (elBar) elBar.style.width = `${progressPct}%`;
+  if (elMast) elMast.textContent = `${correctCount} / ${total}`;
+
+  const retakeBtn = document.getElementById('retake-quiz-btn');
+  if (retakeBtn && retakeBtn.dataset.armed === 'true' && answeredCount === 0) {
+    retakeBtn.dataset.armed = 'false';
+    retakeBtn.textContent = `Retake Quiz`;
+  }
+}
+
+function filterMcq(mode, btnEl) {
+  appState.mcqFilter = mode;
+  const btns = document.querySelectorAll('[data-mcq-filter]');
+  btns.forEach((b) => {
+    b.classList.toggle('btn-primary', b.dataset.mcqFilter === mode);
+  });
+  renderMcq();
+  saveState();
+}
+
+function retakeQuiz(btnEl) {
+  const answeredCount = Object.keys(appState.mcqAnswers).length;
+  if (answeredCount === 0) {
+    const hint = document.getElementById('mcq-status-hint');
+    if (hint) hint.textContent = `Quiz is already clear — choose any answer A–D below to begin.`;
+    return;
+  }
+  if (btnEl && btnEl.dataset.armed !== 'true') {
+    btnEl.dataset.armed = 'true';
+    btnEl.textContent = `Confirm Retake`;
+    return;
+  }
+  if (btnEl) {
+    btnEl.dataset.armed = 'false';
+    btnEl.textContent = `Retake Quiz`;
+  }
+  appState.mcqAnswers = {};
+  appState.mcqFilter = 'all';
+  const btns = document.querySelectorAll('[data-mcq-filter]');
+  btns.forEach((b) => {
+    b.classList.toggle('btn-primary', b.dataset.mcqFilter === 'all');
+  });
+  renderMcq();
+  saveState();
+}
+
+// ---------------------------------------------------------------------------
+// QUOTATION SELF-TEST RENDER
+// ---------------------------------------------------------------------------
+function renderSelfTestQuotes() {
+  const list = document.getElementById('quotes-self-test-list');
+  if (!list) return;
+  list.innerHTML = '';
+
+  SELF_TEST_QUOTES.forEach((item, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'accordion-item';
+
+    const spotlightTag = item.spotlight
+      ? `<span class="tag tag-spotlight">Lecture Spotlight ★</span>`
+      : `<span class="tag">Exam Quote</span>`;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'accordion-trigger';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', `quote-panel-${item.id}`);
+    btn.setAttribute('onclick', 'toggleAccordion(this)');
+
+    btn.innerHTML = `
+      <span class="accordion-title-wrap">
+        <span style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+          ${spotlightTag}
+          <span class="kicker">${item.act} · Drill ${idx + 1}</span>
+        </span>
+        <span style="font-style:italic; font-size:1.15rem; margin-top:var(--space-xs);">${item.quote}</span>
+      </span>
+      <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    `;
+
+    const panel = document.createElement('div');
+    panel.id = `quote-panel-${item.id}`;
+    panel.className = 'accordion-panel';
+    panel.hidden = true;
+    panel.innerHTML = `
+      <table class="seven-step-table">
+        <tbody>
+          <tr><th>1. Speaker</th><td>${item.steps.speaker}</td></tr>
+          <tr><th>2. Listener</th><td>${item.steps.listener}</td></tr>
+          <tr><th>3. Occasion</th><td>${item.steps.occasion}</td></tr>
+          <tr><th>4. Theme</th><td>${item.steps.theme}</td></tr>
+          <tr><th>5. Main Idea</th><td>${item.steps.mainIdea}</td></tr>
+          <tr><th>6. Main Characters</th><td>${item.steps.characters}</td></tr>
+          <tr><th>7. Dramatic Technique</th><td>${item.steps.technique}</td></tr>
+        </tbody>
+      </table>
+    `;
+
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    list.appendChild(wrap);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// MIND MAP INTERACTORS
+// ---------------------------------------------------------------------------
+function selectStepNode(stepNum, nodeEl) {
+  const map = document.getElementById('svg-map-steps');
+  if (map) {
+    map.querySelectorAll('.svg-node').forEach((n) => n.classList.remove('is-selected'));
+  }
+  if (nodeEl) nodeEl.classList.add('is-selected');
+
+  const data = STEP_GUIDE[stepNum];
+  if (!data) return;
+  const titleEl = document.getElementById('step-detail-title');
+  const bodyEl = document.getElementById('step-detail-body');
+  const tipEl = document.getElementById('step-detail-tip');
+  if (titleEl) titleEl.textContent = data.title;
+  if (bodyEl) bodyEl.textContent = data.body;
+  if (tipEl) tipEl.textContent = data.tip;
+}
+
+function selectWebNode(nodeKey, nodeEl) {
+  const map = document.getElementById('svg-map-web');
+  if (map) {
+    map.querySelectorAll('.svg-node').forEach((n) => n.classList.remove('is-selected'));
+    if (nodeEl) {
+      nodeEl.classList.add('is-selected');
+    }
+  }
+  const data = WEB_NODES[nodeKey];
+  if (!data) return;
+  const titleEl = document.getElementById('web-detail-title');
+  const bodyEl = document.getElementById('web-detail-body');
+  const edgeEl = document.getElementById('web-detail-edge');
+  if (titleEl) titleEl.textContent = data.title;
+  if (bodyEl) bodyEl.textContent = data.body;
+  if (edgeEl) edgeEl.textContent = data.edge;
+}
+
+// ---------------------------------------------------------------------------
+// SCROLL REVEAL OBSERVER
+// ---------------------------------------------------------------------------
+function initReveals() {
+  const items = document.querySelectorAll('.reveal-item');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  items.forEach((el) => obs.observe(el));
+}
+
+// ---------------------------------------------------------------------------
+// INIT & NOTEBOOK SHIM LIFECYCLE
+// ---------------------------------------------------------------------------
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (saved.mcqAnswers && typeof saved.mcqAnswers === 'object') appState.mcqAnswers = saved.mcqAnswers;
+        if (saved.mcqFilter) appState.mcqFilter = saved.mcqFilter;
+        if (saved.charFilter) appState.charFilter = saved.charFilter;
+      }
+    } catch (err) {
+      // Proceed with default state
+    }
+  }
+
+  renderSelfTestQuotes();
+  renderMcq();
+
+  // Apply restored filters & tab without forcing scroll on initial load
+  if (appState.charFilter && appState.charFilter !== 'all') {
+    filterCharacters(appState.charFilter, null);
+  }
+  if (appState.mcqFilter && appState.mcqFilter !== 'all') {
+    filterMcq(appState.mcqFilter, null);
+  }
+  if (appState.activeTab && appState.activeTab !== 'all') {
+    switchTab(appState.activeTab, null);
+  }
+
+  initReveals();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

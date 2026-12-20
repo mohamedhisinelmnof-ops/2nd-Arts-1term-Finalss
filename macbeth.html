@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>OUT, BRIEF CANDLE — A Gothic Theatre Companion to Macbeth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Strict 5-Color Gothic Theatre Palette */
+      --bg-black: #0B0B12;
+      --bg-navy: #141B34;
+      --bg-purple: #2D1B4E;
+      --accent-violet: #6C4AB6;
+      --text-mist: #E8E6F0;
+
+      /* Derived Palette Tokens (strictly from the 5 colors above) */
+      --background: var(--bg-black);
+      --surface-container-low: var(--bg-navy);
+      --surface-container: var(--bg-navy);
+      --surface-container-high: var(--bg-purple);
+      --on-surface: var(--text-mist);
+      --on-surface-variant: rgba(232, 230, 240, 0.78);
+      --on-surface-muted: rgba(232, 230, 240, 0.66);
+      --primary: var(--accent-violet);
+      --on-primary: var(--text-mist);
+      --outline: rgba(108, 74, 182, 0.75);
+      --outline-variant: rgba(108, 74, 182, 0.36);
+      --outline-mist: rgba(232, 230, 240, 0.16);
+
+      /* Semantic Tokens Harmonized Within Strict Palette */
+      --positive: var(--accent-violet);
+      --warning: var(--bg-purple);
+      --error: var(--bg-purple);
+      --focus: var(--text-mist);
+
+      /* Surface Tints & Gothic Effects */
+      --tint-violet: rgba(108, 74, 182, 0.20);
+      --tint-violet-strong: rgba(108, 74, 182, 0.34);
+      --tint-purple: rgba(45, 27, 78, 0.72);
+      --tint-navy: rgba(20, 27, 52, 0.88);
+      --bg-black-65: rgba(11, 11, 18, 0.65);
+      --bg-black-72: rgba(11, 11, 18, 0.72);
+      --bg-black-78: rgba(11, 11, 18, 0.78);
+      --bg-black-85: rgba(11, 11, 18, 0.85);
+      --bg-black-94: rgba(11, 11, 18, 0.94);
+      --fog-stage: radial-gradient(circle at 50% 50%, rgba(45, 27, 78, 0.45), var(--bg-black) 78%);
+      --glow-text: 0 2px 18px rgba(108, 74, 182, 0.55);
+      --glow-card: 0 0 26px rgba(108, 74, 182, 0.18), inset 0 1px 0 rgba(232, 230, 240, 0.10);
+      --glow-active: 0 0 30px rgba(108, 74, 182, 0.40), inset 0 1px 0 rgba(232, 230, 240, 0.18);
+      --fog-layer: radial-gradient(ellipse 70% 50% at 15% 10%, rgba(45, 27, 78, 0.55), transparent 65%),
+                   radial-gradient(ellipse 65% 45% at 85% 15%, rgba(20, 27, 52, 0.80), transparent 65%),
+                   radial-gradient(ellipse 55% 40% at 50% 0%, rgba(108, 74, 182, 0.22), transparent 60%);
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+
+      /* Fonts */
+      --font-headline: 'Cinzel', 'Playfair Display', Georgia, serif;
+      --font-body: 'Playfair Display', 'Amiri', Georgia, serif;
+      --font-arabic: 'Amiri', 'Playfair Display', serif;
+      --font-label: 'Cinzel', Georgia, serif;
+
+      /* Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.78rem;
+
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    body {
+      background-image: var(--fog-layer);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Bilingual / Arabic Support */
+    .ar {
+      font-family: var(--font-arabic);
+      letter-spacing: 0;
+      text-transform: none;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    /* Playbill Header */
+    .playbill-hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--bg-purple) 0%, var(--bg-navy) 52%, var(--bg-black) 100%);
+      border: var(--hairline-strong);
+      box-shadow: var(--glow-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      overflow: hidden;
+    }
+    .playbill-hero::before {
+      content: "";
+      position: absolute;
+      inset: var(--space-sm);
+      border: 1px solid var(--outline-mist);
+      border-radius: var(--rounded);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+      text-shadow: var(--glow-text);
+    }
+    .hero-arabic-title {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+    .hero-subtitle {
+      font-style: italic;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 auto var(--space-lg) auto;
+    }
+    .hero-epigraph {
+      max-width: 58ch;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--bg-black-65);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-style: italic;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+    .hero-epigraph cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--on-surface-muted);
+    }
+
+    /* Exam Readiness Telemetry Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--tint-navy);
+      border: var(--hairline);
+      box-shadow: var(--glow-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-muted);
+    }
+
+    /* Main Playbill Tab Navigation */
+    .nav-bar-wrap {
+      background: var(--bg-navy);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--glow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      flex: 1 1 auto;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--bg-black);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--bg-purple);
+      color: var(--on-surface);
+      box-shadow: var(--glow-card);
+    }
+    .tab-btn[aria-selected="true"],
+    .tab-btn.active {
+      background: var(--accent-violet);
+      color: var(--on-primary);
+      border-color: var(--text-mist);
+      box-shadow: var(--glow-active);
+    }
+    .tab-ar {
+      font-family: var(--font-arabic);
+      font-size: 0.92rem;
+      font-weight: 400;
+      opacity: 0.92;
+    }
+
+    /* Section Containers */
+    .study-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-long) var(--ease-out);
+    }
+    .study-section.active {
+      display: flex;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      border-bottom: var(--hairline-strong);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Gothic Playbill Card */
+    .playbill-card {
+      background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-black-94) 100%);
+      border: var(--hairline);
+      box-shadow: var(--glow-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .playbill-card.featured {
+      background: linear-gradient(165deg, var(--bg-purple) 0%, var(--bg-navy) 70%);
+      border-color: var(--outline);
+    }
+    .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--accent-violet);
+      color: var(--text-mist);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .pill-badge.outline {
+      background: var(--bg-purple);
+      border: var(--hairline-strong);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Sub-tabs (Acts, Characters/Symbols, Essay/Themes, Mind Map switcher) */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sub-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--bg-black);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .sub-btn:hover {
+      background: var(--bg-purple);
+      color: var(--on-surface);
+    }
+    .sub-btn.active {
+      background: var(--accent-violet);
+      color: var(--on-primary);
+      border-color: var(--text-mist);
+      box-shadow: var(--glow-card);
+    }
+
+    /* Quotes & Callouts */
+    blockquote.drama-quote {
+      margin: 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--bg-black-72);
+      border-left: 3px solid var(--accent-violet);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-style: italic;
+      color: var(--on-surface);
+    }
+    blockquote.drama-quote footer {
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .accordion-item {
+      background: var(--bg-navy);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--glow-card);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--tint-purple);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      background: var(--bg-purple);
+      border-bottom: var(--hairline);
+    }
+    .accordion-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .accordion-meta {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-lg);
+      background: var(--bg-black-78);
+    }
+    .accordion-panel.open {
+      display: block;
+    }
+
+    /* 7-Step Comment Grid */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-box {
+      background: var(--bg-navy);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--accent-violet);
+      color: var(--text-mist);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .action-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--accent-violet);
+      color: var(--text-mist);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .action-btn:hover {
+      background: var(--bg-purple);
+      box-shadow: var(--glow-active);
+    }
+    .action-btn.secondary {
+      background: var(--bg-black);
+      color: var(--on-surface);
+    }
+    .action-btn.secondary:hover {
+      background: var(--bg-purple);
+    }
+
+    /* Search & Filter Inputs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .gothic-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--bg-black);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+
+    /* MCQ Quiz */
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-black);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-purple), var(--accent-violet));
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .mcq-card {
+      background: var(--bg-navy);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--glow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mcq-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--bg-black);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mcq-opt:hover:not(:disabled) {
+      background: var(--bg-purple);
+      box-shadow: var(--glow-card);
+    }
+    .mcq-opt:disabled { cursor: default; }
+    .mcq-opt.correct-choice {
+      background: var(--accent-violet);
+      border-color: var(--text-mist);
+      box-shadow: var(--glow-active);
+      font-weight: 600;
+    }
+    .mcq-opt.wrong-choice {
+      background: var(--bg-purple);
+      border: 2px dashed var(--text-mist);
+      opacity: 0.88;
+    }
+    .mcq-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .mcq-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--bg-black-85);
+      border: var(--hairline-strong);
+      display: none;
+    }
+    .mcq-feedback.visible {
+      display: block;
+    }
+
+    /* Mind Map Canvas */
+    .mindmap-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-stage {
+      background: var(--fog-stage);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-card);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      display: block;
+    }
+    .map-node {
+      cursor: pointer;
+    }
+    .map-node rect, .map-node circle, .map-node ellipse {
+      transition: fill var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .map-node:hover rect,
+    .map-node:hover circle,
+    .map-node:hover ellipse,
+    .map-node.selected rect,
+    .map-node.selected circle,
+    .map-node.selected ellipse {
+      fill: var(--accent-violet);
+      stroke: var(--text-mist);
+    }
+    .map-detail-panel {
+      background: linear-gradient(180deg, var(--bg-purple) 0%, var(--bg-navy) 100%);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--glow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    /* Essay Outline Typography */
+    .essay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .essay-part {
+      background: var(--bg-black-65);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .essay-part h4 {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .essay-part ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+    }
+    .essay-part li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Table for Quick Reference */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    table.gothic-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.gothic-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-purple);
+      border-bottom: var(--hairline-strong);
+      color: var(--on-surface);
+    }
+    table.gothic-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 880px) {
+      .two-col-grid,
+      .mindmap-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .playbill-hero {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .tab-btn {
+        flex: 1 1 calc(50% - var(--space-sm));
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Playbill Header -->
+    <header class="playbill-hero">
+      <p class="hero-kicker">
+        <i data-lucide="flame" aria-hidden="true"></i>
+        <span>Drama Final Exam Companion &middot; William Shakespeare</span>
+        <span aria-hidden="true">&middot;</span>
+        <span class="ar" lang="ar" dir="rtl">دليل المراجعة النهائية</span>
+      </p>
+      <h1 class="hero-title">OUT, BRIEF CANDLE</h1>
+      <p class="hero-arabic-title" lang="ar" dir="rtl">الشمعة الفانية</p>
+      <p class="hero-subtitle">A Gothic Theatre Study Guide to <em>Macbeth</em> — Grounded Strictly in the Selected Criticism &amp; Play Text Compiled by Dr. Ayman I. Elhalafawy</p>
+      <blockquote class="hero-epigraph">
+        “Fair is foul, and foul is fair: / Hover through the fog and filthy air.”
+        <cite>ACT I, SCENE I &mdash; THE THREE WITCHES UPON THE HEATH</cite>
+      </blockquote>
+    </header>
+
+    <!-- Readiness Telemetry Strip -->
+    <section class="kpi-strip" aria-label="Exam Study Progress">
+      <div class="kpi-card">
+        <span class="kpi-label"><span>Play Mastery</span><i data-lucide="book-open" aria-hidden="true"></i></span>
+        <span class="kpi-value" id="kpi-acts-value">Act I / V</span>
+        <span class="kpi-note">Complete Acts I&ndash;V, 13 characters &amp; 6 symbols</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label"><span>MCQ Arena Score</span><i data-lucide="award" aria-hidden="true"></i></span>
+        <span class="kpi-value" id="kpi-mcq-value">0 / 15</span>
+        <span class="kpi-note" id="kpi-mcq-note">0 answered &middot; Instant PDF feedback</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label"><span>Essay Vault</span><i data-lucide="scroll-text" aria-hidden="true"></i></span>
+        <span class="kpi-value" id="kpi-essay-value">0 / 4</span>
+        <span class="kpi-note">Core exam essay outlines reviewed</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label"><span>Quotation Lab</span><i data-lucide="feather" aria-hidden="true"></i></span>
+        <span class="kpi-value" id="kpi-quote-value">0 / 9</span>
+        <span class="kpi-note">7-step analyses marked mastered</span>
+      </div>
+    </section>
+
+    <!-- Playbill Navigation Bar -->
+    <nav class="nav-bar-wrap" aria-label="Study Companion Sections">
+      <div class="main-tabs" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="nav-tab-play" onclick="switchSection('play')">
+          <i data-lucide="castle" aria-hidden="true"></i>
+          <span>I. Complete Play</span>
+          <span class="tab-ar" lang="ar" dir="rtl">الشرح الكامل</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="nav-tab-mcq" onclick="switchSection('mcq')">
+          <i data-lucide="help-circle" aria-hidden="true"></i>
+          <span>II. MCQ Arena (15)</span>
+          <span class="tab-ar" lang="ar" dir="rtl">اختبار</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="nav-tab-themes" onclick="switchSection('themes')">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>III. Themes &amp; Essays</span>
+          <span class="tab-ar" lang="ar" dir="rtl">الثيمات والمقالات</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="nav-tab-quotes" onclick="switchSection('quotes')">
+          <i data-lucide="quote" aria-hidden="true"></i>
+          <span>IV. Quotation Lab</span>
+          <span class="tab-ar" lang="ar" dir="rtl">الاقتباسات</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="nav-tab-maps" onclick="switchSection('maps')">
+          <i data-lucide="network" aria-hidden="true"></i>
+          <span>V. Mind Maps</span>
+          <span class="tab-ar" lang="ar" dir="rtl">الخرائط الذهنية</span>
+        </button>
+      </div>
+      <button type="button" class="sub-btn" id="btn-show-all" onclick="toggleAllSections()">
+        <i data-lucide="layers" aria-hidden="true"></i>
+        <span>Show All Sections</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         SECTION I: COMPLETE PLAY EXPLANATION
+         ========================================================= -->
+    <section id="sec-play" class="study-section active" aria-labelledby="heading-play">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="heading-play">I. Complete Play Explanation <span class="ar" lang="ar" dir="rtl">&mdash; الشرح الكامل للمسرحية</span></h2>
+          <p class="section-sub">Tragic structure, supernatural atmosphere, Act-by-Act progression (Acts I&ndash;V), full Dramatis Personae, and recurring dramatic symbols.</p>
+        </div>
+        <span class="pill-badge">Acts I &ndash; V &middot; 13 Characters &middot; 6 Symbols</span>
+      </div>
+
+      <!-- Background & Tragic Hero Framework -->
+      <div class="card-grid">
+        <article class="playbill-card featured">
+          <div class="card-kicker">
+            <span>Tragic Framework</span>
+            <span class="pill-badge outline">Shakespearean Tragedy</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-headline);">The Tragic Hero &amp; <em>Hamartia</em> (Vaulting Ambition)</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            In the selected criticism, Macbeth stands as a <strong>typical Shakespearean tragic hero</strong>: he possesses a towering personality and exceptional qualities—praised at the outset as “a valiant cousin,” “a worthy gentleman,” and “a peerless kinsman.” Yet his major flaw (<em>hamartia</em>) is unbridled, <strong>“vaulting ambition.”</strong> Because he retains conscience, a sense of honour, and a vivid poetic imagination, his downfall excites our <strong>sympathy and pity</strong> rather than reducing him to a simple villain.
+          </p>
+        </article>
+
+        <article class="playbill-card">
+          <div class="card-kicker">
+            <span>Atmosphere &amp; Staging</span>
+            <span class="pill-badge outline">Supernatural Darkness</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-headline);">Jacobean Shadow, Fog &amp; Evil</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            The play opens in thunder, lightning, and “fog and filthy air,” establishing a dark world where moral boundaries blur (“Fair is foul, and foul is fair”). The witches’ prophecies, the bloody “dagger of the mind,” Banquo’s ghost, Hecate’s pit of Acheron, and the three apparitions heighten the pervasive sense of fear—yet Shakespeare makes clear that evil springs from <strong>Macbeth’s free choice</strong>, not coercion.
+          </p>
+        </article>
+      </div>
+
+      <!-- Act-by-Act Explorer -->
+      <div class="playbill-card">
+        <div class="card-kicker">
+          <span>Act-by-Act Breakdown <span class="ar" lang="ar" dir="rtl">(الفصول الخمسة)</span></span>
+          <span class="pill-badge outline">Select an Act to Inspect</span>
+        </div>
+        <div class="sub-tabs" role="tablist" aria-label="Select Play Act">
+          <button type="button" class="sub-btn active" id="act-btn-1" onclick="selectAct(1)">Act I: Temptation</button>
+          <button type="button" class="sub-btn" id="act-btn-2" onclick="selectAct(2)">Act II: Regicide</button>
+          <button type="button" class="sub-btn" id="act-btn-3" onclick="selectAct(3)">Act III: Paranoia</button>
+          <button type="button" class="sub-btn" id="act-btn-4" onclick="selectAct(4)">Act IV: Apparitions</button>
+          <button type="button" class="sub-btn" id="act-btn-5" onclick="selectAct(5)">Act V: Retribution</button>
+        </div>
+        <div id="act-detail-panel" class="two-col-grid" style="margin-top: var(--space-sm);"></div>
+      </div>
+
+      <!-- Characters & Symbols Switcher -->
+      <div class="playbill-card">
+        <div class="section-header" style="border-bottom: var(--hairline); padding-bottom: var(--space-sm);">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-headline);">Dramatis Personae &amp; Symbolic Motifs <span class="ar" lang="ar" dir="rtl">(الشخصيات والرموز)</span></h3>
+            <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);">Inspect all 13 characters from the play and the 6 core dramatic symbols.</p>
+          </div>
+          <div class="sub-tabs">
+            <button type="button" class="sub-btn active" id="roster-btn-chars" onclick="switchRoster('chars')">13 Characters</button>
+            <button type="button" class="sub-btn" id="roster-btn-symbols" onclick="switchRoster('symbols')">6 Key Symbols</button>
+          </div>
+        </div>
+
+        <div id="roster-chars-wrap">
+          <div class="filter-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="char-search">Filter Characters by Name or Role</label>
+              <input type="text" id="char-search" class="gothic-input" placeholder="Type e.g. Banquo, Macduff, Witches, Porter…" oninput="filterCharacters(this.value)">
+            </div>
+            <div class="sub-tabs">
+              <button type="button" class="sub-btn active" id="char-cat-all" onclick="filterCharGroup('all')">All (13)</button>
+              <button type="button" class="sub-btn" id="char-cat-usurpers" onclick="filterCharGroup('usurpers')">Inverness &amp; Spirits</button>
+              <button type="button" class="sub-btn" id="char-cat-crown" onclick="filterCharGroup('crown')">Scotland &amp; Avengers</button>
+            </div>
+          </div>
+          <div class="card-grid" id="characters-grid"></div>
+        </div>
+
+        <div id="roster-symbols-wrap" style="display:none;">
+          <div class="card-grid" id="symbols-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION II: MCQ ARENA (15 QUESTIONS)
+         ========================================================= -->
+    <section id="sec-mcq" class="study-section" aria-labelledby="heading-mcq">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="heading-mcq">II. MCQ Arena <span class="ar" lang="ar" dir="rtl">&mdash; ساحة الاختيار من متعدد (15 سؤالاً)</span></h2>
+          <p class="section-sub">Fifteen exam-style questions testing plot, prophecies, dramatic irony, symbols, and PDF criticism with instant explanations.</p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+          <span class="pill-badge" id="mcq-live-badge">Score: 0 / 15</span>
+          <button type="button" class="action-btn secondary" id="btn-reset-mcq" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Retake Quiz</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="playbill-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="field-label" id="mcq-progress-label">Progress: 0 of 15 Answered</span>
+          <span class="field-label" id="mcq-accuracy-label">Accuracy: —</span>
+        </div>
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="mcq-progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="mcq-summary-banner" class="playbill-card featured" style="display:none;"></div>
+
+      <div class="accordion-list" id="mcq-container"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION III: THEMES & ESSAY VAULT
+         ========================================================= -->
+    <section id="sec-themes" class="study-section" aria-labelledby="heading-themes">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="heading-themes">III. Themes &amp; Essay Vault <span class="ar" lang="ar" dir="rtl">&mdash; المقالات الأساسية والثيمات</span></h2>
+          <p class="section-sub">The 4 core Final Exam essay outlines from Dr. Ayman’s criticism first, followed by 5 essential supporting themes.</p>
+        </div>
+        <span class="pill-badge">4 Core Exam Essays + 5 Themes</span>
+      </div>
+
+      <div class="playbill-card">
+        <div class="card-kicker">
+          <span>Primary Exam Essay Outlines (Selected Criticism)</span>
+          <span class="pill-badge outline">Click to Mark Reviewed &amp; Inspect</span>
+        </div>
+        <div class="accordion-list" id="essays-container"></div>
+      </div>
+
+      <div class="playbill-card">
+        <div class="card-kicker">
+          <span>Additional Essential Themes in <em>Macbeth</em></span>
+          <span class="pill-badge outline">5 Supporting Themes</span>
+        </div>
+        <div class="card-grid" id="extra-themes-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION IV: QUOTATION LAB
+         ========================================================= -->
+    <section id="sec-quotes" class="study-section" aria-labelledby="heading-quotes">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="heading-quotes">IV. Quotation Lab <span class="ar" lang="ar" dir="rtl">&mdash; معمل الاقتباسات ونموذج التعليق</span></h2>
+          <p class="section-sub">Master Dr. Ayman’s fixed 7-step comment template, study 3 full academic model answers, and drill all 9 PDF quotations.</p>
+        </div>
+        <span class="pill-badge">7-Step Model &middot; 3 Worked Answers &middot; 9 Quotations</span>
+      </div>
+
+      <!-- Fixed 7-Step Template -->
+      <div class="playbill-card featured">
+        <div class="card-kicker">
+          <span>Dr. Ayman’s Fixed Comment Formula</span>
+          <span class="pill-badge outline">7 Required Steps</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          <em>“These words are spoken by [1. Speaker] to [2. Listener] when [3. Occasion]. The importance of these words stems from the fact that they shed light on: [4. Theme], [5. Main idea], [6. Main characters], and [7. Dramatic technique].”</em>
+        </p>
+        <div class="step-grid">
+          <div class="step-box"><div class="step-box-label"><span class="step-num">1</span> Speaker</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Who delivers the lines (or writes the letter).</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">2</span> Listener</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Addressee on stage, or “himself” in a soliloquy.</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">3</span> Occasion</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Exact dramatic situation (Act, Scene, trigger event).</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">4</span> Theme</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Core motif: ambition, deception, guilt, irony, evil.</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">5</span> Main Idea</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">What the speech reveals morally or dramatically.</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">6</span> Main Characters</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Traits or contrasts illuminated in speaker/listener.</span></div>
+          <div class="step-box"><div class="step-box-label"><span class="step-num">7</span> Technique</div><span style="color:var(--on-surface-variant); font-size:0.9rem;">Soliloquy, dramatic irony, contrast, imagery, foreshadowing.</span></div>
+        </div>
+      </div>
+
+      <!-- 3 Full Worked Academic Model Answers -->
+      <div class="playbill-card">
+        <div class="card-kicker">
+          <span>Worked Academic Model Answers</span>
+          <span class="pill-badge outline">3 Complete Exam Responses</span>
+        </div>
+        <div class="sub-tabs" role="tablist" aria-label="Select Worked Model Answer">
+          <button type="button" class="sub-btn active" id="model-btn-0" onclick="selectModelAnswer(0)">Model 1: Duncan (I.iv)</button>
+          <button type="button" class="sub-btn" id="model-btn-1" onclick="selectModelAnswer(1)">Model 2: “If it were done” (I.vii)</button>
+          <button type="button" class="sub-btn" id="model-btn-2" onclick="selectModelAnswer(2)">Model 3: “She should have died” (V.v)</button>
+        </div>
+        <div id="worked-model-display" style="margin-top:var(--space-sm);"></div>
+      </div>
+
+      <!-- 9 Key PDF Quotations (Collapsible 7-Step Analyses) -->
+      <div class="playbill-card">
+        <div class="section-header" style="border-bottom:var(--hairline); padding-bottom:var(--space-sm);">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-headline);">The 9 Key PDF Quotations <span class="ar" lang="ar" dir="rtl">(التحليل الكامل للاقتباسات التسعة)</span></h3>
+            <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);">Open any quotation to inspect its full 7-step breakdown, or hide steps to test yourself before the exam.</p>
+          </div>
+          <button type="button" class="sub-btn" id="btn-toggle-selftest" onclick="toggleQuoteSelfTest()">
+            <i data-lucide="eye-off" aria-hidden="true"></i>
+            <span>Self-Test Mode: Off</span>
+          </button>
+        </div>
+        <div class="accordion-list" id="quotes-accordion"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION V: TWO MYSTERIOUS MIND MAPS
+         ========================================================= -->
+    <section id="sec-maps" class="study-section" aria-labelledby="heading-maps">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="heading-maps">V. Two Mysterious Mind Maps <span class="ar" lang="ar" dir="rtl">&mdash; الخرائط الذهنية التفاعلية</span></h2>
+          <p class="section-sub">Click any glowing node in either schematic to inspect exam hints, dramatic links, and key PDF quotes.</p>
+        </div>
+        <div class="sub-tabs" role="tablist" aria-label="Select Mind Map">
+          <button type="button" class="sub-btn active" id="map-btn-1" onclick="selectMindMap(1)">Map 1: 7 Comment Steps</button>
+          <button type="button" class="sub-btn" id="map-btn-2" onclick="selectMindMap(2)">Map 2: Character &amp; Conflict Web</button>
+        </div>
+      </div>
+
+      <!-- Map 1 -->
+      <div id="mindmap-view-1" class="mindmap-shell">
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind Map 1: The 7 Quotation Comment Steps">
+            <defs>
+              <filter id="violetGlow1" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <marker id="arrowHead1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-violet)"/>
+              </marker>
+            </defs>
+
+            <!-- Connectors -->
+            <line x1="380" y1="250" x2="155" y2="95" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="380" y2="75" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="605" y2="95" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="635" y2="265" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="565" y2="415" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="195" y2="415" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+            <line x1="380" y1="250" x2="125" y2="265" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrowHead1)"/>
+
+            <!-- Central Node -->
+            <g class="map-node selected" data-map="1" data-node="center" tabindex="0" onclick="inspectMapNode(1, 'center')" onkeydown="handleMapKey(event, 1, 'center')">
+              <ellipse cx="380" cy="250" rx="108" ry="52" fill="var(--bg-purple)" stroke="var(--text-mist)" stroke-width="2" filter="url(#violetGlow1)"/>
+              <text x="380" y="242" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="15" font-weight="700">QUOTATION</text>
+              <text x="380" y="264" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13">7-STEP COMMENT</text>
+            </g>
+
+            <!-- 7 Branches -->
+            <g class="map-node" data-map="1" data-node="speaker" tabindex="0" onclick="inspectMapNode(1, 'speaker')" onkeydown="handleMapKey(event, 1, 'speaker')">
+              <rect x="45" y="45" width="185" height="58" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="137" y="70" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">1. SPEAKER</text>
+              <text x="137" y="90" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Who utters the lines?</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="listener" tabindex="0" onclick="inspectMapNode(1, 'listener')" onkeydown="handleMapKey(event, 1, 'listener')">
+              <rect x="287" y="22" width="186" height="56" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="380" y="47" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">2. LISTENER</text>
+              <text x="380" y="66" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">To whom / Soliloquy?</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="occasion" tabindex="0" onclick="inspectMapNode(1, 'occasion')" onkeydown="handleMapKey(event, 1, 'occasion')">
+              <rect x="530" y="45" width="185" height="58" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="622" y="70" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">3. OCCASION</text>
+              <text x="622" y="90" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Act, Scene &amp; trigger</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="theme" tabindex="0" onclick="inspectMapNode(1, 'theme')" onkeydown="handleMapKey(event, 1, 'theme')">
+              <rect x="552" y="236" width="185" height="58" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="644" y="261" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">4. THEME</text>
+              <text x="644" y="281" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Ambition, guilt, deceit</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="idea" tabindex="0" onclick="inspectMapNode(1, 'idea')" onkeydown="handleMapKey(event, 1, 'idea')">
+              <rect x="475" y="395" width="195" height="60" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="572" y="421" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">5. MAIN IDEA</text>
+              <text x="572" y="441" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Core dramatic insight</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="characters" tabindex="0" onclick="inspectMapNode(1, 'characters')" onkeydown="handleMapKey(event, 1, 'characters')">
+              <rect x="92" y="395" width="205" height="60" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="194" y="421" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">6. CHARACTERS</text>
+              <text x="194" y="441" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Traits &amp; contrasts shown</text>
+            </g>
+
+            <g class="map-node" data-map="1" data-node="technique" tabindex="0" onclick="inspectMapNode(1, 'technique')" onkeydown="handleMapKey(event, 1, 'technique')">
+              <rect x="22" y="236" width="188" height="58" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="116" y="261" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">7. TECHNIQUE</text>
+              <text x="116" y="281" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Irony, soliloquy, contrast</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="map-detail-panel" id="map-detail-1" aria-live="polite"></aside>
+      </div>
+
+      <!-- Map 2 -->
+      <div id="mindmap-view-2" class="mindmap-shell" style="display:none;">
+        <div class="svg-stage">
+          <svg viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind Map 2: Characters, Prophecy and Conflict Web">
+            <defs>
+              <filter id="violetGlow2" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <marker id="arrowHead2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-violet)"/>
+              </marker>
+            </defs>
+
+            <!-- Labeled Arrows -->
+            <line x1="190" y1="100" x2="335" y2="225" stroke="var(--accent-violet)" stroke-width="2.2" marker-end="url(#arrowHead2)"/>
+            <rect x="175" y="136" width="142" height="22" rx="4" fill="var(--bg-black)" stroke="var(--accent-violet)" stroke-width="1"/>
+            <text x="246" y="151" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="10" font-weight="600">PROPHECY / INFLUENCE</text>
+
+            <line x1="590" y1="100" x2="445" y2="225" stroke="var(--accent-violet)" stroke-width="2.2" marker-end="url(#arrowHead2)"/>
+            <rect x="462" y="136" width="142" height="22" rx="4" fill="var(--bg-black)" stroke="var(--accent-violet)" stroke-width="1"/>
+            <text x="533" y="151" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="10" font-weight="600">MANIPULATION / BOND</text>
+
+            <line x1="175" y1="415" x2="335" y2="295" stroke="var(--accent-violet)" stroke-width="2.2" marker-end="url(#arrowHead2)"/>
+            <rect x="166" y="346" width="122" height="22" rx="4" fill="var(--bg-black)" stroke="var(--accent-violet)" stroke-width="1"/>
+            <text x="227" y="361" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="10" font-weight="600">LOYALTY / ENVY</text>
+
+            <line x1="390" y1="90" x2="390" y2="205" stroke="var(--accent-violet)" stroke-width="2.2" marker-end="url(#arrowHead2)"/>
+            <rect x="326" y="128" width="128" height="22" rx="4" fill="var(--bg-black)" stroke="var(--accent-violet)" stroke-width="1"/>
+            <text x="390" y="143" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="10" font-weight="600">DRAMATIC IRONY</text>
+
+            <line x1="595" y1="415" x2="445" y2="295" stroke="var(--accent-violet)" stroke-width="2.2" marker-end="url(#arrowHead2)"/>
+            <rect x="488" y="346" width="132" height="22" rx="4" fill="var(--bg-black)" stroke="var(--accent-violet)" stroke-width="1"/>
+            <text x="554" y="361" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="10" font-weight="600">REVENGE / JUSTICE</text>
+
+            <!-- Central Macbeth Node -->
+            <g class="map-node selected" data-map="2" data-node="macbeth" tabindex="0" onclick="inspectMapNode(2, 'macbeth')" onkeydown="handleMapKey(event, 2, 'macbeth')">
+              <ellipse cx="390" cy="260" rx="102" ry="50" fill="var(--bg-purple)" stroke="var(--text-mist)" stroke-width="2" filter="url(#violetGlow2)"/>
+              <text x="390" y="253" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="16" font-weight="700">MACBETH</text>
+              <text x="390" y="274" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.88">Tragic Hero &middot; Vaulting Ambition</text>
+            </g>
+
+            <!-- Surrounding Nodes -->
+            <g class="map-node" data-map="2" data-node="witches" tabindex="0" onclick="inspectMapNode(2, 'witches')" onkeydown="handleMapKey(event, 2, 'witches')">
+              <rect x="35" y="42" width="205" height="62" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="137" y="68" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">WITCHES &amp; HECATE</text>
+              <text x="137" y="88" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Prophecies &amp; Apparitions</text>
+            </g>
+
+            <g class="map-node" data-map="2" data-node="duncan" tabindex="0" onclick="inspectMapNode(2, 'duncan')" onkeydown="handleMapKey(event, 2, 'duncan')">
+              <rect x="295" y="24" width="190" height="62" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="390" y="50" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">KING DUNCAN</text>
+              <text x="390" y="70" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Trust &amp; Regicide</text>
+            </g>
+
+            <g class="map-node" data-map="2" data-node="lady" tabindex="0" onclick="inspectMapNode(2, 'lady')" onkeydown="handleMapKey(event, 2, 'lady')">
+              <rect x="540" y="42" width="205" height="62" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="642" y="68" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">LADY MACBETH</text>
+              <text x="642" y="88" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Partner of Greatness &amp; Guilt</text>
+            </g>
+
+            <g class="map-node" data-map="2" data-node="banquo" tabindex="0" onclick="inspectMapNode(2, 'banquo')" onkeydown="handleMapKey(event, 2, 'banquo')">
+              <rect x="35" y="415" width="215" height="64" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="142" y="442" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">BANQUO &amp; FLEANCE</text>
+              <text x="142" y="462" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Moral Contrast &amp; Royal Line</text>
+            </g>
+
+            <g class="map-node" data-map="2" data-node="macduff" tabindex="0" onclick="inspectMapNode(2, 'macduff')" onkeydown="handleMapKey(event, 2, 'macduff')">
+              <rect x="530" y="415" width="215" height="64" rx="8" fill="var(--bg-navy)" stroke="var(--accent-violet)" stroke-width="2"/>
+              <text x="637" y="442" text-anchor="middle" fill="var(--text-mist)" font-family="Cinzel, serif" font-size="13" font-weight="700">MACDUFF &amp; MALCOLM</text>
+              <text x="637" y="462" text-anchor="middle" fill="var(--text-mist)" font-family="Playfair Display, serif" font-size="11" opacity="0.82">Fife Slaughter &amp; Restoration</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="map-detail-panel" id="map-detail-2" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <span>Source Basis: <em>William Shakespeare&rsquo;s Macbeth: Selected Criticism &amp; Text</em>, compiled and edited by Dr. Ayman I. Elhalafawy (Kafrelsheikh University).</span>
+      <span>OUT, BRIEF CANDLE &middot; <span class="ar" lang="ar" dir="rtl">الشمعة الفانية</span></span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==========================================================
+       DATA STORE — STRICTLY GROUNDED IN UPLOADED PDF
+       ========================================================== */
+
+    const ACTS_DATA = {
+      1: {
+        title: `Act I: Prophecy, Temptation & the Seeds of Regicide`,
+        arabic: `الفصل الأول: النبوءة والإغواء`,
+        summary: `Set amid thunder, lightning, and "fog and filthy air," Act I introduces Scotland's moral inversion ("Fair is foul, and foul is fair"). Returning victorious from battle, Macbeth and Banquo meet the Three Witches, who hail Macbeth as Thane of Glamis, Thane of Cawdor, and future King—and promise Banquo he shall "get kings, though thou be none." When Ross and Angus confirm Macbeth is Thane of Cawdor, Banquo warns that "instruments of darkness" win us with honest trifles to betray us in deepest consequence. At court, Duncan mourns the former Cawdor's betrayal ("no art to find the mind's construction in the face"), ironically praises Macbeth as "worthiest cousin," and names Malcolm Prince of Cumberland—an obstacle Macbeth decides he must "o'erleap." At Inverness, Lady Macbeth reads Macbeth's letter, fears he is "too full o' the milk of human kindness," invokes spirits to "unsex me here," and spurs his wavering conscience ("vaulting ambition") into resolving on Duncan's murder.`,
+        scenes: [
+          `Scene I (Desert Place): Witches plan to meet Macbeth after the battle.`,
+          `Scene III (Heath): Prophecies to Macbeth & Banquo; Cawdor confirmed; Macbeth's horrified imaginings.`,
+          `Scene IV (Palace): Duncan's tragic trust in Macbeth; Malcolm named heir; Macbeth invokes darkness.`,
+          `Scene V (Inverness): Lady Macbeth reads the letter, prays for cruelty, counsels "look like the innocent flower."`,
+          `Scene VII (Castle): Macbeth's "If it were done" soliloquy; Lady Macbeth shames his hesitation and scripts the grooms' framing.`
+        ],
+        quote: `I have no spur / To prick the sides of my intent, but only / Vaulting ambition, which o'erleaps itself / And falls on the other.`,
+        quoteRef: `Macbeth &mdash; Act I, Scene VII`
+      },
+      2: {
+        title: `Act II: The Dagger of the Mind, Regicide & Hell-Gate`,
+        arabic: `الفصل الثاني: الخنجر الذهني ومقتل الملك`,
+        summary: `At midnight, Banquo resists "cursed thoughts" and pledges loyalty only with a clear conscience. Alone, Macbeth hallucinates a blood-stained dagger ("a dagger of the mind, a false creation, / Proceeding from the heat-oppressed brain") before the bell summons him to kill Duncan. Lady Macbeth awaits nervously—confessing she could not kill Duncan herself because he resembled her father as he slept—and scolds Macbeth ("Infirm of purpose!") when he returns unable to say "Amen" and haunted by a voice crying "Sleep no more! Macbeth does murder sleep." While Macbeth despairs that "all great Neptune's ocean" cannot clean his hands, Lady Macbeth insists "a little water clears us of this deed." Knocking wakes the drunken Porter, who imagines himself "porter of hell-gate." Macduff discovers the body, Macbeth slays the grooms in feigned fury, Lady Macbeth faints, Malcolm and Donalbain flee in fear, and Macduff rides to Fife rather than Macbeth's coronation at Scone.`,
+        scenes: [
+          `Scene I (Court): Banquo's caution; Macbeth's blood-stained phantom dagger; the fatal bell.`,
+          `Scene II (Chamber): Murder of Duncan; "Sleep no more"; Lady Macbeth smears the drugged grooms.`,
+          `Scene III (Gate): Porter's hell-gate comedy; Macduff discovers treason; royal sons flee.`,
+          `Scene IV (Outside): Ross & Old Man note unnatural omens; Macbeth named king at Scone; Macduff goes to Fife.`
+        ],
+        quote: `Will all great Neptune's ocean wash this blood / Clean from my hand? No, this my hand will rather / The multitudinous seas in incarnadine, / Making the green one red.`,
+        quoteRef: `Macbeth &mdash; Act II, Scene II`
+      },
+      3: {
+        title: `Act III: The Fruitless Crown, Banquo's Murder & Hecate`,
+        arabic: `الفصل الثالث: العرش العقيم ومقتل بانكو`,
+        summary: `Now crowned at Forres, Macbeth feels unsafe ("To be thus is nothing, / But to be safely thus"). Banquo suspects Macbeth "play'dst most foully," while Macbeth resents his "fruitless crown" and "barren sceptre" destined to pass to Banquo's line. Subverting two desperate Murderers, Macbeth orders the assassination of Banquo and Fleance, concealing the plot from an equally disillusioned Lady Macbeth ("Nought's had, all's spent"). Banquo is slain, but "Fleance is 'scaped," plunging Macbeth back into terror. Recognizing he is "in blood / Stepp'd in so far," Macbeth vows to revisit the Weird Sisters. On the heath, Hecate rebukes the witches for acting without her and prepares "artificial sprites" to lure Macbeth through false "security." Meanwhile, Lennox and a Lord speak with bitter irony of Macbeth's "pious rage," revealing Malcolm's sanctuary in England and Macduff's mission to raise an English force.`,
+        scenes: [
+          `Scene I (Forres): Banquo's suspicion; Macbeth's "To be thus is nothing" soliloquy; hiring Murderers.`,
+          `Scene II (Palace): Lady Macbeth's emptiness; Macbeth's secret plot ("dearest chuck").`,
+          `Scene IV (After Banquet): Fleance escapes; "It will have blood"; Macbeth seeks the witches.`,
+          `Scene V & VI (Heath / Forres): Hecate's plot ("security is mortals' chiefest enemy"); Lennox's irony on Macduff's flight to England.`
+        ],
+        quote: `I am in blood / Stepp'd in so far that, should I wade no more, / Returning were as tedious as go o'er.`,
+        quoteRef: `Macbeth &mdash; Act III, Scene IV`
+      },
+      4: {
+        title: `Act IV: The Cauldron Apparitions, Fife Slaughter & English Alliance`,
+        arabic: `الفصل الرابع: الأشباح الثلاثة ومذبحة فايف`,
+        summary: `At the witches' cauldron ("Double, double toil and trouble"), Macbeth demands his destiny from three apparitions: (1) an Armed Head warning "beware Macduff"; (2) a Bloody Child promising "none of woman born / Shall harm Macbeth"; and (3) a Crowned Child holding a tree assuring safety until "Great Birnam wood to high Dunsinane hill" moves against him. Yet a show of Eight Kings with Banquo's smiling ghost confirms Banquo's royal dynasty. In Fife, Lady Macduff and her young son are brutally slain after Ross departs. In England, Malcolm tests Macduff's patriotism by feigning monstrous vices; convinced of Macduff's integrity, Malcolm reveals ten thousand troops under Old Siward. Ross arrives to tell Macduff his wife and children "were at peace"—then confesses their savage slaughter, turning Macduff's grief into righteous resolve.`,
+        scenes: [
+          `Scene I (Cauldron): Three Apparitions give equivocal guarantees; Eight Kings haunt Macbeth.`,
+          `Scene II (Fife): Lady Macduff & her son's tragic dialogue on traitors before their murder.`,
+          `Scene III (England): Malcolm tests Macduff; Ross breaks news of Fife's slaughter; alliance forged.`
+        ],
+        quote: `Be bloody, bold, and resolute; laugh to scorn / The power of man, for none of woman born / Shall harm Macbeth.`,
+        quoteRef: `Second Apparition &mdash; Act IV, Scene I`
+      },
+      5: {
+        title: `Act V: Sleepwalking, Brief Candle & Macduff's Victory`,
+        arabic: `الفصل الخامس: الجنون ونهاية الطاغية`,
+        summary: `At Dunsinane, a Doctor and Gentlewoman observe Lady Macbeth sleepwalking, frantically rubbing her hands: "Out, damned spot! out, I say!" and "all the perfumes of Arabia will not sweeten this little hand." Scottish lords march toward Birnam to join Malcolm ("the medicine of the sickly weal"), noting Macbeth's title hangs "like a giant's robe / Upon a dwarfish thief." Deserted by his thanes, Macbeth clings blindly to the apparitions until news arrives of Lady Macbeth's death—prompting his bleak lament ("She should have died hereafter..."). When Birnam Wood advances, Macbeth still refuses fear until he meets Macduff, who reveals he was "from his mother's womb / Untimely ripp'd." Refusing to yield or kiss Malcolm's feet, Macbeth fights desperately and is beheaded by Macduff, restoring rightful order under Malcolm.`,
+        scenes: [
+          `Scene I (Dunsinane): Lady Macbeth's guilt-ridden sleepwalking ("Out, damned spot!").`,
+          `Scene II & III (March / Castle): Thanes desert Macbeth; he trusts the witches' riddles.`,
+          `Scene V (Castle): Lady Macbeth dies; "Out, brief candle" / "Signifying nothing."`,
+          `Scene VIII (Battlefield): Young Siward slain; Macduff's Caesarean revelation; Macbeth beheaded and Scotland freed.`
+        ],
+        quote: `She should have died hereafter; / There would have been a time for such a word... Signifying nothing.`,
+        quoteRef: `Macbeth &mdash; Act V, Scene V`
+      }
+    };
+
+    const CHARACTERS_DATA = [
+      {
+        name: `Macbeth`,
+        role: `Thane of Glamis &amp; Cawdor, Later King`,
+        group: `usurpers`,
+        desc: `Typical Shakespearean tragic hero: initially "valiant cousin" and "peerless kinsman," undone by his hamartia—"vaulting ambition." Highly imaginative and conscience-tortured, he descends into tyranny after Duncan's murder yet retains poetic depth that arouses pity.`
+      },
+      {
+        name: `Lady Macbeth`,
+        role: `Macbeth's "Dearest Partner of Greatness"`,
+        group: `usurpers`,
+        desc: `Practical, fierce, and impulsive where Macbeth hesitates. Her ambition is marked by self-denial—all for Macbeth. She suppresses remorse ("unsex me here") until repressed guilt shatters her in sleepwalking ("Out, damned spot!").`
+      },
+      {
+        name: `Three Witches &amp; Hecate`,
+        role: `"Instruments of Darkness"`,
+        group: `usurpers`,
+        desc: `Supernatural catalysts chanting "Fair is foul, and foul is fair." They do not force Macbeth's actions; they utter prophecies and cauldron riddles (guided by Hecate) that awaken his own guilty ambition and lure him into fatal "security."`
+      },
+      {
+        name: `Banquo`,
+        role: `Scottish General &amp; Moral Foil`,
+        group: `crown`,
+        desc: `Hailed as "father to a line of kings." Unlike Macbeth, he stays indifferent to temptation, warns against "instruments of darkness," and keeps his allegiance clear—though passive compared to Macduff. Murdered by Macbeth's hired killers.`
+      },
+      {
+        name: `Fleance`,
+        role: `Banquo's Son &amp; Heir of Prophecy`,
+        group: `crown`,
+        desc: `Accompanies Banquo in the dark before Duncan's murder and escapes the ambush ("Fleance is 'scaped"). His survival ensures Macbeth's crown remains "fruitless" and keeps Macbeth trapped in paranoia.`
+      },
+      {
+        name: `King Duncan`,
+        role: `Gracious King of Scotland`,
+        group: `crown`,
+        desc: `Meek, generous monarch ("borne his faculties so meek"). Tragically blind to appearances ("There's no art / To find the mind's construction in the face"), praising Macbeth ironically right before his murder at Inverness.`
+      },
+      {
+        name: `Malcolm`,
+        role: `Prince of Cumberland &amp; Rightful Heir`,
+        group: `crown`,
+        desc: `Duncan's elder son who flees to England after the murder. Demonstrates political wisdom by testing Macduff with feigned vices in Act IV Scene III before leading Siward's army as "the medicine of the sickly weal."`
+      },
+      {
+        name: `Donalbain`,
+        role: `Duncan's Younger Son`,
+        group: `crown`,
+        desc: `Quickly perceives that danger lurks inside Inverness ("where our fate, / Hid in an auger-hole, may rush, and seize us") and flees alongside Malcolm to avoid sharing Duncan's fate.`
+      },
+      {
+        name: `Macduff`,
+        role: `Thane of Fife &amp; Nemesis`,
+        group: `crown`,
+        desc: `Takes decisive action against Macbeth's tyranny: boycotts Scone, rallies Malcolm and Siward in England, endures the slaughter of his wife and children, and slays Macbeth—being "from his mother's womb / Untimely ripp'd."`
+      },
+      {
+        name: `Lady Macduff`,
+        role: `Macduff's Wife at Fife`,
+        group: `crown`,
+        desc: `Devoted, sharp-witted mother left unprotected when Macduff flees to England. Her tender exchange with her son about traitors ("one that swears and lies") precedes their brutal slaughter on Macbeth's orders.`
+      },
+      {
+        name: `Ross`,
+        role: `Nobleman &amp; Messenger of Irony`,
+        group: `crown`,
+        desc: `Delivers Macbeth's Cawdor title, observes unnatural portents after Duncan's death, consoles Lady Macduff, and delivers the devastating ironic line to Macduff that his murdered family "were at peace."`
+      },
+      {
+        name: `Lennox`,
+        role: `Scottish Thane &amp; Ironist`,
+        group: `crown`,
+        desc: `Accompanies Macduff to Inverness on the morning of Duncan's murder. Later voices scorching dramatic irony in Act III Scene VI ("Did he not straight / In pious rage the two delinquents tear?") before marching to Birnam.`
+      },
+      {
+        name: `The Porter`,
+        role: `Gatekeeper of Inverness`,
+        group: `usurpers`,
+        desc: `Provides dark comic relief in Act II Scene III, pretending to guard "hell-gate" and admit a farmer, an equivocator, and an English tailor—symbolically marking Macbeth's castle as hell after regicide.`
+      }
+    ];
+
+    const SYMBOLS_DATA = [
+      {
+        name: `Blood`,
+        tagline: `Guilt &amp; Unstoppable Retribution`,
+        desc: `From the dagger's "gouts of blood" to "all great Neptune's ocean" and "all the perfumes of Arabia," blood marks ineradicable moral guilt and the cycle of vengeance ("blood will have blood").`
+      },
+      {
+        name: `The Phantom Dagger`,
+        tagline: `Temptation &amp; Guilty Imagination`,
+        desc: `"A dagger of the mind, a false creation, / Proceeding from the heat-oppressed brain." It externalizes Macbeth's internal conflict and marshals him toward Duncan's chamber.`
+      },
+      {
+        name: `Sleep`,
+        tagline: `Innocence &amp; Peace Destroyed`,
+        desc: `Called "nature's second course" and "balm of hurt minds," sleep represents innocence. By murdering Duncan in sleep ("Macbeth does murder sleep"), the Macbeths condemn themselves to insomnia and nightmares.`
+      },
+      {
+        name: `Darkness &amp; Night`,
+        tagline: `Moral Blindness &amp; Concealment`,
+        desc: `Characters repeatedly summon night ("Stars, hide your fires," "Come, thick night," "Light thickens") to mask evil deeds from heaven and conscience alike.`
+      },
+      {
+        name: `The Crown &amp; Ill-Fitting Robes`,
+        tagline: `Usurped, Hollow Authority`,
+        desc: `Macbeth wins a "fruitless crown" and "barren sceptre." In Act V, Angus observes that Macbeth's royal title hangs "loose about him, like a giant's robe / Upon a dwarfish thief."`
+      },
+      {
+        name: `The Weird Sisters`,
+        tagline: `Catalyst of Latent Evil`,
+        desc: `Neither omnipotent Fates nor figments of imagination, the witches symbolize moral ambiguity ("Fair is foul") whose truths awaken what is already corrupt in Macbeth's heart.`
+      }
+    ];
+
+    const MCQ_DATA = [
+      {
+        q: `According to the Selected Criticism, what is Macbeth's major tragic flaw (hamartia)?`,
+        options: [
+          `Cowardice in battle against Norwegian invaders`,
+          `Unbridled, "vaulting ambition"`,
+          `Blind obedience to King Duncan's commands`,
+          `Jealousy of Malcolm's literary education`
+        ],
+        correct: 1,
+        explanation: `The criticism states Macbeth is a typical Shakespearean tragic hero whose major flaw is "vaulting ambition" ("I have no spur to prick the sides of my intent, but only vaulting ambition").`
+      },
+      {
+        q: `Which three titles do the Three Witches use to greet Macbeth upon the heath in Act I, Scene III?`,
+        options: [
+          `Prince of Cumberland, Earl of Fife, King of Scotland`,
+          `Thane of Glamis, Thane of Cawdor, King hereafter`,
+          `Thane of Ross, Thane of Lennox, Duke of Inverness`,
+          `Thane of Cawdor, Lord of Scone, Guardian of Colmekill`
+        ],
+        correct: 1,
+        explanation: `In Act I, Scene III, the First, Second, and Third Witches hail him as Thane of Glamis, Thane of Cawdor, and "king hereafter!"`
+      },
+      {
+        q: `Why does Banquo warn Macbeth after Ross and Angus confirm the Thane of Cawdor title?`,
+        options: [
+          `Because "instruments of darkness tell us truths" in trifles only to betray us in deepest consequence`,
+          `Because Duncan intends to banish both generals from Forres`,
+          `Because the witches are mere hallucinations of Macbeth's mind`,
+          `Because Cawdor's castle has no strategic value`
+        ],
+        correct: 0,
+        explanation: `Banquo cautions that "oftentimes, to win us to our harm, / The instruments of darkness tell us truths, / Win us with honest trifles, to betray's / In deepest consequence."`
+      },
+      {
+        q: `Which lines spoken by King Duncan in Act I, Scene IV illustrate dramatic irony?`,
+        options: [
+          `"Fair is foul, and foul is fair"`,
+          `"There's no art / To find the mind's construction in the face" followed by "O worthiest cousin!"`,
+          `"Look like the innocent flower, / But be the serpent under't"`,
+          `"Things bad begun make strong themselves by ill"`
+        ],
+        correct: 1,
+        explanation: `Duncan remarks on the former Cawdor's deceit ("no art to find the mind's construction in the face") and immediately praises Macbeth—his future murderer—as "worthiest cousin" and "peerless kinsman."`
+      },
+      {
+        q: `When reading Macbeth's letter in Act I, Scene V, why does Lady Macbeth fear his nature?`,
+        options: [
+          `She thinks he despises the royal crown`,
+          `She believes he is "too full o' the milk of human kindness / To catch the nearest way"`,
+          `She doubts he actually defeated the rebels`,
+          `She fears Banquo will intercept Duncan's messenger`
+        ],
+        correct: 1,
+        explanation: `Lady Macbeth declares Macbeth is "not without ambition, but without / The illness should attend it," fearing his "milk of human kindness."`
+      },
+      {
+        q: `How does the PDF criticism contrast the ambition of Macbeth and Lady Macbeth?`,
+        options: [
+          `Macbeth's ambition is entirely selfless, while Lady Macbeth wants to rule alone`,
+          `Lady Macbeth's ambition is motivated by self-denial (all for Macbeth), whereas Macbeth's is selfish`,
+          `Neither character feels any emotional conflict before killing Duncan`,
+          `Lady Macbeth is highly imaginative while Macbeth is purely practical`
+        ],
+        correct: 1,
+        explanation: `The criticism highlights that Lady Macbeth's ambition is for Macbeth (self-denial), whereas Macbeth's is selfish; furthermore, Macbeth is imaginative while she is practical.`
+      },
+      {
+        q: `How does Macbeth explain the bloody dagger he sees in Act II, Scene I?`,
+        options: [
+          `A physical weapon dropped by Fleance in the courtyard`,
+          `A gift sent secretly by the Three Witches`,
+          `"A dagger of the mind, a false creation, / Proceeding from the heat-oppressed brain"`,
+          `A warning signal placed by Duncan's chamberlains`
+        ],
+        correct: 2,
+        explanation: `Macbeth questions whether the vision is "a dagger of the mind, a false creation, / Proceeding from the heat-oppressed brain."`
+      },
+      {
+        q: `Immediately after murdering Duncan in Act II, Scene II, what disturbs Macbeth most?`,
+        options: [
+          `He could not pronounce "Amen" when a groom cried "God bless us!" and heard "Sleep no more!"`,
+          `Malcolm caught him leaving the royal chamber`,
+          `The Porter refused to unlock the south gate`,
+          `Lady Macbeth hid the two daggers in the courtyard`
+        ],
+        correct: 0,
+        explanation: `Macbeth tells his wife that "Amen / Stuck in my throat," and he heard a voice crying "Sleep no more! Macbeth does murder sleep."`
+      },
+      {
+        q: `What dramatic purpose does the drunken Porter serve in Act II, Scene III?`,
+        options: [
+          `He reveals to Macduff that Macbeth drugged the chamberlains`,
+          `He provides comic relief as "porter of hell-gate," symbolically turning Inverness into hell`,
+          `He helps Malcolm and Donalbain escape to England`,
+          `He brings Hecate's message to Macbeth`
+        ],
+        correct: 1,
+        explanation: `By pretending to be "porter of hell-gate" welcoming sinners (a farmer, an equivocator, an English tailor), the Porter underscores that regicide has turned the castle into hell.`
+      },
+      {
+        q: `Why does Macbeth fear Banquo in his Act III, Scene I soliloquy ("To be thus is nothing")?`,
+        options: [
+          `Banquo has already allied with Old Siward in England`,
+          `Banquo possesses "royalty of nature" and wisdom, leaving Macbeth with a "fruitless crown" and "barren sceptre"`,
+          `Banquo threatens to expose Lady Macbeth's letter`,
+          `Banquo demands half of Scotland's treasury`
+        ],
+        correct: 1,
+        explanation: `Macbeth fears Banquo's dauntless temper and wisdom, lamenting that he murdered Duncan only to leave a "fruitless crown" for "the seed of Banquo."`
+      },
+      {
+        q: `According to Hecate in Act III, Scene V, what is "mortals' chiefest enemy"?`,
+        options: [
+          `Poverty`,
+          `Security (overconfidence)`,
+          `Cowardice`,
+          `Patience`
+        ],
+        correct: 1,
+        explanation: `Hecate plans to raise "artificial sprites" to draw Macbeth to confusion, declaring: "security / Is mortals' chiefest enemy."`
+      },
+      {
+        q: `Which three apparitions rise from the witches' cauldron in Act IV, Scene I?`,
+        options: [
+          `A Crowned Raven, a Silver Sword, and Duncan's Ghost`,
+          `An Armed Head, a Bloody Child, and a Child crowned with a tree in his hand`,
+          `Three Murderers, a Phantom Dagger, and a Sleeping Groom`,
+          `An Old Man, an English Sailor, and a Bleeding Sergeant`
+        ],
+        correct: 1,
+        explanation: `The three apparitions are: an Armed Head ("beware Macduff"), a Bloody Child ("none of woman born"), and a Child crowned with a tree ("Great Birnam wood to high Dunsinane hill").`
+      },
+      {
+        q: `Why is Ross's answer that Macduff's wife and children "were at peace" an example of dramatic irony?`,
+        options: [
+          `Because Macduff knows Ross is lying about England`,
+          `Because Macduff assumes they are alive and well, while the audience knows they have been murdered`,
+          `Because Malcolm has already rescued them`,
+          `Because Ross himself ordered the attack`
+        ],
+        correct: 1,
+        explanation: `Cited directly in the PDF's Dramatic Irony section: Macduff misunderstands "they were at peace" as living safely, whereas the audience knows they are dead.`
+      },
+      {
+        q: `How does Lady Macbeth's Act V sleepwalking scene invert her earlier boast after Duncan's murder?`,
+        options: [
+          `She once claimed "a little water clears us of this deed," yet now despairs that "all the perfumes of Arabia will not sweeten this little hand"`,
+          `She once refused to touch the daggers, yet now washes them proudly`,
+          `She once loved Duncan, yet now mocks his grave`,
+          `She once feared Banquo's ghost, yet now welcomes it`
+        ],
+        correct: 0,
+        explanation: `The PDF's Dramatic Irony section explicitly contrasts her boast ("a little water clears us of this deed") with her sleepwalking agony ("all the perfumes of Arabia will not sweeten this little hand").`
+      },
+      {
+        q: `How is the Second Apparition's prophecy ("none of woman born / Shall harm Macbeth") fulfilled in Act V?`,
+        options: [
+          `Lady Macbeth strikes the fatal blow`,
+          `Macduff reveals he was "from his mother's womb / Untimely ripp'd"`,
+          `Malcolm disguises himself with Birnam Wood branches`,
+          `The witches withdraw Macbeth's crown at Dunsinane`
+        ],
+        correct: 1,
+        explanation: `Macduff shatters Macbeth's charmed life by declaring "Macduff was from his mother's womb / Untimely ripp'd," then kills and beheads him.`
+      }
+    ];
+
+    const ESSAYS_DATA = [
+      {
+        id: `over-ambition`,
+        badge: `Core Exam Essay #1`,
+        title: `Macbeth as the Tragedy of Over-ambition`,
+        arabic: `ماكبث كمأساة للطموح الجامح`,
+        intro: `Macbeth can be read as a tragedy about the destructive effects of over-ambition. At the opening of the play, Macbeth is admired and held in high esteem as "a valiant cousin," "a worthy gentleman," and "a peerless kinsman." Yet he is a typical Shakespearean tragic hero whose towering qualities are destroyed by a single major flaw (hamartia): unbridled, "vaulting ambition."`,
+        points: [
+          `Igniting Desire: The witches' prophecies bring Macbeth's hidden desire for Scotland's throne to the surface; the immediate fulfillment of "Thane of Cawdor" convinces him the "greatest" (kingship) lies within reach.`,
+          `Internal Debate & Motives: Unlike Banquo, Macbeth is weak-willed before temptation. He weighs earthly and heavenly consequences, his loyalty as kinsman, subject, and host—yet admits ambition is his sole spur, reinforced by the prophecy and Lady Macbeth ("more dangerous than the witches").`,
+          `Escalation & Self-Torture: Murdering Duncan initiates endless fear. Horrified that "the water of the ocean" cannot cleanse his blood, Macbeth kills Banquo to defeat the prophecy about Banquo's sons, yet fails to kill Fleance.`,
+          `Inevitable Downfall & Pity: Deserted by his thanes and bereaved of his "partner of greatness," Macbeth clings blindly to the witches' final riddles until Macduff beheads him. Because Macbeth retains conscience, honour, and poetic imagination, his tragedy excites our sympathy and pity.`
+        ],
+        quotes: [
+          `"I have no spur to prick the sides of my intent, but only vaulting ambition." (Act I, Sc. VII)`,
+          `"Will all great Neptune's ocean wash this blood / Clean from my hand?" (Act II, Sc. II)`,
+          `"To be thus is nothing; / But to be safely thus." (Act III, Sc. I)`
+        ],
+        conclusion: `Shakespeare demonstrates that when "vaulting ambition" overrides moral restraint, it destroys both the external kingdom and the hero's own soul—turning a "peerless kinsman" into a tormented tyrant.`
+      },
+      {
+        id: `comparison-contrast`,
+        badge: `Core Exam Essay #2`,
+        title: `Comparison & Contrast: Macbeth vs. Lady Macbeth`,
+        arabic: `المقارنة والتباين بين ماكبث وليدي ماكبث`,
+        intro: `The dramatic action of Macbeth is built upon both the shared passion and the stark psychological contrast between Macbeth and Lady Macbeth. Though united by love, mutual confidence, and royal ambition, their minds respond to crime in opposite ways.`,
+        points: [
+          `Shared Ambition vs. Opposite Motive: Both burn with the same passion for the crown, yet Lady Macbeth's ambition is marked by self-denial—her entire ambition is for Macbeth—whereas Macbeth's ambition is essentially selfish.`,
+          `Imagination vs. Practicality: Macbeth is deeply imaginative (seeing the phantom dagger, hearing "Sleep no more," fearing Neptune's ocean), while Lady Macbeth is fiercely practical ("the sleeping and the dead / Are but as pictures," "a little water clears us").`,
+          `Thought & Emotion vs. Impulsive Dominance: In Macbeth, every emotional desire is tied to intellectual weighing of reasons, difficulties, and consequences. In Lady Macbeth, intellect and impulse act independently—so in the whirl of her passion she sees no obstacle to regicide.`,
+          `Bond & The Fall of Man: Macbeth keeps nothing from his "dearest partner of greatness" (sending the letter immediately). Her decisive persuasion recalls Eve's influence on Adam ("Fall of man"), though later their roles reverse as repressed guilt destroys her mind.`
+        ],
+        quotes: [
+          `"This have I thought good to deliver thee, my dearest partner of greatness." (Act I, Sc. V)`,
+          `"Infirm of purpose! / Give me the daggers: the sleeping and the dead / Are but as pictures." (Act II, Sc. II)`,
+          `"Out, damned spot! out, I say!" (Act V, Sc. I)`
+        ],
+        conclusion: `Together they form a tragic partnership: Macbeth supplies the poetic conscience and lingering terror, while Lady Macbeth supplies the ruthless practical catalyst—until guilt claims them both.`
+      },
+      {
+        id: `dramatic-irony`,
+        badge: `Core Exam Essay #3`,
+        title: `Dramatic Irony in Macbeth`,
+        arabic: `السخرية الدرامية في مسرحية ماكبث`,
+        intro: `Dramatic irony is a core device in Macbeth: it denotes a truth misunderstood by one or more characters on stage, yet unmistakably clear to the audience. By deepening meaning and foreshadowing doom, dramatic irony intensifies suspense and arouses pity in the spectator.`,
+        points: [
+          `Duncan's Blind Praise: Having declared "There's no art / To find the mind's construction in the face," King Duncan greets his future assassin Macbeth as "worthiest cousin" and "peerless kinsman."`,
+          `The Castle's "Pleasant Seat": Duncan's tranquil description of Macbeth's castle as having "a pleasant seat" is deeply ironical because Inverness will immediately become the scene of his own murder.`,
+          `Water vs. Perfumes of Arabia: Lady Macbeth's confident claim after Duncan's murder that "a little water clears us of this deed" turns tragically ironical in Act V when she cries that "all the perfumes of Arabia will not sweeten this little hand."`,
+          `Macduff's Bereavement: When Macduff asks Ross about his family left behind in Fife, Ross replies ironically that "they were at peace"—a phrase Macduff takes as reassurance while the audience knows his wife and children have been slaughtered.`
+        ],
+        quotes: [
+          `"O worthiest cousin! ... It is a peerless kinsman." (Act I, Sc. IV)`,
+          `"A little water clears us of this deed." (Act II, Sc. II) vs. "All the perfumes of Arabia will not sweeten this little hand." (Act V, Sc. I)`,
+          `"They were at peace." (Ross to Macduff — Cited in Selected Criticism)`
+        ],
+        conclusion: `Through dramatic irony, Shakespeare turns innocent dialogue into grim prophecy, forcing the audience to watch victims walk unsuspectingly toward ruin and murderers boast before their fall.`
+      },
+      {
+        id: `witches-influence`,
+        badge: `Core Exam Essay #4`,
+        title: `The Influence of the Witches`,
+        arabic: `تأثير الساحرات على ماكبث`,
+        intro: `Although the Weird Sisters shape the eerie atmosphere of Macbeth, the Selected Criticism proves that their influence is strictly an influence and nothing more. Shakespeare never suggests that Macbeth's crimes are forced upon him by an external supernatural power.`,
+        points: [
+          `Macbeth's Free Will: The prophecies act as dangerous circumstances with which Macbeth must deal, yet Macbeth remains entirely free in choosing how to respond to them.`,
+          `Contrast with Banquo: Banquo hears the prophecies beside Macbeth and remains indifferent, skeptical, and unafraid. Macbeth, however, starts with fear at the mere promise of a crown—proving guilt already stirred within him ("No innocent man would have startled").`,
+          `Tempted by Himself: The witches only announce future titles ("Thane of Cawdor," "king hereafter"); they never command Duncan's murder. The idea of achieving the crown through assassination is wholly Macbeth's own.`,
+          `Deepening Tragic Fear: The witches' words are fatal because something inside Macbeth "leaps into light at the sound of them." Across Acts I and IV, the witch-scenes heighten the play's pervading atmosphere of dread and false "security."`
+        ],
+        quotes: [
+          `"Good sir, why do you start; and seem to fear / Things that do sound so fair?" (Act I, Sc. III)`,
+          `"The instruments of darkness tell us truths, / Win us with honest trifles, to betray's / In deepest consequence." (Act I, Sc. III)`,
+          `"And you all know, security / Is mortals' chiefest enemy." (Act III, Sc. V)`
+        ],
+        conclusion: `Far from robbing Macbeth of moral responsibility, the witches serve as a dark mirror reflecting his latent ambition—deepening the horror because he chooses his own damnation.`
+      }
+    ];
+
+    const EXTRA_THEMES_DATA = [
+      {
+        title: `Deception (Appearance vs. Reality)`,
+        arabic: `الخداع: المظهر مقابل الحقيقة`,
+        desc: `From the witches' "Fair is foul" to Duncan's lament that there is "no art to find the mind's construction in the face," treachery hides behind courteous masks: "look like the innocent flower, / But be the serpent under't" and "False face must hide what the false heart doth know."`
+      },
+      {
+        title: `Guilt &amp; Conscience`,
+        arabic: `الذنب والضمير الحي`,
+        desc: `Crime immediately fractures the mind. Macbeth hears "Sleep no more!" and fears Neptune's ocean cannot wash away the blood; Lady Macbeth represses remorse until sleepwalking exposes her "sorely charged" heart.`
+      },
+      {
+        title: `Evil Recoiling on Its Doer`,
+        arabic: `انقلاب الشر على صاحبه`,
+        desc: `Macbeth himself predicts "we but teach / Bloody instructions, which, being taught, return / To plague the inventor." Later he admits "blood will have blood"—the PDF notes "You kill to be killed": tyranny breeds rebellion and Macduff's vengeance.`
+      },
+      {
+        title: `Kingship vs. Tyranny`,
+        arabic: `الملكية الشرعية مقابل الاستبداد`,
+        desc: `Duncan embodies meek, gracious sovereignty and Malcolm lists the "king-becoming graces" (justice, verity, temperance, mercy). Macbeth rules by fear alone—his lords move "only in command, / Nothing in love."`
+      },
+      {
+        title: `Fate vs. Free Will`,
+        arabic: `القدر مقابل الإرادة الحرة`,
+        desc: `Though tempted by prophetic riddles, Macbeth chooses murder voluntarily ("I am settled"). Later he trusts equivocal apparitions that "keep the word of promise to our ear, / And break it to our hope."`
+      }
+    ];
+
+    const WORKED_MODELS = [
+      {
+        title: `Model Answer 1: King Duncan on Deception &amp; Gratitude (Act I, Sc. IV)`,
+        quote: `“There's no art / To find the mind's construction in the face: / He was a gentleman on whom I built / An absolute trust.” &amp; “O worthiest cousin! the sin of my ingratitude even now / Was heavy on me…”`,
+        prose: `<strong>1. Speaker:</strong> King Duncan. <strong>2. Listener:</strong> First to Malcolm (about the former Thane of Cawdor), and immediately afterward to Macbeth upon his return from battle. <strong>3. Occasion:</strong> At the royal palace in Forres (Act I, Scene IV), right after Duncan hears of the traitor Cawdor's execution and greets the newly victorious Macbeth. <strong>4. Theme:</strong> Deception (appearances are deceptive) and Dramatic Irony. <strong>5. Main Idea:</strong> Duncan reflects bitterly that human faces conceal inward treason, yet moments later repeats the exact same misplaced trust by showering Macbeth—who is already plotting regicide—with gratitude and calling him "worthiest cousin." <strong>6. Main Characters:</strong> Highlights Duncan's gentle, trusting, and noble nature—making him tragically vulnerable—and contrasts it with Macbeth's emerging hypocrisy. <strong>7. Dramatic Technique:</strong> Masterful <em>dramatic irony</em>; the audience knows Macbeth's hidden ambition while Duncan praises him, intensifying pity for the doomed king.`
+      },
+      {
+        title: `Model Answer 2: Macbeth's Soliloquy Before Regicide (Act I, Sc. VII)`,
+        quote: `“If it were done when 'tis done, then 'twere well / It were done quickly… I have no spur / To prick the sides of my intent, but only / Vaulting ambition, which o'erleaps itself / And falls on the other.”`,
+        prose: `<strong>1. Speaker:</strong> Macbeth. <strong>2. Listener:</strong> Spoken to himself (soliloquy). <strong>3. Occasion:</strong> Outside the banquet hall in Inverness Castle (Act I, Scene VII), while King Duncan sups inside as Macbeth's guest. <strong>4. Theme:</strong> Crime and Punishment ("Evil recoils upon its doer") and Over-ambition. <strong>5. Main Idea:</strong> Macbeth realizes that murder cannot remain consequence-free: bloody acts teach others to strike back, and Duncan's virtues plus the "double trust" (kinsman, subject, host) condemn the deed—leaving "vaulting ambition" as his sole motive. <strong>6. Main Characters:</strong> Reveals Macbeth as a complex tragic hero endowed with conscience and poetic imagination rather than a cold villain, setting up the contrast with Lady Macbeth's practical ruthlessness when she enters next. <strong>7. Dramatic Technique:</strong> <em>Soliloquy</em> and vivid personification/imagery (pity "like a naked new-born babe," "poison'd chalice"), laying bare Macbeth's agonized inner conflict.`
+      },
+      {
+        title: `Model Answer 3: Macbeth on Lady Macbeth's Death (Act V, Sc. V)`,
+        quote: `“She should have died hereafter; / There would have been a time for such a word… Out, out, brief candle! Life's but a walking shadow… Signifying nothing.”`,
+        prose: `<strong>1. Speaker:</strong> Macbeth. <strong>2. Listener:</strong> Spoken to Seyton (and soldiers around him). <strong>3. Occasion:</strong> Inside Dunsinane Castle (Act V, Scene V) as Malcolm's army closes in and Seyton announces that "The queen, my lord, is dead." <strong>4. Theme:</strong> The shortness and emptiness of human life, actions and consequences, and Tragedy. <strong>5. Main Idea:</strong> Stripped of love, allies, and moral purpose by his own crimes, Macbeth receives his wife's death with bleak despair—seeing life as a fleeting candle and a meaningless tale. <strong>6. Main Characters:</strong> Marks the final tragic stage of Macbeth—his emotional numbness and total isolation after losing his "dearest partner of greatness," still clinging to poetic expression that excites pity. <strong>7. Dramatic Technique:</strong> Extended theatrical <em>metaphor</em> ("brief candle," "walking shadow," "poor player") conveying tragic futility and the bitter harvest of over-ambition.`
+      }
+    ];
+
+    const QUOTES_DATA = [
+      {
+        id: `q1`,
+        label: `1. Banquo (Act I, Scene III)`,
+        excerpt: `“Good sir, why do you start; and seem to fear / Things that do sound so fair? … Speak then to me, who neither beg nor fear / Your favours nor your hate.”`,
+        steps: {
+          speaker: `Banquo`,
+          listener: `Macbeth (and then the Three Witches)`,
+          occasion: `On the blasted heath after battle, right after the Witches hail Macbeth as Thane of Glamis, Thane of Cawdor, and "king hereafter."`,
+          theme: `The Influence of the Witches &amp; Hidden Guilt`,
+          idea: `While Macbeth starts in guilty shock at hearing the crown promised, Banquo stays calm and fearless—proving the witches are real (Banquo speaks to them too) yet powerless over an innocent mind.`,
+          characters: `Contrasts Macbeth (already harboring secret ambition) with Banquo (morally composed, cautious, and indifferent to dark favours).`,
+          technique: `Dramatic contrast between Macbeth and Banquo; refutes the view that the witches are merely Macbeth's imagination.`
+        }
+      },
+      {
+        id: `q2`,
+        label: `2. King Duncan (Act I, Scene IV)`,
+        excerpt: `“There's no art / To find the mind's construction in the face…” &amp; “O worthiest cousin! the sin of my ingratitude even now / Was heavy on me… It is a peerless kinsman.”`,
+        steps: {
+          speaker: `King Duncan`,
+          listener: `Malcolm (first lines) and Macbeth (greeting lines)`,
+          occasion: `At Forres palace after executing the traitorous former Thane of Cawdor, just as Macbeth enters.`,
+          theme: `Deception (Appearance vs. Reality) &amp; Dramatic Irony`,
+          idea: `Duncan admits no one can read treason in a human face—yet immediately trusts and praises the new Thane of Cawdor, Macbeth, who is already contemplating his murder.`,
+          characters: `Reveals Duncan's generous, unsuspecting nobility and highlights Macbeth's duplicity.`,
+          technique: `Juxtaposed dramatic irony: the audience hears Duncan condemn deception and walk straight into it.`
+        }
+      },
+      {
+        id: `q3`,
+        label: `3. Lady Macbeth Reading the Letter (Act I, Scene V)`,
+        excerpt: `“They met me in the day of success: and I have learned by the perfectest report, they have more in them than mortal knowledge… Lay it to thy heart, and farewell.”`,
+        steps: {
+          speaker: `Macbeth (via letter), read aloud by Lady Macbeth`,
+          listener: `Lady Macbeth (alone on stage)`,
+          occasion: `Inside Inverness Castle before Duncan's arrival, as Lady Macbeth learns of the witches' prophecies and the Cawdor fulfillment.`,
+          theme: `Marital Bond, Ambition &amp; The Fall of Man`,
+          idea: `Macbeth conceals nothing from his "dearest partner of greatness," giving her the spark that leads her to resolve on Duncan's murder and override Macbeth's "milk of human kindness."`,
+          characters: `Shows the deep closeness and mutual understanding between Macbeth and Lady Macbeth, while introducing the contrast between his hesitation and her ruthless drive (echoing Eve's influence on Adam).`,
+          technique: `Epistolary device (letter read aloud) transitioning directly into Lady Macbeth's revealing soliloquy.`
+        }
+      },
+      {
+        id: `q4`,
+        label: `4. Macbeth's Decision Soliloquy (Act I, Scene VII)`,
+        excerpt: `“If it were done when 'tis done, then 'twere well / It were done quickly… I have no spur / To prick the sides of my intent, but only / Vaulting ambition…”`,
+        steps: {
+          speaker: `Macbeth`,
+          listener: `Himself (soliloquy)`,
+          occasion: `Just outside Duncan's supper chamber at Inverness as Macbeth debates whether to commit regicide.`,
+          theme: `Crime &amp; Punishment ("Evil recoils upon its doer") and Over-ambition`,
+          idea: `Macbeth acknowledges that violence teaches "bloody instructions" that return to plague the inventor; violating kinship, loyalty, and hospitality leaves "vaulting ambition" as his only motive.`,
+          characters: `Establishes Macbeth as a tragic hero with active conscience and moral insight, contrasting with Lady Macbeth's later impulsiveness.`,
+          technique: `Soliloquy, religious/legal imagery ("poison'd chalice," "double trust"), and metaphor ("vaulting ambition").`
+        }
+      },
+      {
+        id: `q5`,
+        label: `5. Macbeth &amp; Lady Macbeth After Regicide (Act II, Scene II)`,
+        excerpt: `“Still it cried 'Sleep no more!' to all the house…” &amp; “Infirm of purpose! / Give me the daggers: the sleeping and the dead / Are but as pictures…”`,
+        steps: {
+          speaker: `Macbeth, answered by Lady Macbeth`,
+          listener: `Each other`,
+          occasion: `Immediately after Macbeth murders King Duncan and returns with the bloody daggers.`,
+          theme: `Guilt, Loss of Peace &amp; Psychological Contrast`,
+          idea: `Macbeth is paralyzed by conscience and believes he has murdered innocent sleep forever; Lady Macbeth dismisses his terror as childish weakness and takes charge of framing the grooms.`,
+          characters: `Sharpens the contrast between Macbeth's tortured imagination and Lady Macbeth's fierce practicality (and irony, since later she cannot sleep either).`,
+          technique: `Dialogue contrast, personification of sleep, and tragic irony ("a little water clears us" vs. Act V sleepwalking).`
+        }
+      },
+      {
+        id: `q6`,
+        label: `6. Banquo's Secret Suspicion (Act III, Scene I)`,
+        excerpt: `“Thou hast it now: king, Cawdor, Glamis, all, / As the weird women promised, and, I fear, / Thou play'dst most foully for't… But hush! no more.”`,
+        steps: {
+          speaker: `Banquo`,
+          listener: `Himself (soliloquy)`,
+          occasion: `At the royal palace in Forres after Macbeth's coronation, before Macbeth invites him to the feast.`,
+          theme: `Usurpation, Prophecy &amp; Moral Passivity`,
+          idea: `Banquo suspects Macbeth won the crown through foul murder, yet consoles himself with hope that the witches' promise to make Banquo "father of many kings" will also prove true.`,
+          characters: `Illuminates Banquo's honest perception yet passive inaction—allowing criticism to evaluate Banquo beside Macduff, who takes positive action against tyranny.`,
+          technique: `Soliloquy, giving dramatic shape to Banquo's unspoken suspicion and quiet ambition.`
+        }
+      },
+      {
+        id: `q7`,
+        label: `7. Macbeth's Fear of Banquo (Act III, Scene I)`,
+        excerpt: `“Bring them before us. To be thus is nothing; / But to be safely thus.—Our fears in Banquo / Stick deep… For Banquo's issue have I filed my mind… Who's there!”`,
+        steps: {
+          speaker: `Macbeth`,
+          listener: `Himself (between dismissing an Attendant and admitting the two Murderers)`,
+          occasion: `Alone in Forres palace right after Banquo departs, as Macbeth arranges Banquo's assassination.`,
+          theme: `Envy, Insecurity of Tyranny &amp; Escalating Crime`,
+          idea: `Possessing the crown brings no peace if Banquo's descendants will inherit it; Macbeth resents having defiled his eternal soul only to make Banquo's seed kings.`,
+          characters: `Shows Macbeth's deepening paranoia and envy—ironically, once Banquo is dead, he will immediately fear Macduff.`,
+          technique: `Soliloquy and dramatic irony: Macbeth tries to control the future beyond his grave, only to lose Fleance.`
+        }
+      },
+      {
+        id: `q8`,
+        label: `8. Macbeth After the Banquet (Act III, Scene IV)`,
+        excerpt: `“It will have blood; they say, blood will have blood… I am in blood / Stepp'd in so far that, should I wade no more, / Returning were as tedious as go o'er.”`,
+        steps: {
+          speaker: `Macbeth`,
+          listener: `Lady Macbeth`,
+          occasion: `Late at night after the banquet guests depart, following Banquo's murder and Fleance's escape.`,
+          theme: `Retribution ("You kill to be killed") &amp; Point of No Return`,
+          idea: `Macbeth recognizes that violent murder inevitably demands further bloodshed; trapped halfway across a river of blood, he chooses to press forward into tyranny and consult the witches.`,
+          characters: `Marks Macbeth's hardened transition into desperate tyranny while still preserving his grim self-awareness as a tragic hero.`,
+          technique: `Proverbial repetition ("blood will have blood") and the wading-in-blood metaphor underscoring evil recoiling on its doer.`
+        }
+      },
+      {
+        id: `q9`,
+        label: `9. Macbeth on Lady Macbeth's Death (Act V, Scene V)`,
+        excerpt: `“She should have died hereafter; / There would have been a time for such a word… It is a tale / Told by an idiot, full of sound and fury, / Signifying nothing.”`,
+        steps: {
+          speaker: `Macbeth`,
+          listener: `Seyton and attendants`,
+          occasion: `At Dunsinane under siege when Seyton reports that Lady Macbeth has died.`,
+          theme: `Shortness of Human Life, Consequences &amp; Tragic Despair`,
+          idea: `Having sacrificed honour, friends, and peace for ambition, Macbeth finds existence meaningless at his wife's death—underscoring the value of living in peace rather than tyranny.`,
+          characters: `Captures Macbeth's utter emotional exhaustion and tragic stature at the end of his arc.`,
+          technique: `Metaphors of transience ("brief candle," "walking shadow," "poor player") bringing the tragedy's moral arc to a chilling close.`
+        }
+      }
+    ];
+
+    const MAP_DETAILS = {
+      1: {
+        center: {
+          badge: `Central Formula`,
+          title: `Dr. Ayman’s 7-Step Quotation Model`,
+          body: `Every quotation answer in the exam should flow cleanly through all 7 steps: “These words are spoken by [Speaker] to [Listener] when [Occasion]. The importance of these words stems from the fact that they shed light on [Theme], [Main Idea], [Main Characters], and [Dramatic Technique].”`,
+          hint: `Click any of the 7 outer nodes to review how to answer that step without losing marks.`
+        },
+        speaker: {
+          badge: `Step 1 of 7`,
+          title: `Speaker (Who Speaks?)`,
+          body: `Name the exact speaker—and if the passage is a letter read aloud (like Act I, Scene V), identify both Macbeth as author and Lady Macbeth as reader.`,
+          hint: `Example: "These words are spoken by King Duncan..." or "by Macbeth (in his letter) read by Lady Macbeth..."`
+        },
+        listener: {
+          badge: `Step 2 of 7`,
+          title: `Listener (To Whom?)`,
+          body: `State who is listening on stage. If the character is alone—as in "If it were done" or "To be thus is nothing"—write "spoken by Macbeth to himself (soliloquy)."`,
+          hint: `Always check whether the lines are spoken to another character, an aside, or a soliloquy.`
+        },
+        occasion: {
+          badge: `Step 3 of 7`,
+          title: `Occasion (When &amp; Where?)`,
+          body: `Anchor the speech in its exact Act, Scene, and immediate trigger: e.g., on the blasted heath after battle, outside Duncan's supper room, or when Seyton reports the Queen's death.`,
+          hint: `Two concise lines placing the moment in the plot are enough.`
+        },
+        theme: {
+          badge: `Step 4 of 7`,
+          title: `Theme (What Core Idea?)`,
+          body: `Connect the quote explicitly to the PDF's named themes: Over-ambition, Deception (appearances are deceptive), Crime &amp; Punishment ("evil recoils upon its doer"), Influence of the Witches, or Shortness of Life.`,
+          hint: `Name 1&ndash;2 precise themes that appear in Dr. Ayman's quotation notes.`
+        },
+        idea: {
+          badge: `Step 5 of 7`,
+          title: `Main Idea (Significance)`,
+          body: `Explain in clear academic English what the lines reveal about the plot turn—why this speech matters to Macbeth's rise, guilt, or downfall.`,
+          hint: `Never merely paraphrase the quote word-for-word; explain its dramatic significance.`
+        },
+        characters: {
+          badge: `Step 6 of 7`,
+          title: `Main Characters (Traits &amp; Contrasts)`,
+          body: `Show what the lines reveal about the speaker or listener: Macbeth's conscience vs. Lady Macbeth's practicality, Banquo's passivity vs. Macduff's action, or Duncan's trusting nature.`,
+          hint: `Mentioning character contrast is a signature mark-earner in the PDF.`
+        },
+        technique: {
+          badge: `Step 7 of 7`,
+          title: `Dramatic Technique`,
+          body: `Identify the literary/dramatic device at work: Soliloquy, Dramatic Irony, Contrast between characters, Metaphor/Imagery ("brief candle", "giant's robe"), or Foreshadowing.`,
+          hint: `Explain briefly HOW the technique works (e.g., soliloquy gives shape to inner thoughts).`
+        }
+      },
+      2: {
+        macbeth: {
+          badge: `Central Tragic Hero`,
+          title: `Macbeth &mdash; The Storm Center`,
+          body: `Adored at first as "valiant cousin" and "peerless kinsman," Macbeth stands at the crossroads of every conflict. His hamartia—"vaulting ambition"—turns external prophecies and marital persuasion into blood-soaked tyranny.`,
+          hint: `Click any surrounding node or arrow relationship to trace how each force acts on Macbeth.`
+        },
+        witches: {
+          badge: `Prophecy / Influence`,
+          title: `Three Witches &amp; Hecate &rarr; Macbeth`,
+          body: `The Weird Sisters offer influence only—never compulsion. By announcing Glamis, Cawdor, and kingship, they awaken Macbeth's own guilty thoughts; later under Hecate, their cauldron apparitions lure him into fatal "security."`,
+          hint: `Key PDF point: Banquo hears the same words unmoved, proving Macbeth was tempted by himself.`
+        },
+        lady: {
+          badge: `Manipulation / Bond`,
+          title: `Lady Macbeth &harr; Macbeth`,
+          body: `Bound by deep intimacy ("my dearest partner of greatness"), Lady Macbeth supplies practical resolve where Macbeth hesitates—echoing Eve's persuasion of Adam ("Fall of man"). Her ambition is self-denying (for him), whereas his is selfish.`,
+          hint: `Notice the reversal: she cools his fears in Act II, then collapses in Act V sleepwalking.`
+        },
+        duncan: {
+          badge: `Dramatic Irony`,
+          title: `King Duncan &rarr; Macbeth`,
+          body: `Duncan embodies gentle, trusting kingship—rendering him blind to Macbeth's inward plot. Calling Macbeth "worthiest cousin" right after lamenting that faces conceal the mind creates the play's sharpest dramatic irony.`,
+          hint: `Also recall Duncan calling Inverness Castle "a pleasant seat" shortly before his murder.`
+        },
+        banquo: {
+          badge: `Loyalty / Envy`,
+          title: `Banquo &amp; Fleance &harr; Macbeth`,
+          body: `Banquo serves as Macbeth's moral foil, warning against "instruments of darkness" and keeping his allegiance clear. Yet the prophecy that Banquo will father kings fuels Macbeth's envy ("fruitless crown")—and Fleance's escape keeps the threat alive.`,
+          hint: `Compare Banquo's passive suspicion ("But hush! no more") with Macduff's decisive revolt.`
+        },
+        macduff: {
+          badge: `Revenge / Justice`,
+          title: `Macduff &amp; Malcolm &rarr; Macbeth`,
+          body: `Macduff refuses Macbeth's coronation and banquet, unites with Malcolm ("the medicine of the sickly weal") in England, suffers the slaughter of Fife ("they were at peace"), and fulfills the second apparition by slaying Macbeth.`,
+          hint: `Macduff ("untimely ripp'd") restores rightful rule, presenting Macbeth's severed head to Malcolm.`
+        }
+      }
+    };
+
+    /* ==========================================================
+       APPLICATION STATE & PERSISTENCE
+       ========================================================== */
+    const appState = {
+      activeSection: 'play',
+      showAll: false,
+      activeAct: 1,
+      activeRoster: 'chars',
+      charGroup: 'all',
+      charQuery: '',
+      quizAnswers: {},
+      checkedEssays: [],
+      masteredQuotes: [],
+      activeModel: 0,
+      quoteSelfTest: false,
+      activeMap: 1,
+      activeMapNodes: { 1: 'center', 2: 'macbeth' }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            activeSection: appState.activeSection,
+            showAll: appState.showAll,
+            activeAct: appState.activeAct,
+            quizAnswers: appState.quizAnswers,
+            checkedEssays: appState.checkedEssays,
+            masteredQuotes: appState.masteredQuotes,
+            activeModel: appState.activeModel,
+            activeMap: appState.activeMap
+          });
+        }
+      } catch (err) {
+        // Silent fallback in non-host environments
+      }
+    }
+
+    async function hydrateState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeSection) appState.activeSection = saved.activeSection;
+            if (typeof saved.showAll === 'boolean') appState.showAll = saved.showAll;
+            if (saved.activeAct) appState.activeAct = saved.activeAct;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.checkedEssays)) appState.checkedEssays = saved.checkedEssays;
+            if (Array.isArray(saved.masteredQuotes)) appState.masteredQuotes = saved.masteredQuotes;
+            if (typeof saved.activeModel === 'number') appState.activeModel = saved.activeModel;
+            if (saved.activeMap) appState.activeMap = saved.activeMap;
+          }
+        }
+      } catch (err) {
+        // Ignore if shim unavailable
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ==========================================================
+       NAVIGATION & SECTION SWITCHING
+       ========================================================== */
+    function switchSection(sectionId) {
+      appState.activeSection = sectionId;
+      appState.showAll = false;
+      applySectionVisibility();
+      persistState();
+    }
+
+    function toggleAllSections() {
+      appState.showAll = !appState.showAll;
+      applySectionVisibility();
+      persistState();
+    }
+
+    function applySectionVisibility() {
+      const ids = ['play', 'mcq', 'themes', 'quotes', 'maps'];
+      const showAllBtn = document.getElementById('btn-show-all');
+      if (showAllBtn) {
+        showAllBtn.classList.toggle('active', appState.showAll);
+        showAllBtn.innerHTML = appState.showAll
+          ? `<i data-lucide="minimize-2" aria-hidden="true"></i><span>Tabbed View</span>`
+          : `<i data-lucide="layers" aria-hidden="true"></i><span>Show All Sections</span>`;
+      }
+
+      ids.forEach(function (id) {
+        const sec = document.getElementById('sec-' + id);
+        const tab = document.getElementById('nav-tab-' + id);
+        const isVisible = appState.showAll || appState.activeSection === id;
+        if (sec) sec.classList.toggle('active', isVisible);
+        if (tab) {
+          const isTabActive = !appState.showAll && appState.activeSection === id;
+          tab.classList.toggle('active', isTabActive);
+          tab.setAttribute('aria-selected', isTabActive ? 'true' : 'false');
+        }
+      });
+      refreshIcons();
+    }
+
+    /* ==========================================================
+       SECTION I: ACTS, CHARACTERS & SYMBOLS
+       ========================================================== */
+    function selectAct(actNum) {
+      appState.activeAct = actNum;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById('act-btn-' + i);
+        if (btn) btn.classList.toggle('active', i === actNum);
+      }
+      const data = ACTS_DATA[actNum];
+      const panel = document.getElementById('act-detail-panel');
+      if (!panel || !data) return;
+
+      const scenesHtml = data.scenes.map(function (s) {
+        return `<li style="margin-bottom: var(--space-xs); color: var(--on-surface-variant);">${s}</li>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div>
+            <span class="pill-badge" style="margin-bottom:var(--space-xs);">${data.arabic}</span>
+            <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline); font-size:1.25rem;">${data.title}</h3>
+          </div>
+          <p style="margin:0; color:var(--on-surface-variant);">${data.summary}</p>
+          <blockquote class="drama-quote">
+            ${data.quote}
+            <footer>${data.quoteRef}</footer>
+          </blockquote>
+        </div>
+        <div class="essay-part">
+          <h4>Key Scenes in This Act</h4>
+          <ul style="margin:0; padding-left:1.2rem;">${scenesHtml}</ul>
+        </div>
+      `;
+
+      const kpiAct = document.getElementById('kpi-acts-value');
+      const romans = ['', 'I', 'II', 'III', 'IV', 'V'];
+      if (kpiAct) kpiAct.textContent = `Act ${romans[actNum]} / V`;
+      persistState();
+    }
+
+    function switchRoster(mode) {
+      appState.activeRoster = mode;
+      const cBtn = document.getElementById('roster-btn-chars');
+      const sBtn = document.getElementById('roster-btn-symbols');
+      const cWrap = document.getElementById('roster-chars-wrap');
+      const sWrap = document.getElementById('roster-symbols-wrap');
+      if (cBtn) cBtn.classList.toggle('active', mode === 'chars');
+      if (sBtn) sBtn.classList.toggle('active', mode === 'symbols');
+      if (cWrap) cWrap.style.display = mode === 'chars' ? 'block' : 'none';
+      if (sWrap) sWrap.style.display = mode === 'symbols' ? 'block' : 'none';
+    }
+
+    function filterCharacters(query) {
+      appState.charQuery = (query || '').trim().toLowerCase();
+      renderCharacters();
+    }
+
+    function filterCharGroup(group) {
+      appState.charGroup = group;
+      ['all', 'usurpers', 'crown'].forEach(function (g) {
+        const b = document.getElementById('char-cat-' + g);
+        if (b) b.classList.toggle('active', g === group);
+      });
+      renderCharacters();
+    }
+
+    function renderCharacters() {
+      const grid = document.getElementById('characters-grid');
+      if (!grid) return;
+
+      const filtered = CHARACTERS_DATA.filter(function (c) {
+        const matchGroup = appState.charGroup === 'all' || c.group === appState.charGroup;
+        const text = `${c.name} ${c.role} ${c.desc}`.toLowerCase();
+        const matchQuery = !appState.charQuery || text.includes(appState.charQuery);
+        return matchGroup && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="playbill-card"><p style="margin:0; color:var(--on-surface-variant);">No characters matched your search. Clear the filter box or choose "All (13)" to view the full cast.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (c) {
+        const badgeLabel = c.group === 'usurpers' ? 'Inverness &amp; Supernatural' : 'Scotland &amp; Avengers';
+        return `
+          <article class="playbill-card">
+            <div class="card-kicker">
+              <span>${c.role}</span>
+              <span class="pill-badge outline">${badgeLabel}</span>
+            </div>
+            <h4 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">${c.name}</h4>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">${c.desc}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSymbols() {
+      const grid = document.getElementById('symbols-grid');
+      if (!grid) return;
+      grid.innerHTML = SYMBOLS_DATA.map(function (sym) {
+        return `
+          <article class="playbill-card">
+            <div class="card-kicker">
+              <span>Dramatic Symbol</span>
+              <span class="pill-badge outline">${sym.tagline}</span>
+            </div>
+            <h4 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">${sym.name}</h4>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">${sym.desc}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================
+       SECTION II: MCQ ARENA (15 QUESTIONS)
+       ========================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('mcq-container');
+      if (!container) return;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = MCQ_DATA.map(function (item, idx) {
+        const chosen = appState.quizAnswers[idx];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === item.correct;
+
+        const optsHtml = item.options.map(function (optText, oIdx) {
+          let cls = 'mcq-opt';
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ' correct-choice';
+            else if (oIdx === chosen) cls += ' wrong-choice';
+          }
+          const disabledAttr = isAnswered ? 'disabled' : '';
+          return `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="selectMcqOption(${idx}, ${oIdx})">
+              <span class="mcq-letter">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        const fbStatus = isCorrect
+          ? `<span class="pill-badge"><i data-lucide="check-circle" aria-hidden="true"></i> Correct</span>`
+          : `<span class="pill-badge outline"><i data-lucide="x-circle" aria-hidden="true"></i> Incorrect &mdash; Answer: ${letters[item.correct]}</span>`;
+
+        return `
+          <article class="mcq-card" id="mcq-card-${idx}">
+            <div class="card-kicker">
+              <span>Question ${idx + 1} of ${MCQ_DATA.length}</span>
+              ${isAnswered ? fbStatus : `<span class="pill-badge outline">Unanswered</span>`}
+            </div>
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.06rem; line-height:1.4;">${item.q}</h3>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-feedback ${isAnswered ? 'visible' : ''}">
+              <strong style="font-family:var(--font-label); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase;">PDF Explanation:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);">${item.explanation}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateQuizStats();
+      refreshIcons();
+    }
+
+    function selectMcqOption(qIdx, oIdx) {
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizStats() {
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      const answeredCount = answeredKeys.length;
+      let score = 0;
+      answeredKeys.forEach(function (k) {
+        const idx = Number(k);
+        if (appState.quizAnswers[idx] === MCQ_DATA[idx].correct) score++;
+      });
+
+      const pct = Math.round((answeredCount / MCQ_DATA.length) * 100);
+      const acc = answeredCount > 0 ? Math.round((score / answeredCount) * 100) + '%' : '—';
+
+      const kpiScore = document.getElementById('kpi-mcq-value');
+      const kpiNote = document.getElementById('kpi-mcq-note');
+      const liveBadge = document.getElementById('mcq-live-badge');
+      const progLabel = document.getElementById('mcq-progress-label');
+      const accLabel = document.getElementById('mcq-accuracy-label');
+      const progBar = document.getElementById('mcq-progress-bar');
+      const summary = document.getElementById('mcq-summary-banner');
+
+      if (kpiScore) kpiScore.textContent = `${score} / ${MCQ_DATA.length}`;
+      if (kpiNote) kpiNote.textContent = `${answeredCount} answered · Accuracy: ${acc}`;
+      if (liveBadge) liveBadge.textContent = `Score: ${score} / ${MCQ_DATA.length}`;
+      if (progLabel) progLabel.textContent = `Progress: ${answeredCount} of ${MCQ_DATA.length} Answered`;
+      if (accLabel) accLabel.textContent = `Accuracy: ${acc}`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      if (summary) {
+        if (answeredCount === MCQ_DATA.length) {
+          summary.style.display = 'flex';
+          summary.innerHTML = `
+            <div class="card-kicker"><span>Exam Arena Complete</span><span class="pill-badge">${score} / 15 (${acc})</span></div>
+            <h3 style="margin:0; font-family:var(--font-headline);">Final Quiz Verdict</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              ${score >= 12 ? `Outstanding command of the Selected Criticism and play text. Review any missed explanations below, then practice the 7-step Quotation Lab.` : `Solid revision progress. Review the highlighted PDF explanations below and retake the Arena to aim for 15/15.`}
+            </p>
+          `;
+        } else {
+          summary.style.display = 'none';
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (answeredCount > 0 && answeredCount < MCQ_DATA.length && btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Click Again to Reset</span>`;
+        refreshIcons();
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Retake Quiz</span>`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION III: THEMES & ESSAY VAULT
+       ========================================================== */
+    function renderEssaysAndThemes() {
+      const container = document.getElementById('essays-container');
+      if (container) {
+        container.innerHTML = ESSAYS_DATA.map(function (es, idx) {
+          const isDone = appState.checkedEssays.includes(es.id);
+          const ptsHtml = es.points.map(function (p) { return `<li>${p}</li>`; }).join('');
+          const qHtml = es.quotes.map(function (q) { return `<li><em>${q}</em></li>`; }).join('');
+          return `
+            <article class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleAccordion(this)">
+                <div class="accordion-title-wrap">
+                  <span class="accordion-title">${es.title} <span class="ar" lang="ar" dir="rtl" style="font-size:0.95rem; font-weight:400;">(${es.arabic})</span></span>
+                  <span class="accordion-meta">${es.badge} &middot; ${isDone ? 'Reviewed' : 'Click to expand essay outline'}</span>
+                </div>
+                <span class="pill-badge ${isDone ? '' : 'outline'}">${isDone ? 'Reviewed' : 'Exam Topic'}</span>
+              </button>
+              <div class="accordion-panel ${idx === 0 ? 'open' : ''}">
+                <div class="essay-grid">
+                  <div class="essay-part">
+                    <h4>1. Introduction / Thesis</h4>
+                    <p style="margin:0; color:var(--on-surface-variant);">${es.intro}</p>
+                  </div>
+                  <div class="essay-part">
+                    <h4>2. Key Analytical Points</h4>
+                    <ul>${ptsHtml}</ul>
+                  </div>
+                  <div class="essay-part">
+                    <h4>3. Supporting PDF Quotations</h4>
+                    <ul>${qHtml}</ul>
+                  </div>
+                  <div class="essay-part">
+                    <h4>4. Conclusion</h4>
+                    <p style="margin:0; color:var(--on-surface-variant);">${es.conclusion}</p>
+                  </div>
+                </div>
+                <div style="margin-top:var(--space-md); display:flex; justify-content:flex-end;">
+                  <button type="button" class="sub-btn ${isDone ? 'active' : ''}" onclick="toggleEssayReviewed('${es.id}')">
+                    <i data-lucide="${isDone ? 'check-square' : 'square'}" aria-hidden="true"></i>
+                    <span>${isDone ? 'Marked Reviewed' : 'Mark Essay Reviewed'}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const extraGrid = document.getElementById('extra-themes-grid');
+      if (extraGrid) {
+        extraGrid.innerHTML = EXTRA_THEMES_DATA.map(function (th) {
+          return `
+            <article class="playbill-card">
+              <div class="card-kicker">
+                <span>Supporting Theme</span>
+                <span class="ar" lang="ar" dir="rtl">${th.arabic}</span>
+              </div>
+              <h4 style="margin:0; font-family:var(--font-headline); font-size:1.1rem;">${th.title}</h4>
+              <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">${th.desc}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const kpiEssay = document.getElementById('kpi-essay-value');
+      if (kpiEssay) kpiEssay.textContent = `${appState.checkedEssays.length} / ${ESSAYS_DATA.length}`;
+      refreshIcons();
+    }
+
+    function toggleEssayReviewed(essayId) {
+      const idx = appState.checkedEssays.indexOf(essayId);
+      if (idx === -1) appState.checkedEssays.push(essayId);
+      else appState.checkedEssays.splice(idx, 1);
+      renderEssaysAndThemes();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION IV: QUOTATION LAB
+       ========================================================== */
+    function selectModelAnswer(idx) {
+      appState.activeModel = idx;
+      for (let i = 0; i < WORKED_MODELS.length; i++) {
+        const b = document.getElementById('model-btn-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const box = document.getElementById('worked-model-display');
+      const m = WORKED_MODELS[idx];
+      if (!box || !m) return;
+      box.innerHTML = `
+        <div class="essay-part" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <h4 style="font-size:0.95rem; margin:0;">${m.title}</h4>
+          <blockquote class="drama-quote">${m.quote}</blockquote>
+          <p style="margin:0; color:var(--on-surface-variant); line-height:1.7;">${m.prose}</p>
+        </div>
+      `;
+      persistState();
+    }
+
+    function toggleQuoteSelfTest() {
+      appState.quoteSelfTest = !appState.quoteSelfTest;
+      const btn = document.getElementById('btn-toggle-selftest');
+      if (btn) {
+        btn.classList.toggle('active', appState.quoteSelfTest);
+        btn.innerHTML = appState.quoteSelfTest
+          ? `<i data-lucide="eye" aria-hidden="true"></i><span>Self-Test Mode: On (Click Step to Reveal)</span>`
+          : `<i data-lucide="eye-off" aria-hidden="true"></i><span>Self-Test Mode: Off</span>`;
+      }
+      renderQuotesAccordion();
+    }
+
+    function renderQuotesAccordion() {
+      const container = document.getElementById('quotes-accordion');
+      if (!container) return;
+
+      container.innerHTML = QUOTES_DATA.map(function (q, idx) {
+        const isMastered = appState.masteredQuotes.includes(q.id);
+        const s = q.steps;
+        const rows = [
+          { num: 1, label: 'Speaker', val: s.speaker },
+          { num: 2, label: 'Listener', val: s.listener },
+          { num: 3, label: 'Occasion', val: s.occasion },
+          { num: 4, label: 'Theme', val: s.theme },
+          { num: 5, label: 'Main Idea', val: s.idea },
+          { num: 6, label: 'Main Characters', val: s.characters },
+          { num: 7, label: 'Dramatic Technique', val: s.technique }
+        ];
+
+        const gridHtml = rows.map(function (r) {
+          const hiddenStyle = appState.quoteSelfTest ? 'filter: blur(6px); cursor:pointer;' : '';
+          const clickAttr = appState.quoteSelfTest ? `onclick="this.style.filter='none'"` : '';
+          return `
+            <div class="step-box">
+              <div class="step-box-label"><span class="step-num">${r.num}</span> ${r.label}</div>
+              <div style="color:var(--on-surface-variant); font-size:0.92rem; ${hiddenStyle}" ${clickAttr}>${r.val}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleAccordion(this)">
+              <div class="accordion-title-wrap">
+                <span class="accordion-title">${q.label}</span>
+                <span class="accordion-meta">${q.excerpt}</span>
+              </div>
+              <span class="pill-badge ${isMastered ? '' : 'outline'}">${isMastered ? 'Mastered' : '7 Steps'}</span>
+            </button>
+            <div class="accordion-panel ${idx === 0 ? 'open' : ''}">
+              <blockquote class="drama-quote" style="margin-bottom:var(--space-md);">${q.excerpt}</blockquote>
+              <div class="step-grid">${gridHtml}</div>
+              <div style="margin-top:var(--space-md); display:flex; justify-content:flex-end;">
+                <button type="button" class="sub-btn ${isMastered ? 'active' : ''}" onclick="toggleQuoteMastered('${q.id}')">
+                  <i data-lucide="${isMastered ? 'check-circle' : 'circle'}" aria-hidden="true"></i>
+                  <span>${isMastered ? 'Marked Mastered' : 'Mark Quotation Mastered'}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const kpiQuote = document.getElementById('kpi-quote-value');
+      if (kpiQuote) kpiQuote.textContent = `${appState.masteredQuotes.length} / ${QUOTES_DATA.length}`;
+      refreshIcons();
+    }
+
+    function toggleQuoteMastered(qId) {
+      const idx = appState.masteredQuotes.indexOf(qId);
+      if (idx === -1) appState.masteredQuotes.push(qId);
+      else appState.masteredQuotes.splice(idx, 1);
+      renderQuotesAccordion();
+      persistState();
+    }
+
+    function toggleAccordion(trigger) {
+      if (!trigger) return;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = trigger.nextElementSibling;
+      if (panel) panel.classList.toggle('open', !expanded);
+    }
+
+    /* ==========================================================
+       SECTION V: TWO MYSTERIOUS MIND MAPS
+       ========================================================== */
+    function selectMindMap(mapNum) {
+      appState.activeMap = mapNum;
+      const b1 = document.getElementById('map-btn-1');
+      const b2 = document.getElementById('map-btn-2');
+      const v1 = document.getElementById('mindmap-view-1');
+      const v2 = document.getElementById('mindmap-view-2');
+      if (b1) b1.classList.toggle('active', mapNum === 1);
+      if (b2) b2.classList.toggle('active', mapNum === 2);
+      if (v1) v1.style.display = mapNum === 1 ? 'grid' : 'none';
+      if (v2) v2.style.display = mapNum === 2 ? 'grid' : 'none';
+      persistState();
+    }
+
+    function inspectMapNode(mapNum, nodeKey) {
+      appState.activeMapNodes[mapNum] = nodeKey;
+      const nodes = document.querySelectorAll(`.map-node[data-map="${mapNum}"]`);
+      nodes.forEach(function (n) {
+        n.classList.toggle('selected', n.dataset.node === nodeKey);
+      });
+      const detail = MAP_DETAILS[mapNum] && MAP_DETAILS[mapNum][nodeKey];
+      const panel = document.getElementById('map-detail-' + mapNum);
+      if (!panel || !detail) return;
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="card-kicker">
+            <span>Interactive Mind Map ${mapNum}</span>
+            <span class="pill-badge">${detail.badge}</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-headline); font-size:1.3rem;">${detail.title}</h3>
+          <p style="margin:0; color:var(--on-surface-variant); line-height:1.65;">${detail.body}</p>
+        </div>
+        <div class="essay-part">
+          <h4>Exam Tip</h4>
+          <p style="margin:0; color:var(--on-surface); font-size:0.94rem;">${detail.hint}</p>
+        </div>
+      `;
+    }
+
+    function handleMapKey(event, mapNum, nodeKey) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        inspectMapNode(mapNum, nodeKey);
+      }
+    }
+
+    /* ==========================================================
+       INITIALIZATION
+       ========================================================== */
+    async function initApp() {
+      await hydrateState();
+      applySectionVisibility();
+      selectAct(appState.activeAct);
+      renderCharacters();
+      renderSymbols();
+      renderQuiz();
+      renderEssaysAndThemes();
+      selectModelAnswer(appState.activeModel);
+      renderQuotesAccordion();
+      selectMindMap(appState.activeMap);
+      inspectMapNode(1, appState.activeMapNodes[1]);
+      inspectMapNode(2, appState.activeMapNodes[2]);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

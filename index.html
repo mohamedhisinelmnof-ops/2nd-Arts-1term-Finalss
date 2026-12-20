@@ -1,3202 +1,494 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="charter">
-  <title>Faculty of Arts — Course Library &amp; Exam Companion</title>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      color-scheme: light;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finals library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An entrance page for college final exams. Five large animated icon tiles in a row (Drama, Literary Criticism, Poetry, Reading and Writing, Latin). Hover an icon to lift and tilt it, click to expand that subject's page from the icon. Dark night-library look with warm lamp light and floating dust. Also called an icon menu or subject picker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+[hidden]{display:none!important}
+html{background:#080d1c}
+/* Layout: a night library. Five big squircle icons in one row under a warm lamp,
+   each with its subject name and a one-line description. Wraps 5 / 3 / 2 per row.
+   Single dark look by choice. */
+:root{
+  --ink:#080d1c;
+  --ink-2:#121b3a;
+  --text:#e9ebf5;
+  --muted:#8f97b6;
+  --lamp:#ffc97a;
+  --foil:#fff2de;
+  --line:rgba(233,235,245,.16);
+  --f-ui:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --f-drama:'Playfair Display',Georgia,serif;
+  --f-crit:'DM Serif Display',Georgia,serif;
+  --f-poetry:'Cormorant Garamond',Georgia,serif;
+  --f-write:'Caveat','Segoe Script',cursive;
+  --f-latin:'Cinzel','Trajan Pro',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(120% 70% at 50% 0%,var(--ink-2) 0%,var(--ink) 62%),var(--ink);
+  color:var(--text);
+  font-family:var(--f-ui);
+  overflow-x:hidden;
+}
+button{font:inherit}
+button:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 
-      /* Page and surfaces (Charter) */
-      --background: #f7f4ec;
-      --surface-container-low: #fffdf8;
-      --surface-container: #ece5d4;
-      --surface-container-high: #e3dac4;
+/* atmosphere */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lamp{
+  position:fixed;left:50%;top:-18%;width:min(1000px,130vw);aspect-ratio:1;
+  transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgba(255,201,122,.2),rgba(255,201,122,0));
+  animation:breathe 7s ease-in-out infinite;
+}
 
-      /* Ink */
-      --on-surface: #1c1f26;
-      --on-surface-variant: #4f5360;
+/* page */
+.wrap{
+  position:relative;z-index:1;max-width:1180px;margin:0 auto;
+  padding-block:clamp(2rem,7vh,4.5rem) 2rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.head{display:grid;gap:.9rem;justify-items:start;margin-bottom:clamp(2rem,6vh,3.5rem)}
+.eyebrow{
+  margin:0;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lamp);animation:fade 1s ease backwards;
+}
+h1{
+  margin:0;font-family:var(--f-display);font-weight:400;
+  font-size:clamp(2.8rem,8vw,5.6rem);line-height:.98;letter-spacing:-.01em;
+}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+h1 .w span{display:inline-block;animation:up .9s var(--ease) backwards;animation-delay:calc(var(--k)*.09s + .15s)}
+h1 em{font-style:italic;color:var(--lamp)}
+.sub{margin:0;max-width:46ch;color:var(--muted);font-size:1.02rem;line-height:1.55;animation:fade 1s ease .5s backwards}
+.credit{
+  margin-top:3rem;display:flex;justify-content:space-between;gap:1rem;
+  color:var(--muted);font-size:.85rem;
+}
+.credit [lang="ar"]{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;font-size:1rem}
 
-      /* Rules */
-      --outline: #b08d57;
-      --outline-variant: #d9cfb8;
+/* icon row */
+.row{
+  --gap:clamp(.9rem,2.2vw,2rem);
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:clamp(1.75rem,4vw,2.75rem) var(--gap);
+}
+.tile{
+  --n:0;
+  flex:0 0 calc((100% - 4*var(--gap))/5);min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;
+  color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent;
+  transition:opacity .5s ease,filter .5s ease;
+  animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--n)*.1s + .3s);
+}
+.float{
+  display:block;width:100%;max-width:210px;perspective:900px;
+  animation:float 6s ease-in-out infinite;animation-delay:calc(var(--n)*-1.1s);
+}
+.icon{
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:30%;
+  background:
+    radial-gradient(120% 90% at 25% 12%,rgba(255,255,255,.3),transparent 52%),
+    linear-gradient(140deg,var(--c1),var(--c2));
+  box-shadow:
+    0 28px 44px -22px var(--c2),
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    inset 0 -12px 26px rgba(0,0,0,.28);
+  transform:translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));
+  transition:transform .4s var(--ease),box-shadow .4s ease;
+}
+.icon::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--mx,30%) var(--my,15%),rgba(255,255,255,.4),transparent 58%);
+  mix-blend-mode:soft-light;transition:opacity .35s ease;
+}
+.icon::after{
+  content:"";position:absolute;inset:-10px;border-radius:34%;pointer-events:none;
+  border:1.5px dashed rgba(255,242,222,.6);opacity:0;transition:opacity .35s ease;
+}
+.tile:hover .icon,.tile:focus-visible .icon{--lift:-12px;box-shadow:0 38px 50px -20px var(--c2),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -12px 26px rgba(0,0,0,.28)}
+.tile:hover .icon::before{opacity:1}
+.tile:hover .icon::after,.tile:focus-visible .icon::after{opacity:.9;animation:spin 16s linear infinite}
+.tile:focus-visible .icon{outline:2px solid var(--lamp);outline-offset:10px}
+.tile.open{z-index:6}
+.tile.open .icon{--s:1.14;--lift:-8px}
+.tile.open .icon::after{opacity:.9;animation:burst .8s ease-out forwards}
 
-      /* Accents */
-      --primary: #14213d;
-      --on-primary: #f7f4ec;
-      --primary-container: #e3e6ee;
-      --on-primary-container: #14213d;
-      --secondary: #2d5a4a;
-      --tertiary: #8a6a35;
-      --error: #9b2c2c;
-      --on-error: #f7f4ec;
+.art{width:58%;height:auto;aspect-ratio:1;display:block;color:var(--foil);position:relative;z-index:1}
+.art :is(path,circle,line,rect){
+  fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;
+  animation:draw 1.3s ease-out backwards;
+  animation-delay:calc(var(--n)*.1s + .7s + var(--i,0)*.1s);
+}
+.art :nth-child(2){--i:1}.art :nth-child(3){--i:2}.art :nth-child(4){--i:3}
+.art :nth-child(5){--i:4}.art :nth-child(6){--i:5}.art :nth-child(7){--i:6}
 
-      /* Data series */
-      --data-1: #14213d;
-      --data-2: #8a6a35;
-      --data-3: #2d5a4a;
-      --data-4: #5b7aa0;
-      --data-context: #c2bba9;
+.label{display:block;margin:0;font-weight:400;color:var(--text);line-height:1.05;text-wrap:balance}
+.blurb{display:block;max-width:24ch;color:var(--muted);font-size:.86rem;line-height:1.4}
 
-      /* Fonts */
-      --font-headline: 'Libre Caslon Text', serif;
-      --font-body: 'Inter', sans-serif;
-      --font-label: 'Inter', sans-serif;
+/* title faces: one per subject */
+.t-drama{font-family:var(--f-drama);font-style:italic;font-weight:700}
+.t-crit{font-family:var(--f-crit)}
+.t-poetry{font-family:var(--f-poetry);font-style:italic;font-weight:500}
+.t-write{font-family:var(--f-write);font-weight:600;line-height:.95}
+.t-latin{font-family:var(--f-latin);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.tile .t-drama{font-size:1.55rem}
+.tile .t-crit{font-size:1.4rem}
+.tile .t-poetry{font-size:1.95rem}
+.tile .t-write{font-size:2rem}
+.tile .t-latin{font-size:1.3rem}
 
-      /* Shape */
-      --rounded: 0.125rem;
-      --rounded-lg: 0.125rem;
-      --rounded-full: 0.125rem;
+/* row states */
+@media (hover:hover){
+  .row:has(.tile:hover) .tile:not(:hover){opacity:.5;filter:saturate(.6)}
+}
+.row.is-opening .tile:not(.open){opacity:.15;filter:blur(2px)}
 
-      /* Style effects */
-      --brass-rule: 2px solid var(--outline);
-      --brass-thick: 3px solid var(--outline);
-      --hairline: 1px solid var(--outline-variant);
-      --navy-rule: 1px solid var(--primary);
-      --leaf-underline: 0 1px 0 var(--outline-variant);
+/* open reveal */
+.reveal{
+  --c1:#1f2a55;--c2:#0d1330;
+  position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;
+  padding-block:5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:radial-gradient(90% 70% at 20% 10%,rgba(255,255,255,.14),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2));
+  color:var(--foil);
+  clip-path:circle(0px at var(--ox,50%) var(--oy,50%));
+  visibility:hidden;
+  transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s linear .95s;
+}
+.reveal.on{
+  clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%));visibility:visible;
+  transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s;
+}
+.rv-back{
+  position:absolute;top:calc(env(safe-area-inset-top,0px) + 1rem);
+  left:max(16px,env(safe-area-inset-left,0px));
+  display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem .6rem .8rem;
+  border-radius:999px;border:1px solid rgba(255,242,222,.4);background:rgba(0,0,0,.18);
+  color:var(--foil);font-weight:500;font-size:.92rem;cursor:pointer;
+}
+.rv-back:hover{background:rgba(0,0,0,.32)}
+.rv-body{max-width:980px;display:grid;gap:1rem;justify-items:start}
+.rv-body>*{
+  margin:0;opacity:0;transform:translateY(18px);
+  transition:opacity .5s ease,transform .6s var(--ease);
+}
+.reveal.on .rv-body>*{opacity:1;transform:none;transition-delay:calc(.45s + var(--k)*.09s)}
+.rv-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.reveal.on .rv-eyebrow{opacity:.8}
+.rv-title{font-weight:400;font-size:clamp(3rem,12vw,8.5rem);line-height:.96;text-wrap:balance}
+.rv-blurb{max-width:42ch;font-size:1.15rem;line-height:1.5;color:rgba(255,242,222,.88)}
+.rv-note{
+  max-width:52ch;margin-top:1rem;padding:.9rem 1rem;border:1px dashed rgba(255,242,222,.45);
+  border-radius:6px;font-size:.92rem;line-height:1.5;
+}
 
-      /* Semantic & focus */
-      --positive: #2d5a4a;
-      --positive-container: #e4efe9;
-      --warning: #8a6a35;
-      --warning-container: #f4ebd8;
-      --error-container: #f7e4e4;
-      --focus: #14213d;
-      --title-band-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
-      --title-band-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+/* motion */
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.86)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes burst{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
 
-      /* Type scale (Dashboard / Tool) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
+@media (max-width:900px){
+  .tile{flex-basis:calc((100% - 2*var(--gap))/3)}
+}
+@media (max-width:520px){
+  .tile{flex-basis:calc((100% - var(--gap))/2)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .lamp{opacity:.85}
+}
+</style>
 
-      /* Spacing scale (4pt base) */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    header { position: static !important; }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-    }
-
-    /* Focus rings */
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Title Band (Charter Treatment #1 & #2) */
-    .title-band {
-      background: var(--primary);
-      color: var(--on-primary);
-      padding: var(--space-xl) var(--space-lg) var(--space-lg);
-      border-bottom: var(--brass-thick);
-    }
-    .title-band-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--space-lg);
-    }
-    .title-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--title-band-brass);
-      margin: 0 0 var(--space-xs);
-    }
-    .title-band h1 {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: var(--display-size);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--on-primary);
-      margin: 0;
-      padding-bottom: var(--space-sm);
-      border-bottom: 1px solid var(--title-band-brass);
-    }
-    .title-band .lede {
-      color: var(--title-band-lede);
-      margin: var(--space-sm) 0 0;
-      max-width: 65ch;
-      font-size: var(--body-size);
-    }
-    .band-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-    .band-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: 1px solid var(--title-band-brass);
-      background: transparent;
-      color: var(--on-primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .band-btn:hover {
-      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
-    }
-
-    /* Main Container */
-    .page-grid {
-      display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-    .page-grid * { min-width: 0; }
-
-    /* KPI / Statement Figure Row (Charter Treatment #3 & #4) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .figure-card {
-      background: var(--surface-container-low);
-      border-top: var(--brass-rule);
-      box-shadow: var(--leaf-underline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .figure-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--on-surface-variant);
-      margin: 0 0 var(--space-xs);
-    }
-    .figure-value {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums lining-nums;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .figure-delta {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--tertiary);
-      margin-top: var(--space-xs);
-    }
-    .figure-delta.positive {
-      color: var(--secondary);
-    }
-
-    /* Section Headers (Charter Treatment #5) */
-    .section-head {
-      border-top: var(--brass-rule);
-      padding-top: var(--space-md);
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-sm);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-md);
-    }
-    .section-head h2 {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: var(--headline-size);
-      line-height: 1.15;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .section-meta {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
-    }
-
-    /* Controls & Inputs */
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: end;
-      justify-content: space-between;
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      flex: 1 1 260px;
-    }
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
-    }
-    .text-input, .select-input {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      transition: border-color var(--dur-micro) var(--ease-out);
-    }
-    .select-input {
-      padding-right: var(--space-xl);
-    }
-    .text-input:focus, .select-input:focus {
-      border-color: var(--primary);
-    }
-
-    /* Buttons & Tags */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--primary);
-      color: var(--on-primary);
-      border: 1px solid var(--primary);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .btn-primary:hover {
-      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: transparent;
-      color: var(--primary);
-      border: var(--navy-rule);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .btn-secondary:hover {
-      background: var(--primary-container);
-    }
-    .btn-danger-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: transparent;
-      color: var(--error);
-      border: 1px solid var(--error);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .btn-danger-outline:hover {
-      background: var(--error-container);
-    }
-    .tag-stamp {
-      display: inline-block;
-      padding: 2px var(--space-sm);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--tertiary);
-      background: transparent;
-    }
-    .tag-stamp.green {
-      border-color: var(--secondary);
-      color: var(--secondary);
-    }
-
-    /* Bookshelf Grid (All Books Side by Side) */
-    .bookshelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: var(--space-lg);
-    }
-    .book-card {
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      border-left: 6px solid var(--primary);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--leaf-underline);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-md);
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-    .book-card[data-accent="brass"] { border-left-color: var(--data-2); }
-    .book-card[data-accent="green"] { border-left-color: var(--data-3); }
-    .book-card[data-accent="slate"] { border-left-color: var(--data-4); }
-    .book-card[data-accent="navy"] { border-left-color: var(--data-1); }
-    .book-card[data-accent="claret"] { border-left-color: var(--error); }
-    .book-card:hover {
-      background: var(--surface-container);
-      transform: translateY(-2px);
-    }
-    .book-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .book-vol {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--tertiary);
-    }
-    .book-title {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      line-height: 1.18;
-      color: var(--on-surface);
-      margin: var(--space-xs) 0 0;
-    }
-    .book-author {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0;
-    }
-    .book-summary {
-      font-size: 0.9375rem;
-      color: var(--on-surface);
-      margin: 0;
-      line-height: 1.55;
-    }
-    .book-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: var(--hairline);
-    }
-    .book-stat-label {
-      display: block;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--on-surface-variant);
-    }
-    .book-stat-num {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: 1.125rem;
-      font-variant-numeric: tabular-nums lining-nums;
-      color: var(--on-surface);
-    }
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-container);
-      border-radius: var(--rounded);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--secondary);
-      transition: width var(--dur-short) var(--ease-out);
-    }
-    .book-actions-bar {
-      display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    /* Search Results Panel */
-    .search-results-panel {
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      padding: var(--space-lg);
-      border-radius: var(--rounded);
-    }
-    .search-hit {
-      padding: var(--space-md) 0;
-      border-bottom: var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .search-hit:last-child { border-bottom: 0; }
-
-    /* Subject Workspace Navigation */
-    .workspace-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-    }
-    .book-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-    .switch-chip {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .switch-chip:hover {
-      background: var(--surface-container);
-      color: var(--on-surface);
-    }
-    .switch-chip.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    /* Mode Switcher inside a Book: Study Guide vs Exam Bank */
-    .mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-container-low);
-      border-top: var(--brass-rule);
-      box-shadow: var(--leaf-underline);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-    .mode-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      border: var(--navy-rule);
-      background: transparent;
-      color: var(--primary);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .mode-tab.active {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    /* Two-column Workspace (Outline Aside + Main Canvas) */
-    .workspace-split {
-      display: grid;
-      grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
-      gap: var(--space-xl);
-      align-items: start;
-    }
-    .outline-aside {
-      background: var(--surface-container-low);
-      border-top: var(--brass-rule);
-      box-shadow: var(--leaf-underline);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .outline-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--on-surface-variant);
-      padding-bottom: var(--space-sm);
-      border-bottom: var(--hairline);
-      margin: 0 0 var(--space-xs);
-    }
-    .chapter-nav-btn {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm);
-      border: 0;
-      border-bottom: var(--hairline);
-      background: transparent;
-      color: var(--on-surface);
-      text-align: left;
-      cursor: pointer;
-      font-size: 0.875rem;
-      line-height: 1.4;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .chapter-nav-btn:hover {
-      background: var(--surface-container);
-    }
-    .chapter-nav-btn.active {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-      border-left: 3px solid var(--primary);
-    }
-    .chapter-status-dot {
-      flex-shrink: 0;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    /* Study Content Cards & Prose */
-    .study-panel {
-      background: var(--surface-container-low);
-      border-top: var(--brass-rule);
-      box-shadow: var(--leaf-underline);
-      padding: var(--space-xl);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-    .chapter-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-    }
-    .chapter-header h2 {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
-      line-height: 1.2;
-      margin: var(--space-xs) 0 0;
-      color: var(--on-surface);
-    }
-    .study-prose {
-      max-width: 72ch;
-    }
-    .study-prose h3 {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--subhead-size);
-      color: var(--primary);
-      margin: var(--space-lg) 0 var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: var(--hairline);
-    }
-    .study-prose h3:first-child {
-      margin-top: 0;
-      border-top: 0;
-      padding-top: 0;
-    }
-    .study-prose p {
-      margin: 0 0 var(--space-md);
-    }
-    .study-prose ul, .study-prose ol {
-      margin: 0 0 var(--space-md);
-      padding-left: var(--space-lg);
-    }
-    .study-prose li {
-      margin-bottom: var(--space-xs);
-    }
-
-    /* Callouts & Quotes */
-    .callout-leaf {
-      background: var(--background);
-      border-left: 3px solid var(--outline);
-      padding: var(--space-md) var(--space-lg);
-      margin: var(--space-md) 0;
-    }
-    .callout-leaf.navy {
-      border-left-color: var(--primary);
-    }
-    .callout-leaf.green {
-      border-left-color: var(--secondary);
-    }
-    .callout-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--tertiary);
-      margin: 0 0 var(--space-xs);
-    }
-    .callout-leaf.green .callout-title {
-      color: var(--secondary);
-    }
-
-    /* Charter Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: var(--space-md) 0;
-    }
-    .charter-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    .charter-table th {
-      background: var(--surface-container-high);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface);
-      text-align: left;
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--brass-rule);
-    }
-    .charter-table td {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--hairline);
-      vertical-align: top;
-    }
-    .charter-table .num-col {
-      text-align: right;
-      font-variant-numeric: tabular-nums lining-nums;
-    }
-
-    /* Latin Stem + Ending Pedagogical Highlighting (from Textbook Method) */
-    .latin-word {
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
-    }
-    .latin-stem {
-      color: var(--error);
-    }
-    .latin-ending {
-      color: var(--on-surface);
-      font-weight: 700;
-    }
-
-    /* Interactive Lab Boxes inside Study Guide */
-    .interactive-lab {
-      background: var(--background);
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      padding: var(--space-lg);
-      margin: var(--space-md) 0;
-    }
-    .lab-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-md);
-    }
-    .lab-pill-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .lab-pill-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    /* Exam Bank Styles */
-    .exam-panel {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-    .exam-card {
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      box-shadow: var(--leaf-underline);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-    .q-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .q-source-note {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--tertiary);
-    }
-    .q-stem {
-      font-size: 1.02rem;
-      font-weight: 500;
-      color: var(--on-surface);
-      margin: 0;
-      white-space: pre-line;
-    }
-    .options-list {
-      display: grid;
-      gap: var(--space-sm);
-    }
-    .option-btn {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      text-align: left;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .option-btn:hover {
-      background: var(--surface-container);
-      border-color: var(--primary);
-    }
-    .option-btn.correct {
-      background: var(--positive-container);
-      border-color: var(--secondary);
-      color: var(--on-surface);
-      font-weight: 600;
-    }
-    .option-btn.incorrect {
-      background: var(--error-container);
-      border-color: var(--error);
-      color: var(--error);
-    }
-    .opt-letter {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      min-width: 24px;
-      color: var(--primary);
-    }
-    .feedback-box {
-      padding: var(--space-md);
-      border-left: 3px solid var(--secondary);
-      background: var(--positive-container);
-      font-size: 0.9375rem;
-    }
-    .feedback-box.wrong {
-      border-left-color: var(--error);
-      background: var(--error-container);
-    }
-    .model-answer-box {
-      padding: var(--space-md) var(--space-lg);
-      background: var(--background);
-      border-left: 3px solid var(--primary);
-      font-size: 0.9375rem;
-      line-height: 1.65;
-    }
-    .cloze-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: end;
-    }
-    .notice-banner {
-      background: var(--surface-container);
-      border-left: 3px solid var(--outline);
-      padding: var(--space-md) var(--space-lg);
-      font-size: 0.9rem;
-      color: var(--on-surface);
-    }
-
-    /* Footer */
-    .site-footer {
-      margin-top: var(--space-xl);
-      padding-top: var(--space-lg);
-      border-top: var(--brass-rule);
-      color: var(--on-surface-variant);
-      font-size: 0.875rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 820px) {
-      .workspace-split {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-md);
-      }
-      .title-band {
-        padding: var(--space-lg) var(--space-md);
-      }
-      .study-panel {
-        padding: var(--space-md);
-      }
-      .bookshelf-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
 </head>
 <body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="lamp" aria-hidden="true"></div>
 
-  <header class="title-band">
-    <div class="title-band-inner">
-      <div>
-        <p class="title-kicker">Faculty of Arts · Department of English &amp; Humanities Archive</p>
-        <h1>Finals Nights</h1>
-        <p class="lede">All six college textbooks organized side by side. Open any volume for a complete, self-sufficient study guide and an interactive exam bank drawn directly from your course packs and model examinations.</p>
-        <p>محتوى الشعر فيه غلطه معمول على كتاب السنه الي فات مش السنادي ف هنعدله لما معاده ييجي</p>
-      </div>
-      <div class="band-actions">
-        <button type="button" id="btn-home-nav" class="band-btn hidden" onclick="goHome()">
-          <i data-lucide="library" aria-hidden="true"></i>
-          All Books Shelf
-        </button>
-        <button type="button" id="btn-export-progress" class="band-btn" onclick="exportStudySummary()">
-          <i data-lucide="download" aria-hidden="true"></i>
-          Export Study Log
-        </button>
-      </div>
-    </div>
+<main class="wrap">
+  <header class="head">
+    <p class="eyebrow">Final exams</p>
+    <h1 aria-label="Pick a subject."><span class="w" style="--k:0"><span>Pick</span></span> <span class="w" style="--k:1"><span>a</span></span> <span class="w" style="--k:2"><span><em>subject.</em></span></span></h1>
+    <p class="sub">Five subjects. Choose one to open its page.</p>
   </header>
 
-  <main class="page-grid" id="app-root">
-    <!-- Dynamic Library Shelf OR Subject Workspace renders here -->
-  </main>
+  <section class="row" id="row" aria-label="Subjects">
 
-  <api-shim></api-shim>
+    <a class="tile" href="drama.html" aria-label="Drama" data-live data-title="Drama" data-blurb="Plays, stagecraft and dramatic form." data-cls="t-drama" style="--c1:#6f1030;--c2:#b92f50;--n:0">
+      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <path pathLength="1" d="M16 26 Q40 18 64 26 V52 Q64 80 40 92 Q16 80 16 52 Z"/>
+          <path pathLength="1" d="M26 44 q6 -6 12 0 M42 44 q6 -6 12 0"/>
+          <path pathLength="1" d="M26 62 Q40 78 54 62"/>
+          <g transform="translate(50 14)">
+            <path pathLength="1" d="M16 26 Q40 18 64 26 V52 Q64 80 40 92 Q16 80 16 52 Z"/>
+            <path pathLength="1" d="M26 46 q6 6 12 0 M42 46 q6 6 12 0"/>
+            <path pathLength="1" d="M26 76 Q40 60 54 76"/>
+          </g>
+        </svg>
+      </span></span>
+      <span class="label t-drama">Drama</span>
+      <span class="blurb">Plays, stagecraft and dramatic form.</span>
+    </a>
 
-  <script>
-    // =========================================================================
-    // COURSE DATA: ALL 6 TEXTBOOKS + STUDY GUIDES + REAL EXAM BANKS
-    // =========================================================================
-    const BOOKS = [
-      {
-        id: `criticism`,
-        volume: `Vol. I · Criticism`,
-        accent: `navy`,
-        title: `An Introduction to Literary Criticism`,
-        author: `Compiled & Edited by Dr. Islam Aly El-Naggar`,
-        termTag: `Core Literary Theory & Classical Aesthetics`,
-        summary: `From defining criticism and the 4-step methodology to Plato's Theory of Forms, Aristotle's Poetics, Catharsis, and Sophocles's Oedipus Rex as the ideal tragic hero.`,
-        chapters: [
-          {
-            id: `crit-1`,
-            title: `1. What is Literary Criticism & Theory?`,
-            readTime: `8 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Defining Literary Criticism</h3>
-                <p><strong>Literary criticism</strong> is the reasoned, structured, evidence-based study, analysis, interpretation, and evaluation of literary works. It explores a text's themes, style, and historical or cultural contexts to deepen understanding and assess its aesthetic, social, or political value.</p>
-                <div class="callout-leaf">
-                  <p class="callout-title">Exam Pitfall — What Criticism Is NOT</p>
-                  <p>Literary criticism is <strong>never</strong> mere fault-finding or a simple plot summary. It is an argumentative study that uses textual and contextual evidence to defend an interpretation.</p>
-                </div>
-                <h3>Why Do We Practise Literary Criticism?</h3>
-                <ul>
-                  <li>To reach a reasonable, evidence-backed understanding of what the author intended and what texts mean across different cultures and ideologies.</li>
-                  <li>To uncover new insights and explain the <strong>aesthetic, social, and political</strong> dimensions of literature.</li>
-                  <li>To cultivate critical thinking and understanding of moral, educational, and political values across human history.</li>
-                </ul>
-                <h3>Literary Criticism vs. Literary Theory</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr>
-                        <th>Dimension</th>
-                        <th>Literary Criticism</th>
-                        <th>Literary Theory</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Primary Focus</strong></td>
-                        <td>Practical, direct analysis, interpretation, and evaluation of specific individual texts.</td>
-                        <td>Broad philosophical, conceptual, and contextual frameworks applied across texts.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Evidence &amp; Tools</strong></td>
-                        <td>Internal textual structure, style, imagery, and immediate historical context.</td>
-                        <td>External lenses: Freudian Psychoanalysis, Marxism, Feminism, Deconstruction, Eco-criticism.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Goal</strong></td>
-                        <td>Explain what a specific work means and judge its artistic merit.</td>
-                        <td>Reveal hidden ideological, psychological, or linguistic structures traditional reading misses.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <h3>Object of Criticism &amp; The Critic (Kritikos)</h3>
-                <p>Criticism is <strong>not confined solely to written literature</strong>. Its object extends to painting, sculpture, architecture, and music, as well as questioning the cultural, social, political, religious, and ideological values that shaped the artwork.</p>
-                <p>The word <em>critic</em> derives from the Greek <strong>Kritikos</strong> (one who exercises conscious discernment and judgment). Not everyone is qualified to be a critic. A balanced critic needs five core qualifications:</p>
-                <ol>
-                  <li><strong>Poetic vision and sensibility</strong> to re-experience the creative process ("educated sensibility").</li>
-                  <li><strong>Logical and analytical thinking</strong> balanced with imaginative empathy.</li>
-                  <li><strong>Deep knowledge</strong> of art theories, literary history, and philosophical frameworks.</li>
-                  <li><strong>Integrity, objectivity, and impartiality</strong> — avoiding impressionistic or biased personal attacks.</li>
-                  <li><strong>Evidence-based interpretation</strong> grounded in both internal structure and external context.</li>
-                </ol>
-                <h3>Essential Critical Terms (Slide 7 &amp; Intro)</h3>
-                <ul>
-                  <li><strong>Dyed in the wool:</strong> Ingrained, deep-rooted, or deep-seated feelings and convictions.</li>
-                  <li><strong>Place vs. Space:</strong> <em>Place</em> denotes the literal physical, geographic location in a text; <em>Space</em> denotes the social, psychological, and cultural meanings attached to that location.</li>
-                  <li><strong>Context Reductionism:</strong> The critical flaw of reducing a complex literary work entirely to one external factor (such as the author's biography or politics) while ignoring its artistic craft.</li>
-                </ul>
-              </div>
-            `
-          },
-          {
-            id: `crit-2`,
-            title: `2. The Four Steps of Criticism`,
-            readTime: `6 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Methodology: How Do We Practise Criticism?</h3>
-                <p>Dr. Islam Aly El-Naggar's course outlines a disciplined <strong>Four-Step Approach</strong> so students move systematically from objective observation to reasoned evaluation rather than jumping straight into subjective opinion.</p>
-                <div class="interactive-lab">
-                  <p class="callout-title">Interactive Walkthrough — Click Each Step in Sequence</p>
-                  <div class="lab-tabs">
-                    <button type="button" class="lab-pill-btn active" onclick="setCritStep(0, this)">Step 1: Description</button>
-                    <button type="button" class="lab-pill-btn" onclick="setCritStep(1, this)">Step 2: Analysis</button>
-                    <button type="button" class="lab-pill-btn" onclick="setCritStep(2, this)">Step 3: Interpretation</button>
-                    <button type="button" class="lab-pill-btn" onclick="setCritStep(3, this)">Step 4: Judgment</button>
-                  </div>
-                  <div id="crit-step-display" class="callout-leaf navy">
-                    <p class="callout-title">Step 1 · Description</p>
-                    <p><strong>What you do:</strong> State the observable physical, stylistic, structural, and historical facts of the work (genre, stanza form, setting, date, characters) <em>without</em> passing personal judgments or premature interpretations.</p>
-                    <p><strong>Example:</strong> "Sophocles's <em>Oedipus the King</em> is an Athenian tragedy performed in the 5th century BC featuring a chorus, dialogue episodes, and a single continuous plot in Thebes."</p>
-                  </div>
-                </div>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr>
-                        <th>Phase</th>
-                        <th>Core Question</th>
-                        <th>Key Rule</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>1. Description</strong></td>
-                        <td>What is literally present in the text?</td>
-                        <td>Strictly objective; withhold personal praise, blame, or symbolism claims.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>2. Analysis</strong></td>
-                        <td>How are the parts constructed and related?</td>
-                        <td>Break the work into constituent parts (plot, diction, imagery, character) to see how devices create effects.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>3. Interpretation</strong></td>
-                        <td>What deeper meaning or purpose emerges?</td>
-                        <td>Support every claim with internal textual evidence, historical context, or literary theory.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>4. Judgment / Evaluation</strong></td>
-                        <td>What is the work's overall artistic value?</td>
-                        <td>Compare fairly against established standards and other works, avoiding personal bias.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `crit-3`,
-            title: `3. Plato vs. Aristotle: Mimesis & Teleology`,
-            readTime: `10 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Plato: Truth vs. Reality &amp; The Attack on Poetry</h3>
-                <p>In dialogues such as <em>Ion</em> and <em>The Republic</em>, Plato examines the god-like power of poets to evoke intense feelings like pleasure and fear, yet concludes by banishing poets from his ideal Republic. To understand why, examine Plato's metaphysics:</p>
-                <ul>
-                  <li><strong>The World of Forms (Truth):</strong> Eternal, unchanging, perfect Ideas (e.g., the ideal Form of Justice or a Bed).</li>
-                  <li><strong>The Material World (Reality / World of Becoming):</strong> The physical world perceived by our senses is merely temporary, shifting shadows imitating those eternal Forms.</li>
-                  <li><strong>Art as Thrice Removed from Truth:</strong> Because the poet imitates the shifting physical world—which itself only imitates the eternal Forms—art is an <em>imitation of an imitation</em> (<em>mimesis</em> as deceptive copy).</li>
-                  <li><strong>Emotional Manipulation:</strong> Poets bypass reason and inflame irrational passions (fear, grief, pleasure), weakening the civic discipline of citizens.</li>
-                </ul>
-                <h3>Aristotle's Teleology &amp; Defense of Mimesis</h3>
-                <p>In his <em>Poetics</em> and <em>Metaphysics</em>, Aristotle directly defends poetry against Plato. Rather than viewing cultural forms as arbitrary human customs (<strong><em>nomos</em></strong>, the Sophistic view), Aristotle views natural and cultural processes as grounded in <strong><em>physis</em></strong>—an intrinsic driving force developing toward its highest possible perfection. This view is called <strong>Teleology</strong>.</p>
-                <p>Aristotle's table of <strong>Four Causes</strong> explains any phenomenon:</p>
-                <ol>
-                  <li><strong>Agent (Efficient) Cause:</strong> Who creates it (the poet — largely minor in the <em>Poetics</em>).</li>
-                  <li><strong>Material Cause:</strong> What it is made of (language, rhythm, harmony).</li>
-                  <li><strong>Formal Cause:</strong> Its structural design (the plot and genre — the central focus of the <em>Poetics</em>).</li>
-                  <li><strong>Final Cause:</strong> The inherent end or perfection toward which it develops (for poetry, Tragedy is the highest point of development, achieving <em>catharsis</em>).</li>
-                </ol>
-                <div class="interactive-lab">
-                  <p class="callout-title">Plato vs. Aristotle Comparison Switcher</p>
-                  <div class="lab-tabs">
-                    <button type="button" class="lab-pill-btn active" onclick="setPlatoAristotle('mimesis', this)">View on Mimesis</button>
-                    <button type="button" class="lab-pill-btn" onclick="setPlatoAristotle('emotions', this)">View on Emotions</button>
-                    <button type="button" class="lab-pill-btn" onclick="setPlatoAristotle('politics', this)">Role in the State</button>
-                  </div>
-                  <div id="plato-aristotle-box" class="table-wrap">
-                    <table class="charter-table">
-                      <thead>
-                        <tr><th>Philosopher</th><th>Position on Mimesis (Imitation)</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td><strong>Plato</strong></td><td>Mimesis is a deceptive, inferior copy twice/thrice removed from the eternal Truth of the Forms.</td></tr>
-                        <tr><td><strong>Aristotle</strong></td><td>Mimesis is a natural, philosophical human instinct. Poetry reveals <em>universal</em> truths (what is probable or necessary), making it more philosophical than history.</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <h3>Horace &amp; Longinus (Brief Course Notes)</h3>
-                <p>Alongside Plato and Aristotle, the course briefly notes two Roman-era pillars: <strong>Horace</strong> (<em>Art of Poetry / Ars Poetica</em>), who champions poetic craftsmanship rooted in wisdom, ethical insight, and <em>decorum</em> (appropriateness); and <strong>Longinus</strong> (<em>On the Sublime</em>), who explores elevated inspiration and grandeur in poetry and prose.</p>
-              </div>
-            `
-          },
-          {
-            id: `crit-4`,
-            title: `4. Aristotle's Tragedy, Catharsis & Oedipus Rex`,
-            readTime: `12 min`,
-            html: `
-              <div class="study-prose">
-                <h3>The Six Formative Elements of Tragedy</h3>
-                <p>Aristotle defines tragedy as an imitation of a serious, complete action of significant magnitude, enacted rather than narrated, arousing <strong>pity and fear</strong> to accomplish <strong>catharsis</strong>. He divides tragedy into six ordered elements:</p>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr>
-                        <th>Rank</th>
-                        <th>Element</th>
-                        <th>Greek / Meaning &amp; Role in Poetics</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><td class="num-col">1</td><td><strong>Plot</strong></td><td><em>Mythos</em> — "The soul of tragedy." The ordered arrangement of incidents. Aristotle insists only on the <strong>Unity of Action</strong>.</td></tr>
-                      <tr><td class="num-col">2</td><td><strong>Character</strong></td><td><em>Ethos</em> — Moral purpose and qualities of the agents; secondary to action.</td></tr>
-                      <tr><td class="num-col">3</td><td><strong>Thought</strong></td><td><em>Dianoia</em> — What characters prove, argue, or enunciate as general truths.</td></tr>
-                      <tr><td class="num-col">4</td><td><strong>Diction</strong></td><td><em>Lexis</em> — Expression of meaning through words and poetic metre.</td></tr>
-                      <tr><td class="num-col">5</td><td><strong>Melody</strong></td><td><em>Melos</em> — Musical/choral embellishment (though Aristotle largely downplays lyrical drama).</td></tr>
-                      <tr><td class="num-col">6</td><td><strong>Spectacle</strong></td><td><em>Opsis</em> — Stagecraft and visual effects; the least artistic element, belonging more to stage designers than poets.</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <h3>Kinds of Tragedies (Poetics XXIII)</h3>
-                <ul>
-                  <li><strong>Complex Tragedy:</strong> Reversal (<em>peripeteia</em>) and recognition (<em>anagnorisis</em>) predominate — e.g., <em>Oedipus Rex</em>.</li>
-                  <li><strong>Pathetic Tragedy:</strong> Passion, <em>pathos</em>, or intense suffering predominates.</li>
-                  <li><strong>Ethical Tragedy:</strong> Moral character is foremost.</li>
-                </ul>
-                <h3>Critical Plot Mechanisms &amp; Catharsis</h3>
-                <ul>
-                  <li><strong>Peripeteia (Reversal):</strong> A sudden turn of action into its opposite—when a character's intended action produces the exact reverse outcome (e.g., the Corinthian Messenger arrives to free Oedipus from fear, yet triggers his ruin).</li>
-                  <li><strong>Anagnorisis (Recognition):</strong> A change from ignorance to knowledge, often coinciding with or immediately following <em>peripeteia</em> in the finest complex plots (Oedipus realizing he is Laius's killer and Jocasta's son).</li>
-                  <li><strong>Deus ex machina ("God from the machine"):</strong> Literally a stage crane lowering a deity to solve an impossible knot. Aristotle dislikes it because resolutions must arise naturally from internal probability and necessity—never external miracles.</li>
-                  <li><strong>Catharsis:</strong> Borrowed from Greek medical writers, meaning a <em>refining</em> or purgation. By watching a well-constructed tragic hero suffer, the audience goes through three steps: (1) emotional attachment to the hero, (2) fear of what may befall him, and (3) pity once misfortune strikes—refining their ethical sensibility through vicarious experience.</li>
-                </ul>
-                <h3>Oedipus Rex: The Ideal Tragic Hero</h3>
-                <p>Aristotle and subsequent critics crown Sophocles's Oedipus the ideal tragic hero. In the excerpts studied in class, we see his noble urgency alongside his fatal haste—accusing Creon of treason without proof (lines 615–655), while the Chorus warns against disdainful arrogance (<em>hubris</em>) that ignores divine justice. Because Oedipus is neither purely virtuous nor depraved, and falls through a tragic error (<em>hamartia</em>) driven by his very quest for truth, he generates maximum pity, fear, and catharsis.</p>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `crit-q1`,
-            type: `mcq`,
-            source: `DOC-20261024-WA0020 · Slide 18`,
-            question: `Which statement best defines Literary Criticism according to the course?`,
-            options: [
-              `Finding faults in an author's grammar and summarizing the plot`,
-              `A reasoned, structured, evidence-based study that analyzes, interprets, and evaluates literary works`,
-              `Applying personal emotional impressions without consulting textual evidence`,
-              `Memorizing biographical dates of classical Greek philosophers`
-            ],
-            answer: 1,
-            explanation: `Literary criticism is explicitly defined as a reasoned, structured, evidence-based argument exploring themes, style, and context—never mere fault-finding or plot summary.`
-          },
-          {
-            id: `crit-q2`,
-            type: `mcq`,
-            source: `DOC-20261024-WA0017 · Methodology`,
-            question: `What is the correct sequence of the Four-Step Approach to literary criticism?`,
-            options: [
-              `Judgment -> Analysis -> Description -> Interpretation`,
-              `Analysis -> Description -> Judgment -> Interpretation`,
-              `Description -> Analysis -> Interpretation -> Judgment`,
-              `Interpretation -> Judgment -> Analysis -> Description`
-            ],
-            answer: 2,
-            explanation: `The four sequential stages are: 1. Description (objective facts), 2. Analysis (breaking down parts/devices), 3. Interpretation (deeper meaning backed by evidence), 4. Judgment (impartial evaluation).`
-          },
-          {
-            id: `crit-q3`,
-            type: `mcq`,
-            source: `DOC-20261024-WA0020 · Slide 7`,
-            question: `What does the critical error "Context Reductionism" refer to?`,
-            options: [
-              `Distinguishing physical Place from psychological Space`,
-              `Reducing a complex literary text solely to a single external factor like biography or politics while ignoring artistic value`,
-              `Refusing to use any historical context when reading a poem`,
-              `Comparing two tragedies from different historical periods`
-            ],
-            answer: 1,
-            explanation: `Context Reductionism reduces a rich literary work entirely to one biographical or political cause, overlooking its aesthetic craft.`
-          },
-          {
-            id: `crit-q4`,
-            type: `mcq`,
-            source: `2nd General Literary Criticism · Part IV`,
-            question: `Which of the following is the ONLY unity that Aristotle insists upon in the Poetics?`,
-            options: [
-              `Unity of Time`,
-              `Unity of Place`,
-              `Unity of Action`,
-              `Unity of Character`
-            ],
-            answer: 2,
-            explanation: `Contrary to later neoclassical rules of "Three Unities," Aristotle insists strictly on the Unity of Action (that the plot form a single, complete, organically connected whole).`
-          },
-          {
-            id: `crit-q5`,
-            type: `mcq`,
-            source: `2nd General Literary Criticism · Part IV`,
-            question: `Why does Aristotle consider Plot (Mythos) the "soul of tragedy"?`,
-            options: [
-              `Because tragedy is an imitation of action and life, not merely of static character`,
-              `Because actors prefer memorizing action scenes over speeches`,
-              `Because spectacle and stage machinery depend on plot`,
-              `Because Sophists argued plot was grounded in nomos`
-            ],
-            answer: 0,
-            explanation: `For Aristotle, tragedy imitates action, happiness, and misery; characters exist for the sake of the action, making structured Plot the primary soul of tragedy.`
-          },
-          {
-            id: `crit-q6`,
-            type: `mcq`,
-            source: `2nd General Literary Criticism · Part IV`,
-            question: `In Aristotle's terminology, what is the relationship between Peripeteia and Anagnorisis in a complex plot like Oedipus Rex?`,
-            options: [
-              `Peripeteia is stage machinery, while Anagnorisis is choral music`,
-              `Peripeteia (reversal of fortune) ideally occurs simultaneously with or leads directly into Anagnorisis (recognition from ignorance to knowledge)`,
-              `Anagnorisis only appears in comedies, never in tragedies`,
-              `Both terms mean the same thing as catharsis`
-            ],
-            answer: 1,
-            explanation: `In Oedipus Rex, the Corinthian messenger's revelation triggers both a reversal of fortune (Peripeteia) and Oedipus's devastating self-recognition (Anagnorisis).`
-          },
-          {
-            id: `crit-q7`,
-            type: `mcq`,
-            source: `2nd General Literary Criticism · Part IV`,
-            question: `Why does Aristotle dislike "Deus ex machina" in tragic plots?`,
-            options: [
-              `It relies on unnatural external intervention instead of resolving the plot through internal probability and necessity`,
-              `It makes the tragedy too short for Athenian festivals`,
-              `It violates Plato's Theory of Forms`,
-              `It gives too much importance to the Chorus`
-            ],
-            answer: 0,
-            explanation: `"Deus ex machina" (literally "god from the machine") solves a plot knot externally rather than allowing events to unfold logically from character and prior action.`
-          },
-          {
-            id: `crit-w1`,
-            type: `written`,
-            source: `2nd General Literary Criticism · Part IV Exam Questions`,
-            question: `Explain the fundamental difference between Plato's and Aristotle's philosophy of art and Mimesis.`,
-            modelAnswer: `<strong>1. Epistemology &amp; Truth:</strong> For Plato (<em>Republic</em>), the physical world is merely a shifting shadow (World of Becoming) of eternal Forms (Truth). Because poetry imitates the physical world, it is an imitation of an imitation—twice/thrice removed from Truth. For Aristotle (<em>Poetics</em>), <em>mimesis</em> is a natural human instinct for learning, and poetry represents <em>universal</em> truths (what could happen according to probability or necessity), making it more philosophical than history.<br><br><strong>2. Effect on Emotions &amp; Society:</strong> Plato attacks poets in <em>Ion</em> and <em>Republic</em> for feeding irrational passions (fear, pleasure) and banishes them from his ideal state. Aristotle defends tragedy by arguing that arousing pity and fear achieves <em>catharsis</em>—a healthy refining and purgation of emotion through vicarious ethical reflection.`
-          },
-          {
-            id: `crit-w2`,
-            type: `written`,
-            source: `2nd General Literary Criticism · Part III Model Answer`,
-            question: `Why is Oedipus considered Aristotle's Ideal Tragic Hero, and how does Catharsis operate through his tragedy?`,
-            modelAnswer: `<strong>Three Crucial Effects of Catharsis:</strong><br>1. <strong>Emotional Attachment:</strong> The audience bonds with Oedipus as a courageous, intelligent king determined to save Thebes from the plague.<br>2. <strong>Fear:</strong> As clues tighten around Laius's murder and Oedipus's birth, the audience fears the catastrophe awaiting someone so much like us.<br>3. <strong>Pity:</strong> When Oedipus discovers the truth (<em>Anagnorisis</em>) and blinds himself following his reversal (<em>Peripeteia</em>), his suffering exceeds his moral guilt, evoking deep pity.<br><br>Through pity and fear, viewers undergo <em>catharsis</em>—borrowed from Greek medical writers meaning a "refining"—clarifying their grasp of complex ethical problems vicariously.`
-          },
-          {
-            id: `crit-w3`,
-            type: `written`,
-            source: `DOC-20261024-WA0020 · Slide 18 Q2 & Q4`,
-            question: `Distinguish between Literary Criticism and Literary Theory, and explain why not anybody can be a true critic.`,
-            modelAnswer: `<strong>Criticism vs. Theory:</strong> Literary Criticism focuses practically on analyzing, interpreting, and judging individual works using textual and contextual evidence. Literary Theory supplies overarching philosophical frameworks (Psychoanalysis, Marxism, Feminism, Deconstruction, Eco-criticism) to uncover hidden structures.<br><br><strong>Qualifications of a Critic (Kritikos):</strong> True criticism requires an "educated sensibility," poetic vision to re-experience creativity, analytical logic, deep knowledge of literary history and theory, and impartial objectivity rather than personal bias.`
-          }
-        ]
-      },
-      {
-        id: `poetry`,
-        volume: `Vol. II · Poetry`,
-        accent: `brass`,
-        title: `English Poetry: A Preliminary Approach`,
-        author: `Compiled & Edited by Dr. Adel Afifi`,
-        termTag: `First Year · Poetics, Prosody & Close Reading`,
-        summary: `Emotional essence of poetry, figures of speech, meter & rhyme schemes, pastoral & elegiac forms, plus full critical evaluations of Keats, Wordsworth, and Marlowe.`,
-        chapters: [
-          {
-            id: `poet-1`,
-            title: `1. Essence of Poetry & Figures of Speech`,
-            readTime: `7 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Poetry's Emotional &amp; Imaginative Essence</h3>
-                <p>No single narrow definition captures poetry completely; rather, poetry is best understood through its core characteristics. Its true original content is <strong>imaginative and emotional</strong>: poetry examines, pictures, and criticizes the truths of life as colored by the poet's emotion, passion, and imagination.</p>
-                <h3>Major Figures of Speech (Chapter Two &amp; Model Exams)</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr><th>Device</th><th>Exact Course Definition</th><th>Example &amp; Insight</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Simile</strong></td>
-                        <td>An explicit comparison between two dissimilar objects using words like <em>like</em> or <em>as</em>.</td>
-                        <td>Wordsworth: <em>"I wandered lonely <strong>as</strong> a cloud"</em>; Keats: books <em>"Hold <strong>like</strong> rich garners"</em>.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Metaphor</strong></td>
-                        <td>An implicit comparison equating two dissimilar things without <em>like</em> or <em>as</em>.</td>
-                        <td>Wordsworth: <em>"a calm so deep"</em>; <em>"the night's starr'd face"</em>.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Personification</strong></td>
-                        <td>The humanization of the non-human—attributing human qualities, feelings, or actions to inanimate objects or ideas.</td>
-                        <td>Wordsworth: <em>"the very houses seem asleep"</em>, <em>"that mighty heart is lying still"</em>, daffodils <em>"dancing in the breeze"</em>.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Antithesis</strong></td>
-                        <td>A contrast or opposition in the meanings of contiguous phrases or clauses, emphasized by parallel grammatical structure.</td>
-                        <td>Alexander Pope (<em>Epistle to Dr. Arbuthnot</em>, on Atticus): <em>"willing to wound, and yet afraid to strike."</em></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Paradox</strong></td>
-                        <td>A statement that appears self-contradictory yet reveals a deeper truth—an indispensable tool for modernist poets confronting complex modern experience.</td>
-                        <td>Used heavily by modernist poets to capture contradictory civilization.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Metonymy &amp; Pun</strong></td>
-                        <td><strong>Metonymy:</strong> substituting the name of a closely associated attribute or object for the thing itself (e.g., <em>crown</em> for monarchy). <strong>Pun:</strong> a play on words exploiting multiple meanings or similar sounds.</td>
-                        <td>Key terms tested in Model Exam 6 (explain &amp; contrast).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `poet-2`,
-            title: `2. Rhythm, Meter, Rhyme & Verse Forms`,
-            readTime: `9 min`,
-            html: `
-              <div class="study-prose">
-                <h3>The Music of Poetry: Rhythm vs. Meter</h3>
-                <ul>
-                  <li><strong>Rhythm:</strong> The natural succession of stressed and unstressed syllables in language (one of the primary sources of music in poetry).</li>
-                  <li><strong>Meter:</strong> The systematic <em>measure of a line of verse</em>—organized into repeating rhythmic units called <strong>feet</strong>.</li>
-                </ul>
-                <div class="interactive-lab">
-                  <p class="callout-title">Interactive Prosody &amp; Meter Reference</p>
-                  <div class="lab-tabs">
-                    <button type="button" class="lab-pill-btn active" onclick="setProsodyView('feet', this)">Poetic Feet (Iambic &amp; Trochaic)</button>
-                    <button type="button" class="lab-pill-btn" onclick="setProsodyView('lines', this)">Line Lengths (Tetrameter &amp; Pentameter)</button>
-                    <button type="button" class="lab-pill-btn" onclick="setProsodyView('rhyme', this)">Rhyme Types &amp; Stanzas</button>
-                  </div>
-                  <div id="prosody-display" class="callout-leaf">
-                    <p class="callout-title">Iambic vs. Trochaic Foot</p>
-                    <p><strong>Iambic foot (u /):</strong> One unstressed syllable followed by one stressed syllable (e.g., <em>"When <strong>I</strong> have <strong>fears</strong> that <strong>I</strong> may <strong>cease</strong> to <strong>be</strong>"</em>). The iambic is both a rhythmic unit and a type of foot.</p>
-                    <p><strong>Trochaic foot (/ u):</strong> One stressed syllable followed by one unstressed syllable (the reverse of an iamb).</p>
-                  </div>
-                </div>
-                <h3>English Verse Forms: Pastoral, Elegy, Couplet &amp; Quatrain</h3>
-                <ul>
-                  <li><strong>Couplet:</strong> Two consecutive rhyming lines of verse forming a unit.</li>
-                  <li><strong>Quatrain:</strong> A four-line stanza or poem with a defined rhyme scheme (e.g., <em>abab</em> or <em>abcb</em>).</li>
-                  <li><strong>Elegy:</strong> A sad and gloomy poem mourning death or expressing solemn lament.</li>
-                  <li><strong>Pastoral Poetry (Idyll, Eclogue, Bucolic):</strong> Derived from Latin <em>pastor</em> ("shepherd"). Originated by the 3rd-century BC Sicilian poet <strong>Theocritus</strong> (adapting ritual laments for Adonis) and conventionalized by the Roman poet <strong>Virgil</strong> in his <em>Eclogues</em>. Distinguished by its <em>subject matter</em>—an urban poet's nostalgic idealization of peaceful rural shepherds reclining under spreading beeches, piping, competing in song, or grieving a lost companion (which gave rise to the <strong>Pastoral Elegy</strong>). Synonymous terms: <em>idyll</em>, <em>eclogue</em> ("a selection"), and <em>bucolic poetry</em> (Greek for "herdsman").</li>
-                </ul>
-              </div>
-            `
-          },
-          {
-            id: `poet-3`,
-            title: `3. Close Readings: Keats, Wordsworth & Marlowe`,
-            readTime: `10 min`,
-            html: `
-              <div class="study-prose">
-                <h3>John Keats — "When I Have Fears" (The Terror of Death)</h3>
-                <div class="callout-leaf navy">
-                  <p class="callout-title">Sonnet Opening (Tested in Model Exam 6)</p>
-                  <p><em>When I have fears that I may cease to be (1)<br>
-                  Before my pen has glean'd my teeming brain, (2)<br>
-                  Before high-piled books, in charact'ry, (3)<br>
-                  Hold like rich garners the full-ripen'd grain; (4)</em></p>
-                </div>
-                <p><strong>Critical Insights:</strong> Keats fears premature death before fulfilling his poetic potential and love. Notice the agricultural <strong>simile</strong> in lines 3–4 (books storing poetic thoughts <em>like</em> rich granaries holding ripened grain), the <strong>personification</strong> of <em>"the night's starr'd face"</em>, and the rhyme scheme of the Shakespearean sonnet (<em>abab cdcd efef gg</em>, Iambic Pentameter).</p>
+    <a class="tile" href="literary-criticism.html" aria-label="Literary Criticism" data-title="Literary Criticism" data-blurb="Theories, schools and how to read a text critically." data-cls="t-crit" style="--c1:#16407a;--c2:#2f74b8;--n:1">
+      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <circle pathLength="1" cx="52" cy="50" r="26"/>
+          <line pathLength="1" x1="71" y1="69" x2="100" y2="98" style="stroke-width:5"/>
+          <path pathLength="1" d="M36 44 Q40 34 52 32"/>
+          <line pathLength="1" x1="12" y1="104" x2="58" y2="104"/>
+          <line pathLength="1" x1="12" y1="114" x2="40" y2="114"/>
+          <line pathLength="1" x1="12" y1="12" x2="60" y2="12"/>
+        </svg>
+      </span></span>
+      <span class="label t-crit">Literary Criticism</span>
+      <span class="blurb">Theories, schools and how to read a text critically.</span>
+    </a>
 
-                <h3>William Wordsworth — Romantic Nature &amp; Imagery</h3>
-                <p><strong>1. "Composed upon Westminster Bridge":</strong> Demonstrates three sensory layers of imagery and the Romantic tendency to humanize nature:</p>
-                <ul>
-                  <li><strong>Visual imagery:</strong> <em>"In his first splendor, valley, rock, or hill"</em>, bright smokeless morning air.</li>
-                  <li><strong>Auditory imagery:</strong> <em>"silent"</em>, <em>"calm so deep"</em>, <em>"lying still"</em>.</li>
-                  <li><strong>Kinesthetic imagery:</strong> <em>"Never did sun more beautifully steep"</em>, <em>"The river glides at his own sweet will."</em></li>
-                  <li><strong>Metaphor-Personification Composite:</strong> Earth shares London's splendor; London is dressed like a noble figure; <em>"the very houses seem asleep"</em>; and the closing personification <em>"that mighty heart is lying still"</em> evokes deep serenity without urban conflict.</li>
-                </ul>
-                <p><strong>2. "I Wandered Lonely as a Cloud" (Daffodils):</strong> Opens with a classic <strong>simile</strong> comparing the solitary speaker to a floating cloud, followed by <strong>personification</strong> of the golden daffodils as a <em>"crowd"</em> and <em>"host"</em> <em>"fluttering and dancing in the breeze."</em></p>
+    <a class="tile" href="poetry.html" aria-label="Poetry" data-title="Poetry" data-blurb="Verse, form, imagery and meter." data-cls="t-poetry" style="--c1:#4a2078;--c2:#8247bf;--n:2">
+      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <circle pathLength="1" cx="60" cy="40" r="24"/>
+          <path pathLength="1" d="M20 20 v10 M15 25 h10"/>
+          <path pathLength="1" d="M100 62 v8 M96 66 h8"/>
+          <path pathLength="1" d="M22 64 v6 M19 67 h6"/>
+          <line pathLength="1" x1="36" y1="86" x2="84" y2="86"/>
+          <line pathLength="1" x1="28" y1="96" x2="92" y2="96"/>
+          <line pathLength="1" x1="42" y1="106" x2="78" y2="106"/>
+        </svg>
+      </span></span>
+      <span class="label t-poetry">Poetry</span>
+      <span class="blurb">Verse, form, imagery and meter.</span>
+    </a>
 
-                <h3>Christopher Marlowe — "The Passionate Shepherd to His Love"</h3>
-                <ul>
-                  <li><strong>Pastoral Persuasion:</strong> Repeating <em>"Live with me and be my love"</em> heightens persuasive appeal, though the shepherd offers material and aesthetic delights rather than fiery passion.</li>
-                  <li><strong>Landscape &amp; Sensory Music:</strong> <em>"Hills and valleys, dales and fields, and all the craggy mountains"</em> create scenic breadth; rocks emphasize romantic ruggedness; mountain streams and birds add auditory beauty; beds of roses, myrtle (associated with young love), and posies evoke freshness.</li>
-                  <li><strong>Elizabethan Grammar &amp; Imperfect Rhymes:</strong> Using plural subjects with <em>"yield"</em> reflects flexible Renaissance grammar, and rhymes like <em>love–prove</em> or <em>sing–morning</em>—which sound like imperfect rhymes today—reflect 16th-century pronunciation intended as full rhymes.</li>
-                </ul>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `poet-q1`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `In poetry, what does "Rhythm" specifically mean?`,
-            options: [
-              `Agreement of sounds at the end of lines`,
-              `Similarity between two dissimilar objects`,
-              `The succession of stressed and unstressed syllables`,
-              `A four-line stanza with alternating rhyme`
-            ],
-            answer: 2,
-            explanation: `Rhythm is the musical flow created by the succession of stressed and unstressed syllables in verse.`
-          },
-          {
-            id: `poet-q2`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `What is "Metre" in poetry?`,
-            options: [
-              `A type of foot`,
-              `A type of rhyme`,
-              `A figure of speech`,
-              `The measure of a line of verse`
-            ],
-            answer: 3,
-            explanation: `Metre is the measured pattern/length of a line of verse determined by the number and type of rhythmic feet.`
-          },
-          {
-            id: `poet-q3`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `The "Iambic" is best described as:`,
-            options: [
-              `A rhythmic unit only`,
-              `A type of rhyme`,
-              `A type of foot only`,
-              `Both a rhythmic unit and a type of foot (A & C)`
-            ],
-            answer: 3,
-            explanation: `In Dr. Adel Afifi's Model Exams 3 and 6, the correct answer for Iambic is D (both A: rhythmic unit and C: type of foot).`
-          },
-          {
-            id: `poet-q4`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `Compare line lengths: Pentameter is a meter of ___ feet, while Tetrameter is a meter of ___ feet.`,
-            options: [
-              `Four feet; three feet`,
-              `Five feet; four feet`,
-              `Six feet; five feet`,
-              `Three feet; six feet`
-            ],
-            answer: 1,
-            explanation: `Penta = five feet (Pentameter); Tetra = four feet (Tetrameter).`
-          },
-          {
-            id: `poet-q5`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `"Personification" means:`,
-            options: [
-              `The humanization of the non-human`,
-              `Giving and attributing human qualities to non-humans`,
-              `Giving non-human qualities to humans`,
-              `Both A & B`
-            ],
-            answer: 3,
-            explanation: `As tested in Model Exam 6 Q9, Personification is both the humanization of the non-human and attributing human qualities to non-humans (A & B).`
-          },
-          {
-            id: `poet-q6`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 & Model Exam 6`,
-            question: `What is an "Elegy"?`,
-            options: [
-              `A happy celebratory poem`,
-              `A sad and gloomy poem (often lamenting death)`,
-              `A funny and comic poem`,
-              `A two-line witty epigram`
-            ],
-            answer: 1,
-            explanation: `An elegy is a sad, gloomy, solemn poem of lament or mourning.`
-          },
-          {
-            id: `poet-q7`,
-            type: `mcq`,
-            source: `Poetry · Model Exam 3 (Wordsworth)`,
-            question: `In Wordsworth's "I WANDERED lonely as a cloud / That floats on high o'er vales and hills", the opening line uses which figure of speech?`,
-            options: [
-              `Pun`,
-              `Simile`,
-              `Antithesis`,
-              `Metonymy`
-            ],
-            answer: 1,
-            explanation: `"Lonely as a cloud" is an explicit comparison using "as", making it a Simile (while later lines personify the daffodils "fluttering and dancing").`
-          },
-          {
-            id: `poet-w1`,
-            type: `written`,
-            source: `Poetry · Model Exam 6 (Essay Terms)`,
-            question: `Explain and contrast: (1) The Couplet & The Quatrain, (2) Metonymy & Pun, (3) Trochaic & Iambic feet.`,
-            modelAnswer: `<strong>1. Couplet vs. Quatrain:</strong> A couplet is a two-line rhyming unit of verse; a quatrain is a four-line stanza with a regular rhyme pattern (such as <em>abab</em> or <em>abba</em>).<br><br><strong>2. Metonymy vs. Pun:</strong> Metonymy substitutes an associated attribute for a concept (e.g., "the pen" for writing, "the crown" for the king). A pun is a humorous or witty play on words with double meanings or similar sounds.<br><br><strong>3. Iambic vs. Trochaic:</strong> An iambic foot consists of one unstressed syllable followed by one stressed syllable (u /). A trochaic foot reverses this: one stressed syllable followed by one unstressed syllable (/ u).`
-          },
-          {
-            id: `poet-w2`,
-            type: `written`,
-            source: `Poetry · Chapter 4 & 6 Essay Prompt`,
-            question: `Define Pastoral Poetry (its origins and conventions) and explain how Marlowe's "The Passionate Shepherd to His Love" fits this tradition.`,
-            modelAnswer: `<strong>Pastoral Origins:</strong> From Latin <em>pastor</em> ("shepherd"), founded by 3rd-century BC Sicilian poet Theocritus and perfected by Virgil's <em>Eclogues</em>. Also called <em>idyll</em>, <em>eclogue</em>, or <em>bucolic poetry</em>. Conventions include idealized rural landscapes, singing shepherds, music, and courtly nostalgia for simple nature.<br><br><strong>Marlowe's Poem:</strong> The shepherd woos his beloved with vivid rural imagery (hills, valleys, mountain streams, roses, myrtle), blending visual and musical appeal while persuading her through aesthetic pleasures.`
-          }
-        ]
-      },
-      {
-        id: `drama`,
-        volume: `Vol. III · Drama`,
-        accent: `claret`,
-        title: `Juno and the Paycock (Sean O'Casey)`,
-        author: `Tragicomic Drama & Critical Analysis`,
-        termTag: `Act III Analysis, Criticism & Macbeth Parallel`,
-        summary: `Full breakdown of the Boyle family collapse, Juno's moral transformation, Captain Boyle's escapist "chassis," scholarly criticism (Atkinson & Kosok), and the Macbeth guilt parallel.`,
-        chapters: [
-          {
-            id: `drama-1`,
-            title: `1. Character Dichotomy & Family Collapse`,
-            readTime: `8 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Juno vs. The "Paycock": The Central Dichotomy</h3>
-                <p>Sean O'Casey structures the play around the stark contrast between <strong>Juno Boyle</strong> and her husband, <strong>"Captain" Jack Boyle</strong> (the strutting, vain "paycock"/peacock) alongside his sycophantic companion ("butty") <strong>Joxer Daly</strong>.</p>
-                <div class="interactive-lab">
-                  <p class="callout-title">Interactive Character &amp; Conflict Explorer</p>
-                  <div class="lab-tabs">
-                    <button type="button" class="lab-pill-btn active" onclick="setDramaChar('juno', this)">Juno Boyle</button>
-                    <button type="button" class="lab-pill-btn" onclick="setDramaChar('boyle', this)">Captain Jack Boyle</button>
-                    <button type="button" class="lab-pill-btn" onclick="setDramaChar('mary', this)">Mary &amp; Bentham</button>
-                    <button type="button" class="lab-pill-btn" onclick="setDramaChar('johnny', this)">Johnny Boyle</button>
-                  </div>
-                  <div id="drama-char-box" class="callout-leaf navy">
-                    <p class="callout-title">Juno Boyle — The Moral &amp; Structural Anchor</p>
-                    <p>Described by critic <strong>Brooks Atkinson</strong> as <em>"the plain foundation of the play—the tired, bustling, tenacious mother of a heedless family, doing her duty loyally according to her standards of decency."</em></p>
-                    <p><strong>Heinz Kosok</strong> argues she is the central character dramatically, linking all plot lines and bearing the full weight of every catastrophe.</p>
-                  </div>
-                </div>
-                <h3>Act III: How the Family Collapses</h3>
-                <ul>
-                  <li><strong>Mary's Ordeal &amp; Boyle's Hypocrisy:</strong> Ruined and deserted by the snobbish <strong>Charles Bentham</strong>, Mary faces social disgrace. Instead of supporting her, Boyle cares only about his own reputation, threatening violence if she stays in the tenement before walking out to drink with his last coins.</li>
-                  <li><strong>Johnny's Murder:</strong> Earlier, Bentham theorized that violent killings leave lingering "energy" in a place—provoking Johnny's terrified outburst (<em>"isn't it bad enough for these things to happen without talkin' about them!"</em>). Johnny is ultimately executed by the Die-Hard insurgents.</li>
-                  <li><strong>Material Ruin:</strong> The expected inheritance proves worthless; creditors strip the apartment of its new furniture, leaving the room bare.</li>
-                </ul>
-              </div>
-            `
-          },
-          {
-            id: `drama-2`,
-            title: `2. Juno's Transformation & The "Chassis" Ending`,
-            readTime: `8 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Juno's Spiritual Transformation</h3>
-                <p>When catastrophe strikes, Juno does not retreat into drink or self-pity. Instead, she undergoes a profound moral awakening. Remembering how coldly she once judged her neighbor Mrs. Tancred when Mrs. Tancred's Die-Hard son was killed, Juno confesses:</p>
-                <div class="callout-leaf green">
-                  <p class="callout-title">Key Textual Quotation (pp. 71–72)</p>
-                  <p><em>"I forgot, Mary, I forgot; your poor oul' selfish mother was only thinkin' of herself… maybe I didn't feel sorry enough for Mrs. Tancred when her poor son was found as Johnny's been found now—because he was a Die-Hard."</em></p>
-                </div>
-                <p>Strengthened by empathy, Juno asserts herself against her defeated, illusion-bound husband and decides to leave him to build a new life helping Mary raise her unborn child—choosing constructive love over despair.</p>
-                <h3>The Final Scene: Tragicomic Irony ("Chassis")</h3>
-                <p>In the closing scene, Boyle and Joxer stagger back into the stripped apartment, completely drunk. Boyle neither knows that Johnny has been murdered nor realizes that Juno and Mary have left him forever. Blind to moral reality, all Boyle and Joxer grasp is that the money and furniture are gone—making the last coin ("tanner") dropped on the bare floor the ironic center of their grief.</p>
-                <div class="callout-leaf">
-                  <p class="callout-title">Closing Line &amp; Symbolism (p. 73)</p>
-                  <p><em>"I'm telling you… Joxer… th' whole worl's… in a terr… ible state o'… chassis!"</em></p>
-                  <p>Boyle blames cosmic "chassis" (chaos) while remaining blind to his own irresponsibility and the real human tragedy right beside him.</p>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `drama-3`,
-            title: `3. Critical Reception & Macbeth Parallel`,
-            readTime: `6 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Scholarly Perspectives Included in the Course</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr><th>Critic &amp; Source</th><th>Core Argument on Juno and the Paycock</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Brooks Atkinson</strong><br><em>Sean O'Casey From Times Past</em></td>
-                        <td>Juno is the "plain foundation" of the play—tireless, loyal, realistic, rising above a collapsing household to shoulder family responsibility.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Heinz Kosok</strong><br><em>O'Casey the Dramatist</em></td>
-                        <td>Juno is the dramatic center linking all plot threads; her stature peaks when she rejects Boyle's fruitless past and chooses to protect Mary's future.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>William A. Armstrong &amp; Ronald Ayling</strong></td>
-                        <td>Contextualize O'Casey's Abbey Theatre realism and his portrayal of women ("Two Words For Women") as resilient moral anchors in Irish drama.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <h3>Comparative Tragedy Lens: Shakespeare's Macbeth</h3>
-                <p>The course packet pairs O'Casey's haunted atmosphere with Act III of Shakespeare's <em>Macbeth</em> (<em>"It will have blood; they say, blood will have blood: Stones have been known to move and trees to speak…"</em>). Both plays dramatize how political murder leaves an inescapable psychological stain: just as Macbeth's guilt alienates him from sleep and sanity, Johnny Boyle's complicity in bloodshed haunts him (triggered by Bentham's ghost-energy speech) until his own violent end.</p>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `drama-q1`,
-            type: `mcq`,
-            source: `Juno and the Paycock · Analysis & Critics`,
-            question: `In Act III, how do Captain Boyle and Juno respond differently to Mary's pregnancy and abandonment?`,
-            options: [
-              `Both immediately forgive Bentham and celebrate`,
-              `Boyle worries only about his reputation and threatens Mary, while Juno focuses on Mary's ordeal and chooses to leave Boyle to help raise the child`,
-              `Juno abandons Mary while Boyle sells his belongings to support her`,
-              `Neither character learns of Mary's situation until the final curtain`
-            ],
-            answer: 1,
-            explanation: `Boyle reacts selfishly with threats and escapes to drink, whereas Juno undergoes a spiritual awakening and commits to raising Mary's child with her.`
-          },
-          {
-            id: `drama-q2`,
-            type: `mcq`,
-            source: `Juno and the Paycock · Final Scene`,
-            question: `What is the dramatic irony of the play's closing scene with Boyle and Joxer?`,
-            options: [
-              `They are celebrating Johnny's escape to America`,
-              `Boyle is completely drunk, unaware Johnny is dead and Juno has left him, mourning only his lost money and last coin while declaring the world in "chassis"`,
-              `Joxer reveals he secretly inherited the estate`,
-              `Bentham returns to marry Mary`
-            ],
-            answer: 1,
-            explanation: `Boyle and Joxer remain oblivious to Johnny's murder and Juno's departure, focusing drunkenly on their last coin ("tanner") while uttering "th' whole worl's... in a terr... ible state o'... chassis!"`
-          },
-          {
-            id: `drama-q3`,
-            type: `mcq`,
-            source: `Juno and the Paycock · Critical Sources`,
-            question: `Which critic describes Juno as "the plain foundation of the play — the tired, bustling, tenacious mother of a heedless family"?`,
-            options: [
-              `Aristotle`,
-              `Brooks Atkinson`,
-              `Charles Bentham`,
-              `William Wordsworth`
-            ],
-            answer: 1,
-            explanation: `Brooks Atkinson (in Sean O'Casey From Times Past) calls Juno the "plain foundation of the play," while Heinz Kosok highlights her as the central structural link.`
-          },
-          {
-            id: `drama-q4`,
-            type: `mcq`,
-            source: `Juno and the Paycock · Act II/III`,
-            question: `Why does Johnny Boyle react nervously when Charles Bentham discusses lingering "energy" at the scene of a killing?`,
-            options: [
-              `Because Johnny is terrified by his own guilty involvement in the murder of a fellow citizen/neighbour`,
-              `Because Johnny wants to study physics at university`,
-              `Because Johnny believes Boyle murdered Bentham`,
-              `Because Johnny is excited about supernatural stories`
-            ],
-            answer: 0,
-            explanation: `Bentham's talk of lingering violent energy strikes Johnny's guilty conscience over his betrayal, foreshadowing his execution by the Die-Hards.`
-          },
-          {
-            id: `drama-w1`,
-            type: `written`,
-            source: `Juno and the Paycock · Essay Exam Question`,
-            question: `Trace Juno Boyle's spiritual transformation in Act III and explain why critics consider her the true center of O'Casey's play.`,
-            modelAnswer: `<strong>1. Moral Awakening:</strong> Earlier in the play, Juno lacked full sympathy for her grieving neighbor Mrs. Tancred because Mrs. Tancred's son was a Die-Hard. After Johnny is killed in the exact same way, Juno recognizes her past selfishness and expands her compassion.<br><br><strong>2. Decisive Action:</strong> Unlike Boyle—who escapes into drink and empty boasting—Juno confronts total collapse (poverty, Mary's desertion, Johnny's death) by leaving her irresponsible husband to support Mary and her unborn child.<br><br><strong>3. Critical Consensus:</strong> Brooks Atkinson calls her the "plain foundation of the play," and Heinz Kosok demonstrates that she is the dramatic link uniting every subplot.`
-          },
-          {
-            id: `drama-w2`,
-            type: `written`,
-            source: `Juno and the Paycock + Macbeth · Comparative Question`,
-            question: `Compare how the theme of blood-guilt and haunting conscience operates in Johnny Boyle's reaction to Bentham and Macbeth's speech ("It will have blood").`,
-            modelAnswer: `In <em>Macbeth</em>, Macbeth observes that <em>"blood will have blood"</em>—guilt cannot be buried because nature itself ("stones" and "trees") exposes the murderer. Similarly, in <em>Juno and the Paycock</em>, Bentham suggests that violent killing leaves lingering energy in a place, instantly unsettling Johnny ("pale and affected"). Both characters are psychologically trapped by past bloodshed before fatal retribution overtakes them.`
-          }
-        ]
-      },
-      {
-        id: `latin`,
-        volume: `Vol. IV · Lingua Latina`,
-        accent: `green`,
-        title: `Latin Language (Lingua Latina)`,
-        author: `Prepared by Dr. Osama Wafa · Dept. of Archaeology`,
-        termTag: `Grammar, Epigraphy, Legal Latin & Classical Texts`,
-        summary: `Dr. Osama Wafa's color-coded stem/ending system, verb conjugations, noun declensions, question particles (-ne/nonne/num), 20 legal Latin maxims, scientific abbreviations, and Livy/Suetonius texts.`,
-        chapters: [
-          {
-            id: `lat-1`,
-            title: `1. Purpose, Abbreviations & Stem-Ending Method`,
-            readTime: `7 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Why Latin Matters for Archaeology</h3>
-                <p>Latin was the language of Roman public inscriptions, laws, histories, and poetry, and remained Europe's language of scholarship, Church, and law. For students of Graeco-Roman archaeology, Latin unlocks inscriptions carved on <strong>tombstones, altars, milestones, and coins</strong>, alongside the primary literary texts against which archaeological evidence is interpreted.</p>
-                <h3>Dr. Osama Wafa's Paradigm Method (Stem vs. Ending)</h3>
-                <p>In every textbook paradigm, the fixed <strong>stem</strong> is printed in <span class="latin-stem"><strong>red</strong></span> and the changing <strong>ending</strong> in <span class="latin-ending">bold black</span>:</p>
-                <div class="interactive-lab">
-                  <p class="callout-title">Interactive Stem &amp; Ending Paradigm Explorer</p>
-                  <div class="lab-tabs">
-                    <button type="button" class="lab-pill-btn active" onclick="setLatinParadigm('amo', this)">Verb: amare (1st Conj.)</button>
-                    <button type="button" class="lab-pill-btn" onclick="setLatinParadigm('rosa', this)">Noun: rosa (1st Decl.)</button>
-                    <button type="button" class="lab-pill-btn" onclick="setLatinParadigm('urbs', this)">Noun: urbs (3rd Decl.)</button>
-                    <button type="button" class="lab-pill-btn" onclick="setLatinParadigm('ducere', this)">Verb: ducere (3rd Conj.)</button>
-                  </div>
-                  <div id="latin-paradigm-box" class="table-wrap">
-                    <table class="charter-table">
-                      <thead><tr><th>Form</th><th>Word (Red Stem + Bold Ending)</th><th>Meaning</th></tr></thead>
-                      <tbody>
-                        <tr><td>1st sg. Present</td><td class="latin-word"><span class="latin-stem">am</span><span class="latin-ending">o</span></td><td>I love</td></tr>
-                        <tr><td>3rd pl. Perfect</td><td class="latin-word"><span class="latin-stem">amav</span><span class="latin-ending">erunt</span></td><td>they loved / have loved</td></tr>
-                        <tr><td>Genitive pl. (1st decl. noun)</td><td class="latin-word"><span class="latin-stem">ros</span><span class="latin-ending">arum</span></td><td>of roses</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <h3>Standard Textbook Abbreviations</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead><tr><th>Abbrev.</th><th>Meaning</th><th>Abbrev.</th><th>Meaning</th></tr></thead>
-                    <tbody>
-                      <tr><td><strong>Nom.</strong></td><td>Nominative (subject)</td><td><strong>sg. / pl.</strong></td><td>singular / plural</td></tr>
-                      <tr><td><strong>Voc.</strong></td><td>Vocative (direct address)</td><td><strong>m. / f. / n.</strong></td><td>masculine / feminine / neuter</td></tr>
-                      <tr><td><strong>Acc.</strong></td><td>Accusative (direct object)</td><td><strong>inf.</strong></td><td>infinitive</td></tr>
-                      <tr><td><strong>Gen.</strong></td><td>Genitive (possession / "of")</td><td><strong>p.p.</strong></td><td>past participle (English)</td></tr>
-                      <tr><td><strong>Dat.</strong></td><td>Dative (indirect object / "to, for")</td><td><strong>(1)(2)(3)(4)</strong></td><td>conjugation of a verb</td></tr>
-                      <tr><td><strong>Abl.</strong></td><td>Ablative (means, place, accompaniment)</td><td><strong>decl.</strong></td><td>declension</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `lat-2`,
-            title: `2. Conjugations, Declensions & Question Particles`,
-            readTime: `9 min`,
-            html: `
-              <div class="study-prose">
-                <h3>The Five Noun Declensions &amp; Key Vocabulary</h3>
-                <ul>
-                  <li><strong>1st Declension (mostly fem.):</strong> <em>rosa</em> (rose, f.), <em>nauta</em> (sailor, m.!).</li>
-                  <li><strong>2nd Declension (masc./neut.):</strong> <em>dominus</em> (master, m.), <em>puer</em> (boy, m.), <em>ager</em> (field, m.), <em>bellum</em> (war, n.).</li>
-                  <li><strong>3rd Declension (all genders):</strong> <em>rex</em> (king, m.), <em>urbs</em> (city, f.), <em>iter</em> (journey, n.), <em>corpus</em> (body, n.).</li>
-                  <li><strong>4th Declension:</strong> <em>exercitus</em> (army, m.), <em>cornu</em> (horn/wing, n.).</li>
-                  <li><strong>5th Declension:</strong> <em>res</em> (thing/matter, f.), <em>dies</em> (day, m./f.), <em>spes</em> (hope, f.).</li>
-                </ul>
-                <h3>The Four Verb Conjugations (+ Mixed)</h3>
-                <p>Identify conjugation from the infinitive ending: <strong>(1) -are</strong> (<em>amare</em>), <strong>(2) -ēre</strong> (<em>monere, habere, timere, docere</em>), <strong>(3) -ere</strong> (<em>regere, ducere</em>; mixed 3rd-io: <em>capere, facere</em>), <strong>(4) -ire</strong> (<em>audire, venire</em>), plus irregular <em>esse</em> ("to be").</p>
-                <h3>Asking Questions in Latin (-ne, nonne, num)</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead><tr><th>Particle / Word</th><th>Function &amp; Expected Answer</th><th>Example</th></tr></thead>
-                    <tbody>
-                      <tr><td><strong>-ne</strong> (attached to 1st word)</td><td>Open yes/no question (no bias)</td><td><em>cepitne Caesar urbem?</em> (Did Caesar capture the city?)</td></tr>
-                      <tr><td><strong>nonne</strong></td><td>Expects the answer <strong>"Yes"</strong> ("Surely...?")</td><td><em>nonne consul virtutem militum laudavit?</em> (Surely the consul praised...?)</td></tr>
-                      <tr><td><strong>num</strong></td><td>Expects the answer <strong>"No"</strong> ("Surely not...?")</td><td><em>num hostes pontem struxerunt?</em> (The enemy haven't built a bridge, have they?)</td></tr>
-                      <tr><td><strong>quis / cur / quo / ubi / quot</strong></td><td>Interrogatives: who? / why? / whither (to where)? / where? / how many?</td><td><em>quis hanc epistolam misit?</em> (Who sent this letter?)</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `lat-3`,
-            title: `3. Legal Latin, Science & Scholarly Abbreviations`,
-            readTime: `10 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Searchable Legal &amp; Technical Latin Glossary (All 20 Terms)</h3>
-                <div class="field-group" style="max-width: 420px; margin-bottom: var(--space-md);">
-                  <label class="field-label" for="latin-glossary-filter">Filter Legal Latin Terms</label>
-                  <input type="text" id="latin-glossary-filter" class="text-input" placeholder="Type e.g. habeas, fide, mens, prima..." oninput="filterLatinGlossary(this.value)">
-                </div>
-                <div class="table-wrap">
-                  <table class="charter-table" id="latin-legal-table">
-                    <thead><tr><th>Latin Term</th><th>Literal Meaning</th><th>Legal Use</th></tr></thead>
-                    <tbody id="latin-legal-tbody"></tbody>
-                  </table>
-                </div>
-                <h3>Science, Astronomy, Etymology &amp; Academic Abbreviations</h3>
-                <ul>
-                  <li><strong>Bayer Star Names:</strong> Introduced by Johann Bayer—Greek letter + Genitive of constellation name, e.g., <em>alpha Virginis</em> (brightest star of Virgo).</li>
-                  <li><strong>Binomial Nomenclature:</strong> Two-part Latin species naming (<em>Genus species</em>), formalized by Carl Linnaeus in the 18th century (1735/1753).</li>
-                  <li><strong>Chemical Elements from Latin:</strong> e.g. <strong>Fe</strong> (<em>ferrum</em>, iron), <strong>Au</strong> (<em>aurum</em>, gold), <strong>Ag</strong> (<em>argentum</em>, silver), <strong>Pb</strong> (<em>plumbum</em>, lead), <strong>Cu</strong> (<em>cuprum</em>, copper), <strong>Na</strong> (<em>natrium</em>), <strong>K</strong> (<em>kalium</em>).</li>
-                  <li><strong>Scholarly Abbreviations:</strong> <em>ibid.</em> (ibidem = in the same place), <em>op. cit.</em> (opere citato = in the work cited), <em>cf.</em> (confer = compare), <em>e.g.</em> (exempli gratia = for example), <em>i.e.</em> (id est = that is), <em>et al.</em> (et alii = and others), <em>N.B.</em> (nota bene = note well), <em>ca.</em> (circa = around/approximately).</li>
-                  <li><strong>English Words from Latin:</strong> <em>fraction</em> (frangere, break), <em>integer</em> (whole/untouched), <em>nucleus</em> (little nut/kernel), <em>vector</em> (vehere, carry), <em>plumber</em> (plumbum, lead), <em>capillary</em> (capillus, hair), <em>advocate</em> (ad + vocare, call to aid), <em>agenda</em> (things to be done), <em>veto</em> (I forbid), <em>republic</em> (res publica, public affair).</li>
-                </ul>
-              </div>
-            `
-          },
-          {
-            id: `lat-4`,
-            title: `4. Classical Texts & Roman Calendar`,
-            readTime: `8 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Core Reading Texts in the Syllabus</h3>
-                <ul>
-                  <li><strong>Carmina Burana (Ch. 20):</strong> <em>"In trutina"</em> — medieval Latin lyric exploring emotional balance ("on the scales").</li>
-                  <li><strong>Text 1 (Trojan Legend &amp; Rome):</strong> Aeneas and the <em>Aeneadae</em> sailing from Troy; founding of <strong>Alba Longa</strong> as Rome's legendary mother-city.</li>
-                  <li><strong>Text 2 (Livy 5.27 — The Schoolmaster of Falerii):</strong> In 394 BC, Roman commander <strong>Marcus Furius Camillus</strong> besieges Falerii (chief city of the Falisci) and famously rejects a treacherous schoolmaster who tries to hand over his students as hostages.</li>
-                  <li><strong>Texts 4 &amp; 5 (Historia Augusta):</strong> Lives of Emperors <strong>Septimius Severus</strong> and <strong>Antoninus Pius</strong>.</li>
-                  <li><strong>Suetonius on Augustus &amp; Cleopatra:</strong> Covers Augustus's five civil wars (Mutina vs. Antony, Philippi vs. Brutus/Cassius, Perusia vs. L. Antonius, Sicily vs. Sextus Pompey, Actium vs. Antony &amp; Cleopatra), his effort to keep Cleopatra alive for his triumph, Egypt's annexation, and the Roman calendar date <strong>VIIII. Kal. Octob.</strong> (9 days before Oct. 1 inclusive = <strong>September 23</strong>).</li>
-                </ul>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `lat-q1`,
-            type: `mcq`,
-            source: `Lingua Latina · Legal Latin Table`,
-            question: `What does the legal Latin phrase "cui bono?" literally mean, and what grammatical construction is it?`,
-            options: [
-              `"For the public good" — nominative singular`,
-              `"To whom is it a benefit?" (Who profits?) — double dative`,
-              `"At first sight" — ablative of time`,
-              `"Guilty mind" — accusative singular`
-            ],
-            answer: 1,
-            explanation: `cui (to whom, dative) + bono (for a benefit, predicative dative) forms a classic Latin double dative meaning "Who profits?"`
-          },
-          {
-            id: `lat-q2`,
-            type: `mcq`,
-            source: `Lingua Latina · Questions Lesson`,
-            question: `Which Latin question particle is used when the speaker expects the answer "YES"?`,
-            options: [
-              `-ne`,
-              `nonne`,
-              `num`,
-              `quo`
-            ],
-            answer: 1,
-            explanation: `nonne ("surely...?") expects "Yes"; num expects "No"; -ne is neutral.`
-          },
-          {
-            id: `lat-q3`,
-            type: `mcq`,
-            source: `Lingua Latina · Legal & Science Exercises`,
-            question: `What is the literal meaning and grammatical case of "prima facie"?`,
-            options: [
-              `"At first sight" — Ablative singular feminine`,
-              `"In bad faith" — Genitive plural`,
-              `"Without a day" — Accusative`,
-              `"The thing speaks for itself" — Nominative`
-            ],
-            answer: 0,
-            explanation: `prima facie comes from prima (first) + facies, -ei f. (face/appearance) in the Ablative singular ("at first sight").`
-          },
-          {
-            id: `lat-q4`,
-            type: `mcq`,
-            source: `Lingua Latina · Suetonius Exercise`,
-            question: `Using Roman inclusive counting, what modern calendar date is "VIIII. Kal. Octob."?`,
-            options: [
-              `October 9`,
-              `September 21`,
-              `September 23`,
-              `October 1`
-            ],
-            answer: 2,
-            explanation: `Kalends of October = Oct 1. Subtracting (9 - 1) = 8 days from Sept 30 (30 + 1 - 9 + 1 = 23) gives September 23 (Augustus's birthday).`
-          },
-          {
-            id: `lat-w1`,
-            type: `written`,
-            source: `Lingua Latina · Model Examination (2) Q1`,
-            question: `Translate the five Model Exam (2) Latin sentences into English:\n1. proximo anno cives Quintum laudabunt et Quinto summam imperii dabunt.\n2. paucis horis, ubi consul signum dederit, pars militum ad pontem, pars ad arcem contendet.\n3. quattuor dies adventum legionis exspectaveramus sed quinto die ex castris contendimus.\n4. rex, quod de perfidia gentium finitimarum audiverat, aciem statim instruxit.\n5. milites, ubi impetum equitatus senserunt, tela ex vallo iecerunt.`,
-            modelAnswer: `<strong>1.</strong> Next year the citizens will praise Quintus and will give supreme command to Quintus.<br><strong>2.</strong> Within a few hours, when the consul has given (shall have given) the signal, part of the soldiers will hasten to the bridge, part to the citadel.<br><strong>3.</strong> For four days we had awaited the arrival of the legion, but on the fifth day we marched out of the camp.<br><strong>4.</strong> The king, because he had heard about the treachery of the neighbouring tribes, immediately drew up the battle line.<br><strong>5.</strong> When the soldiers perceived the attack of the cavalry, they threw javelins from the rampart.`
-          },
-          {
-            id: `lat-w2`,
-            type: `written`,
-            source: `Lingua Latina · Model Exam (2) Q4 & Q5`,
-            question: `Write in Latin words: (a) 3 legions, the 7th day, for 12 years, 2000 horsemen. (b) Translate: "When the enemy had come to the river, our men attacked the column with javelins."`,
-            modelAnswer: `<strong>(a) Numerals &amp; Expressions:</strong><br>• 3 legions = <em>tres legiones</em><br>• the 7th day = <em>septimus dies</em> (or abl. of time when: <em>septimo die</em>)<br>• for 12 years = <em>duodecim annos</em> (accusative of duration)<br>• 2000 horsemen = <em>duo milia equitum</em> (genitive partitive)<br><br><strong>(b) Translation:</strong> <em>ubi hostes ad flumen venerant, nostri agmen telis oppugnaverunt.</em>`
-          },
-          {
-            id: `lat-w3`,
-            type: `written`,
-            source: `Lingua Latina · Additional Exercises & Questions`,
-            question: `Translate &amp; transform:\nA) Translate: "magister pueros multa verba docebat" &amp; "barbari audaciam nostrorum timuerunt."\nB) Turn "Caesar urbem cepit" into questions using (i) -ne, (ii) nonne, (iii) num.`,
-            modelAnswer: `<strong>A) Translations:</strong><br>• The teacher was teaching the boys many words.<br>• The barbarians feared the boldness of our men.<br><br><strong>B) Question Transformations:</strong><br>(i) <em>cepitne Caesar urbem?</em> (Did Caesar capture the city?)<br>(ii) <em>nonne Caesar urbem cepit?</em> (Surely Caesar captured the city?)<br>(iii) <em>num Caesar urbem cepit?</em> (Caesar didn't capture the city, did he?)`
-          }
-        ]
-      },
-      {
-        id: `reading`,
-        volume: `Vol. V · Reading & Writing`,
-        accent: `slate`,
-        title: `Academic Reading, Humanities & Composition`,
-        author: `Passages, Science Lessons, Sociology & Philosophy`,
-        termTag: `Comprehension, Vocabulary & Academic Essays`,
-        summary: `Complete study notes covering all reading passages (Spider Webs, Materials, Rio Grande, Ferris Wheel, Ethos/Pathos/Logos) plus Brain, Body, Learning, Grimm Tales, COVID-19, Sociology & Philosophy.`,
-        chapters: [
-          {
-            id: `rw-1`,
-            title: `1. Short Comprehension & Rhetoric Passages`,
-            readTime: `7 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Core Comprehension Passages</h3>
-                <ul>
-                  <li><strong>Spider Webs:</strong> Spiders spin webs for three main purposes (holding eggs, hiding/shelter, and catching food). They detect prey by <em>feeling</em> vibrations in the silk; "trapped" means <em>stuck</em>, and "survive" means to stay <em>alive</em>.</li>
-                  <li><strong>Five Materials:</strong> Compares properties of wood, metal, glass, plastic, and cloth/stone—contrasting weight, strength, smoothness, and temperature (e.g., <em>"Wood is lighter than metal and glass"</em> serves to <em>compare</em> materials).</li>
-                  <li><strong>The Rio Grande (Rio Bravo):</strong> Forms the border between Texas and Mexico (flowing downward from high elevations in Colorado to the Gulf of Mexico). Today it stands as both a vital water source and a symbol of international friendship and cooperation.</li>
-                  <li><strong>The Ferris Wheel:</strong> Originally engineered for the World's Fair. Though simpler-looking than rollercoasters, safe wheels require advanced engineering; riders value them for relaxation and panoramic views rather than pure speed thrills.</li>
-                </ul>
-                <h3>Rhetoric: Ethos, Pathos &amp; Logos</h3>
-                <p>Aristotle's three modes of persuasion can inform—or manipulate if misused:</p>
-                <ul>
-                  <li><strong>Ethos:</strong> Appeal to credibility, authority, or moral character.</li>
-                  <li><strong>Pathos:</strong> Appeal to emotion (fear, sympathy, pride).</li>
-                  <li><strong>Logos:</strong> Appeal to logic, statistics, and reasoned evidence.</li>
-                </ul>
-                <p><em>Critical Safeguard:</em> Avoid faulty persuasion by checking whether claims rely solely on emotional manipulation or false authority rather than verifiable evidence.</p>
-              </div>
-            `
-          },
-          {
-            id: `rw-2`,
-            title: `2. Mind, Body & Learning (Lessons 2, 3 & 5)`,
-            readTime: `9 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Lesson 2: The Human Brain &amp; Psychology</h3>
-                <p><strong>Psychologists</strong> study the <strong>mind</strong> and <strong>behaviour</strong>—the two essential elements making up a person. To understand them, psychologists study four areas: <strong>perception, learning, motivation, and personality</strong>.</p>
-                <ul>
-                  <li><strong>The Mind:</strong> The sum of all activities in the <strong>cerebrum</strong> of the brain (ideas, thoughts, feelings, experiences, memories).</li>
-                  <li><strong>Behaviour:</strong> How you act in response to the world (laughing, crying, fighting, humming, tapping, sleeping).</li>
-                  <li><strong>Perception:</strong> Gathering sensory data via the five senses (sight, hearing, touch, taste, smell) and sending signals to the brain to sort and interpret.</li>
-                </ul>
-                <h3>Lesson 3: The Human Body</h3>
-                <p>Like a machine needing gasoline, the body runs on <strong>food</strong> (fuel) combined with <strong>oxygen</strong> from breathing to produce energy. Structural hierarchy moves from <strong>cells</strong> &rarr; <strong>tissues</strong> &rarr; <strong>organs</strong> &rarr; <strong>systems</strong>:</p>
-                <ul>
-                  <li><strong>Skin:</strong> Two protective layers shielding internal tissues.</li>
-                  <li><strong>Digestive &amp; Circulatory Systems:</strong> Digest fuel and serve as the body's "transportation system."</li>
-                  <li><strong>Nervous System ("Messenger System"):</strong> Brain, spinal cord, and network of nerve cells carrying rapid messages back and forth to coordinate all body processes.</li>
-                  <li><strong>Three Sciences of the Body:</strong> <em>Anatomy</em> (structure of systems), <em>Physiology</em> (how systems function), <em>Biochemistry</em> (chemical reactions inside systems).</li>
-                </ul>
-                <h3>Lesson 5: Learning &amp; Motivation</h3>
-                <p><strong>Learning</strong> is a continuous lifelong process (e.g., riding a bicycle, spelling, multiplication) studied by <strong>educational psychologists</strong>. People respond to a <strong>stimulus</strong> and learn fastest when driven by <strong>motivation</strong>—whether extrinsic rewards (a car, high grades, higher pay) or intrinsic satisfaction. The highest skill is <em>"learning how to learn."</em></p>
-              </div>
-            `
-          },
-          {
-            id: `rw-3`,
-            title: `3. Tales, Health, Sociology & Philosophy (L6–L12)`,
-            readTime: `9 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Lessons 6 &amp; 7: Grimm's Fairy Tales</h3>
-                <ul>
-                  <li><strong>Lesson 6 — Old Sultan:</strong> An elderly, toothless shepherd dog faces being shot by his master despite years of loyal service. With help from a wolf, Sultan stages a rescue to regain his master's gratitude, later remaining loyal when the wolf tries to steal sheep (aided by a three-legged cat and a wild boar).</li>
-                  <li><strong>Lesson 7 — The Queen Bee:</strong> Two older princes waste their fortunes while their humble younger brother (the little dwarf) protects an ant-hill from their cruelty (<em>"I will not suffer you to trouble them"</em>). Kindness to humble creatures later wins him magical help.</li>
-                </ul>
-                <h3>Lesson 8: COVID-19 Public Health</h3>
-                <p>Caused by coronavirus; spreads primarily during close contact (within 6 feet) via <strong>respiratory droplets</strong> when coughing/sneezing or direct contact like handshakes (<strong>Dr. David Goldberg</strong>). Prevention relies on distancing, hygiene, masks, and recognizing early respiratory symptoms.</p>
-                <h3>Lesson 9: Sociology</h3>
-                <p><strong>Sociology</strong> is the scientific study of human society, social behaviour, and group relationships—overlapping with anthropology, economics, political science, and psychology. Sociologists examine concentric levels of society (family &rarr; neighborhood &rarr; local school/religious groups &rarr; city &rarr; state &rarr; nation &rarr; world society), <strong>mores</strong> (moral standards), and <strong>social institutions</strong> (enduring group patterns like marriage and family). Separated from philosophy in the <strong>1830s by Auguste Comte</strong> (and advanced by Herbert Spencer in 1882).</p>
-                <h3>Lesson 12: Introduction to Philosophy</h3>
-                <p>Illustrated by Raphael's <em>School of Athens</em>. <em>Philosophy</em> comes from Greek words meaning <strong>"love of wisdom."</strong> Using logic and reason, it teaches critical thinking, close reading, clear writing, and logical analysis to probe fundamental questions: <em>Do our senses accurately describe reality? What makes wrong actions wrong? How should we live?</em></p>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `rw-q1`,
-            type: `mcq`,
-            source: `Reading & Writing · Spider Webs Passage`,
-            question: `How can spiders tell when something is trapped in their web, and what does "trapped" most nearly mean?`,
-            options: [
-              `They hear it; trapped means hidden`,
-              `They feel vibrations in the web; trapped means stuck`,
-              `They smell it; trapped means eaten`,
-              `They see it from miles away; trapped means alive`
-            ],
-            answer: 1,
-            explanation: `Spiders feel vibrations along the web strands (Q4: feel it), and "trapped" in paragraph 4 means "stuck" (Q3).`
-          },
-          {
-            id: `rw-q2`,
-            type: `mcq`,
-            source: `Reading & Writing · Rio Grande Passage`,
-            question: `According to the passage, what are the endpoints of the Rio Grande, and what does "furious" most nearly mean in paragraph 4?`,
-            options: [
-              `Colorado and the Gulf of Mexico; "furious" means angry/fierce`,
-              `Texas and California; "furious" means dry`,
-              `New Mexico and Arizona; "furious" means twisted`,
-              `Mexico City and Texas; "furious" means large`
-            ],
-            answer: 0,
-            explanation: `The Rio Grande stretches from Colorado to the Gulf of Mexico (Q4), and "furious" (echoing Rio Bravo) means angry/fierce (Q3).`
-          },
-          {
-            id: `rw-q3`,
-            type: `mcq`,
-            source: `Reading & Writing · Lesson 2 & 3`,
-            question: `Which science studies the FUNCTION of body systems, as opposed to their structure or chemical reactions?`,
-            options: [
-              `Anatomy`,
-              `Physiology`,
-              `Biochemistry`,
-              `Sociology`
-            ],
-            answer: 1,
-            explanation: `Anatomy studies structure, Physiology studies how systems function/work, and Biochemistry studies chemical reactions.`
-          },
-          {
-            id: `rw-q4`,
-            type: `mcq`,
-            source: `Reading & Writing · Lesson 9`,
-            question: `Who recommended establishing Sociology as a separate science in the 1830s AD?`,
-            options: [
-              `Herbert Spencer`,
-              `Auguste Comte`,
-              `Raphael Santi`,
-              `Dr. David Goldberg`
-            ],
-            answer: 1,
-            explanation: `French philosopher Auguste Comte established Sociology as an independent scientific discipline in the 1830s; Spencer published later in 1882.`
-          },
-          {
-            id: `rw-w1`,
-            type: `written`,
-            source: `Reading & Writing · Lesson 2 & 3 Sentence Completions`,
-            question: `Complete the textbook sentences:\n1. Psychologists study ________.\n2. The mind is the total of all activities carried on in ________.\n3. The nervous system is called the human body's ________ because ________.\n4. Physiology studies ________.`,
-            modelAnswer: `<strong>1.</strong> Psychologists study <em>the mind and behaviour of people</em>.<br><strong>2.</strong> The mind is the total of all activities carried on in <em>that part of the brain called the cerebrum</em>.<br><strong>3.</strong> The nervous system is called the human body's <em>messenger system</em> because <em>nerve cells carry messages back and forth between the brain and the rest of the body</em>.<br><strong>4.</strong> Physiology studies <em>the function, or way in which the systems of the body work</em>.`
-          },
-          {
-            id: `rw-w2`,
-            type: `written`,
-            source: `Reading & Writing · Lesson 9 & 12 Comprehension`,
-            question: `Define "social institution" with examples from Lesson 9, and explain the etymology and core method of Philosophy from Lesson 12.`,
-            modelAnswer: `<strong>Social Institution (Lesson 9):</strong> A pattern of group behaviour with accepted customs that has become important to a society—for example, <em>marriage</em> and the <em>family group</em>.<br><br><strong>Philosophy (Lesson 12):</strong> Comes from Greek roots meaning <em>"love of wisdom."</em> It uses logic and reason to teach critical thinking, close reading, clear writing, and logical analysis in order to answer questions about reality, morality, and how we should live.`
-          }
-        ]
-      }
-      ,
-      {
-        id: `conversation`,
-        volume: `Vol. VI · Conversation`,
-        accent: `brass`,
-        title: `Listening & Conversation (Speaking Naturally)`,
-        author: `Tillitt & Bruder (1985) · Cambridge Listening Guide`,
-        termTag: `Social Functions, Formality Registers & Exam Game Plan`,
-        summary: `How a spoken conversation exam works without audio: Social Functions, Formality Register tiers (Very Formal, Informal, Very Informal), Preclosing rules, and Units 1–7 of Speaking Naturally.`,
-        chapters: [
-          {
-            id: `conv-1`,
-            title: `1. Exam Blueprint & Book Map`,
-            readTime: `6 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Testing Spoken Conversation Without Audio</h3>
-                <p>A written exam paper cannot evaluate your voice or hearing directly. Instead, it tests <strong>how well you understand how spoken English works in real life</strong> through two main question formats:</p>
-                <ul>
-                  <li><strong>Write full conversation scripts</strong> (complete natural dialogues tailored to a situation and speaker relationship).</li>
-                  <li><strong>Choose the correct answer (MCQs)</strong> based on social function and exact formality register.</li>
-                </ul>
-                <h3>Book Map: Where Do Exam Questions Come From?</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr><th>Section</th><th>Pages</th><th>Exam Priority</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Part One: Cambridge Listening Tips &amp; B1 Drills</strong></td>
-                        <td>pp. 1–26</td>
-                        <td><strong>Understand only</strong> — builds listening skills; do NOT memorize the audio stories.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Part Two: <em>Speaking Naturally</em> (Tillitt &amp; Bruder, 1985)</strong></td>
-                        <td>pp. 27–143</td>
-                        <td><strong>CORE EXAM ENGINE</strong> — every script and MCQ question comes from the rules here.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Appendix: 250 Good Conversation Starters</strong></td>
-                        <td>p. 144+</td>
-                        <td>Reference phrases for opening natural small talk.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `conv-2`,
-            title: `2. Social Function & Formality Register`,
-            readTime: `8 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Rule 1: Social Function (The Real-Life Job)</h3>
-                <p>Every spoken utterance performs a <strong>real-life job</strong> in conversation: <em>Greeting</em>, <em>Invitation</em>, <em>Compliment</em>, <em>Apologizing</em>, <em>Thanking</em>, or expressing <em>Anger</em>. In script writing, never use a casual tone with someone of higher status—identify the purpose first, then order the steps naturally (e.g., Formal greeting &rarr; polite invitation &rarr; soft apology/refusal).</p>
-                <h3>Rule 2: Formality Register (Level of Politeness)</h3>
-                <p>Register depends on the relationship between speakers. In MCQs, close guesses lose marks—you must memorize which tier each phrase belongs to:</p>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr><th>Register Tier</th><th>Key Phrases to Memorize</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Very Formal</strong></td>
-                        <td><em>"I'd like to invite you to dinner this Saturday"</em> / <em>"I'm awfully sorry, but I have other plans"</em> / <em>"That's quite all right"</em></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Informal</strong></td>
-                        <td><em>"How you doing"</em> / <em>"Thanks a million!"</em> / <em>"How about dinner?"</em></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Very Informal</strong></td>
-                        <td><em>"Oops"</em> / <em>"Forget it"</em> / <em>"Oh darn! Have to..."</em></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `
-          },
-          {
-            id: `conv-3`,
-            title: `3. Exam Game Plan & Units 1–7 Summary`,
-            readTime: `9 min`,
-            html: `
-              <div class="study-prose">
-                <h3>Only Understand vs. Memorize Cold</h3>
-                <div class="table-wrap">
-                  <table class="charter-table">
-                    <thead>
-                      <tr><th>ONLY UNDERSTAND</th><th>MEMORIZE COLD</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Basic <strong>Social Functions</strong> (greetings show friendliness; compliments show respect).</td>
-                        <td>Exact <strong>Formality Register tiers</strong> (<em>Very Formal / Informal / Very Informal</em>).</td>
-                      </tr>
-                      <tr>
-                        <td>Early conflict talk helps preserve relationships.</td>
-                        <td><strong>"I'm sorry"</strong> also covers involuntary noises: <em>cough, yawn, hiccup</em>.</td>
-                      </tr>
-                      <tr>
-                        <td>Natural conversation script flow.</td>
-                        <td><strong>Thanks</strong> is given for: a <em>gift</em>, a <em>favor</em>, or <em>help</em>.</td>
-                      </tr>
-                      <tr>
-                        <td>Preclosing prepares a polite exit.</td>
-                        <td><strong>Evening parties:</strong> no children unless explicitly invited. If a preclosing is ignored, use a <strong>stronger preclosing</strong> (e.g., <em>"I really must go now"</em>).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <h3>Core Units in <em>Speaking Naturally</em></h3>
-                <ul>
-                  <li><strong>Unit 1 – Openings &amp; Closings:</strong> Greetings, polite <em>preclosings</em>, and farewells.</li>
-                  <li><strong>Unit 2 – Introductions &amp; Address Systems:</strong> Title + last name, first name, abbreviations, and nicknames.</li>
-                  <li><strong>Unit 3 – Invitations:</strong> Inviting, accepting, refusing (with apology + reason), and <em>non-invitations</em> (e.g., <em>"We'll have to get together sometime"</em>).</li>
-                  <li><strong>Unit 4 – Thanking People:</strong> Thanking for gifts, favors, offers, and compliments, plus appropriate replies.</li>
-                  <li><strong>Unit 5 – Apologizing:</strong> The 5 parts of an apology (remorse, explanation, offer of repair, promise not to repeat, admitting fault).</li>
-                  <li><strong>Unit 6 – Expressing Anger &amp; Resolving Conflict:</strong> Mild rebuke, extreme politeness, sarcasm, and constructive resolution.</li>
-                  <li><strong>Unit 7 – Giving &amp; Replying to Compliments:</strong> Compliments on appearance, home, and food, and polite responses.</li>
-                </ul>
-              </div>
-            `
-          }
-        ],
-        exams: [
-          {
-            id: `conv-q1`,
-            type: `mcq`,
-            source: `Speaking Naturally · Book Map`,
-            question: `Which part of the Listening & Conversation textbook is the core engine for all script and MCQ exam questions?`,
-            options: [
-              `Part One: Cambridge Listening Tips (pp. 1–26)`,
-              `Part Two: Speaking Naturally by Tillitt & Bruder (pp. 27–143)`,
-              `The Appendix audio story transcripts`,
-              `None — the exam only tests spelling`
-            ],
-            answer: 1,
-            explanation: `Part Two (Speaking Naturally, pp. 27–143) contains the social functions and formality registers tested on the exam.`
-          },
-          {
-            id: `conv-q2`,
-            type: `mcq`,
-            source: `Speaking Naturally · Register Tiers`,
-            question: `Which of the following phrases belongs to the "Very Formal" register tier?`,
-            options: [
-              `"Oops"`,
-              `"How you doing"`,
-              `"I'm awfully sorry, but I have other plans"`,
-              `"Oh darn! Have to..."`
-            ],
-            answer: 2,
-            explanation: `"I'm awfully sorry, but I have other plans" is Very Formal; "How you doing" is Informal; "Oops" and "Oh darn!" are Very Informal.`
-          },
-          {
-            id: `conv-q3`,
-            type: `mcq`,
-            source: `Speaking Naturally · Apologizing Rules`,
-            question: `Besides apologizing for mistakes, which bodily/involuntary noises are explicitly covered by "I'm sorry" in the book?`,
-            options: [
-              `Laughing and whispering`,
-              `Cough, yawn, and hiccup`,
-              `Singing and humming`,
-              `Clapping and snapping`
-            ],
-            answer: 1,
-            explanation: `Speaking Naturally explicitly lists cough, yawn, and hiccup as situations requiring "I'm sorry" / "Excuse me".`
-          },
-          {
-            id: `conv-q4`,
-            type: `mcq`,
-            source: `Speaking Naturally · Unit 1 Preclosings`,
-            question: `What should you do if a listener ignores your first polite preclosing signal?`,
-            options: [
-              `Walk away silently without speaking`,
-              `Start the conversation over from the greeting`,
-              `Use a stronger preclosing such as "I really must go now"`,
-              `Use a Very Informal exclamation like "Forget it"`
-            ],
-            answer: 2,
-            explanation: `Never end a conversation abruptly; escalate to a stronger preclosing signal if the first one is ignored.`
-          },
-          {
-            id: `conv-w1`,
-            type: `written`,
-            source: `Speaking Naturally · Unit 3 Invitations`,
-            question: `Explain the difference between a real invitation and a "non-invitation," and state the evening party rule regarding children.`,
-            modelAnswer: `<strong>Real Invitation vs. Non-invitation:</strong> A real invitation includes a specific time, place, or event (e.g., <em>"I'd like to invite you to dinner this Saturday"</em>). A non-invitation is vague and polite without a real commitment (e.g., <em>"We'll have to get together sometime"</em>).<br><br><strong>Evening Party Rule:</strong> Evening parties are generally not for children; do not bring children unless they are explicitly invited.`
-          }
-        ]
-      }
+    <a class="tile" href="reading-and-writing.html" aria-label="Reading and Writing" data-title="Reading and Writing" data-blurb="Comprehension, essays and clear prose." data-cls="t-write" style="--c1:#145a49;--c2:#2a8f74;--n:3">
+      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <g transform="rotate(35 60 50)">
+            <rect pathLength="1" x="52" y="8" width="16" height="64" rx="2"/>
+            <path pathLength="1" d="M52 72 L60 92 L68 72"/>
+            <line pathLength="1" x1="52" y1="20" x2="68" y2="20"/>
+          </g>
+          <path pathLength="1" d="M14 108 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0"/>
+        </svg>
+      </span></span>
+      <span class="label t-write">Reading and Writing</span>
+      <span class="blurb">Comprehension, essays and clear prose.</span>
+    </a>
 
-    ];
+    <a class="tile" href="latin.html" aria-label="Latin" data-title="Latin" data-blurb="Grammar, vocabulary and translation." data-cls="t-latin" style="--c1:#8f4a12;--c2:#b8651a;--n:4">
+      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <path pathLength="1" d="M22 20 H98"/>
+          <circle pathLength="1" cx="30" cy="32" r="6"/>
+          <circle pathLength="1" cx="90" cy="32" r="6"/>
+          <path pathLength="1" d="M30 38 H90"/>
+          <path pathLength="1" d="M38 44 V94 M82 44 V94"/>
+          <path pathLength="1" d="M50 44 V94 M60 44 V94 M70 44 V94"/>
+          <path pathLength="1" d="M28 94 H92 M22 104 H98"/>
+        </svg>
+      </span></span>
+      <span class="label t-latin">Latin</span>
+      <span class="blurb">Grammar, vocabulary and translation.</span>
+    </a>
 
-    // Legal Latin dataset (all 20 terms from Dr. Osama Wafa's book)
-    const LEGAL_LATIN_TERMS = [
-      { term: `habeas corpus`, literal: `you are to have the body`, use: `writ requiring a detained person to be brought before a court` },
-      { term: `bona fide / mala fide`, literal: `in good faith / in bad faith (Abl.)`, use: `honestly / fraudulently` },
-      { term: `corpus delicti`, literal: `the body of the offence`, use: `proof that a crime was actually committed` },
-      { term: `cui bono?`, literal: `to whom is it a benefit?`, use: `who profits? (double dative)` },
-      { term: `de facto / de iure`, literal: `from the fact / from the law`, use: `in practice / by right` },
-      { term: `in absentia`, literal: `in (his) absence`, use: `a trial held without the accused` },
-      { term: `inter vivos`, literal: `between the living`, use: `a gift made during life, not a legacy` },
-      { term: `intra vires / ultra vires`, literal: `within / beyond the powers`, use: `within or beyond a body's legal authority` },
-      { term: `ipso facto`, literal: `by the fact itself`, use: `automatically` },
-      { term: `mens rea`, literal: `guilty mind`, use: `criminal intent` },
-      { term: `onus probandi`, literal: `the burden of proving`, use: `burden of proof (onus, oneris n.)` },
-      { term: `particeps criminis`, literal: `a sharer in the crime`, use: `accomplice` },
-      { term: `pendente lite`, literal: `while the suit is pending`, use: `ablative absolute (lis, litis f.)` },
-      { term: `prima facie`, literal: `at first sight`, use: `evident on the face of it (facies, -ei f.)` },
-      { term: `pro bono (publico)`, literal: `for the (public) good`, use: `professional work done without fee` },
-      { term: `res ipsa loquitur`, literal: `the thing speaks for itself`, use: `the facts are self-evident` },
-      { term: `sine die`, literal: `without a day`, use: `adjourned indefinitely` },
-      { term: `stare decisis`, literal: `to stand by things decided`, use: `to follow precedent` },
-      { term: `sub iudice`, literal: `under a judge`, use: `still before the court` },
-      { term: `volenti non fit iniuria`, literal: `no injury is done to one who consents`, use: `defence of consent` }
-    ];
+  </section>
 
-    // =========================================================================
-    // APP STATE (Persisted via Gemini Notebook Shim API)
-    // =========================================================================
-    let appState = {
-      view: `shelf`,          // 'shelf' | 'book'
-      activeBookId: `criticism`,
-      activeTab: `study`,     // 'study' | 'exam'
-      activeChapterIdx: 0,
-      examFilter: `all`,      // 'all' | 'mcq' | 'written' | 'cloze'
-      shelfSearch: ``,
-      studiedChapters: [],    // array of chapter IDs
-      mcqAnswers: {},         // { questionId: selectedIdx }
-      revealedModel: [],      // array of written question IDs
-      clozeAnswers: {}        // { questionId: [string, ...] }
-    };
+  <p class="credit"><span>Good luck on your finals.</span><span lang="ar" dir="rtl">بالتوفيق</span></p>
+</main>
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
+<section class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="rv-title" aria-hidden="true" inert>
+  <button class="rv-back" id="rv-back" type="button">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    Back to subjects
+  </button>
+  <div class="rv-body">
+    <p class="rv-eyebrow" style="--k:0">Subject page</p>
+    <h2 class="rv-title" id="rv-title" style="--k:1"></h2>
+    <p class="rv-blurb" id="rv-blurb" style="--k:2"></p>
+    <p class="rv-note" id="rv-note" style="--k:3"></p>
+  </div>
+</section>
+
+<script>
+(function () {
+  // An icon with the data-live attribute plays the opening animation and then
+  // goes to its page. Add data-live to the other icons once their pages exist.
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var row = document.getElementById('row');
+  var tiles = Array.prototype.slice.call(row.querySelectorAll('.tile'));
+  var reveal = document.getElementById('reveal');
+  var rvTitle = document.getElementById('rv-title');
+  var rvBlurb = document.getElementById('rv-blurb');
+  var rvNote = document.getElementById('rv-note');
+  var rvBack = document.getElementById('rv-back');
+  var busy = false;
+  var current = null;
+
+  /* tilt and sheen follow the mouse */
+  row.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || busy) return;
+    var t = e.target.closest('.tile');
+    if (!t) return;
+    var r = t.querySelector('.icon').getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    t.style.setProperty('--ry', ((x - 0.5) * 22).toFixed(2) + 'deg');
+    t.style.setProperty('--rx', ((0.5 - y) * 18).toFixed(2) + 'deg');
+    t.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    t.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  });
+  row.addEventListener('pointerout', function (e) {
+    var t = e.target.closest('.tile');
+    if (t && !t.contains(e.relatedTarget)) {
+      t.style.removeProperty('--rx');
+      t.style.removeProperty('--ry');
     }
+  });
 
-const STORAGE_KEY = 'faculty_of_arts_library_progress_v1';
+  /* arrow keys move between icons */
+  row.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = tiles.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = Math.max(0, Math.min(tiles.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+    tiles[j].focus();
+    e.preventDefault();
+  });
 
-    function persistState() {
-      const payload = {
-        studiedChapters: appState.studiedChapters,
-        mcqAnswers: appState.mcqAnswers,
-        revealedModel: appState.revealedModel,
-        clozeAnswers: appState.clozeAnswers
-      };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch (e) {}
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        window.notebookAppApi.setAppState(payload).catch(function() {});
-      }
+  /* opening a subject */
+  function openTile(tile) {
+    if (busy) return;
+    busy = true;
+    current = tile;
+
+    var rect = tile.querySelector('.icon').getBoundingClientRect();
+    reveal.style.setProperty('--ox', (rect.left + rect.width / 2) + 'px');
+    reveal.style.setProperty('--oy', (rect.top + rect.height / 2) + 'px');
+    reveal.style.setProperty('--c1', tile.style.getPropertyValue('--c1').trim());
+    reveal.style.setProperty('--c2', tile.style.getPropertyValue('--c2').trim());
+
+    rvTitle.className = 'rv-title ' + tile.dataset.cls;
+    rvTitle.textContent = tile.dataset.title;
+    rvBlurb.textContent = tile.dataset.blurb;
+    var href = tile.getAttribute('href');
+    var live = tile.hasAttribute('data-live');
+    rvNote.hidden = live;
+    rvNote.textContent = 'Placeholder. Build ' + href + ', then add data-live to this icon in the HTML and it will open it.';
+
+    row.classList.add('is-opening');
+    tile.classList.add('open');
+
+    setTimeout(function () {
+      reveal.classList.add('on');
+      reveal.inert = false;
+      reveal.setAttribute('aria-hidden', 'false');
+      setTimeout(function () { rvBack.focus({ preventScroll: true }); }, reduced ? 0 : 700);
+    }, reduced ? 0 : 450);
+
+    if (live) {
+      setTimeout(function () { window.location.assign(href); }, reduced ? 150 : 1500);
     }
+  }
 
-    function computeBookStats(book) {
-      const totalCh = book.chapters.length;
-      const doneCh = book.chapters.filter(function(ch) {
-        return appState.studiedChapters.indexOf(ch.id) !== -1;
-      }).length;
-      const totalQ = book.exams.length;
-      let answeredQ = 0;
-      let correctMcq = 0;
-      let totalMcq = 0;
+  function closeTile() {
+    if (!current || !reveal.classList.contains('on')) return;
+    var tile = current;
+    reveal.classList.remove('on');
+    reveal.inert = true;
+    reveal.setAttribute('aria-hidden', 'true');
+    setTimeout(function () { tile.classList.remove('open'); }, reduced ? 0 : 700);
+    setTimeout(function () {
+      row.classList.remove('is-opening');
+      busy = false;
+      tile.focus({ preventScroll: true });
+    }, reduced ? 0 : 1400);
+  }
 
-      book.exams.forEach(function(q) {
-        if (q.type === `mcq`) {
-          totalMcq += 1;
-          if (Object.prototype.hasOwnProperty.call(appState.mcqAnswers, q.id)) {
-            answeredQ += 1;
-            if (appState.mcqAnswers[q.id] === q.answer) {
-              correctMcq += 1;
-            }
-          }
-        } else if (q.type === `written`) {
-          if (appState.revealedModel.indexOf(q.id) !== -1) {
-            answeredQ += 1;
-          }
-        } else if (q.type === `cloze`) {
-          const saved = appState.clozeAnswers[q.id];
-          if (Array.isArray(saved) && saved.some(function(v) { return String(v).trim().length > 0; })) {
-            answeredQ += 1;
-          }
-        }
+  tiles.forEach(function (tile) {
+    tile.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openTile(tile);
+    });
+  });
+  rvBack.addEventListener('click', closeTile);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTile(); });
+
+  /* coming back with the browser's Back button restores the page as it was; reset it */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    reveal.classList.remove('on');
+    reveal.inert = true;
+    reveal.setAttribute('aria-hidden', 'true');
+    row.classList.remove('is-opening');
+    tiles.forEach(function (t) { t.classList.remove('open'); });
+    busy = false;
+  });
+
+  /* floating dust in the lamp light */
+  var cv = document.getElementById('dust');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, motes = [];
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = W < 700 ? 26 : 46;
+    motes = [];
+    for (var i = 0; i < count; i++) {
+      motes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.08, vy: -(Math.random() * 0.15 + 0.03),
+        a: Math.random() * 0.5 + 0.15, p: Math.random() * 6.28
       });
-
-      const pct = Math.round(((doneCh + answeredQ) / Math.max(1, totalCh + totalQ)) * 100);
-      return { totalCh, doneCh, totalQ, answeredQ, correctMcq, totalMcq, pct };
     }
-
-    function computeGlobalStats() {
-      let totalChapters = 0;
-      let studiedChapters = 0;
-      let totalQuestions = 0;
-      let completedQuestions = 0;
-      BOOKS.forEach(function(b) {
-        const s = computeBookStats(b);
-        totalChapters += s.totalCh;
-        studiedChapters += s.doneCh;
-        totalQuestions += s.totalQ;
-        completedQuestions += s.answeredQ;
-      });
-      const masteryPct = Math.round(((studiedChapters + completedQuestions) / Math.max(1, totalChapters + totalQuestions)) * 100);
-      return {
-        totalBooks: BOOKS.length,
-        totalChapters: totalChapters,
-        studiedChapters: studiedChapters,
-        totalQuestions: totalQuestions,
-        completedQuestions: completedQuestions,
-        masteryPct: masteryPct
-      };
-    }
-
-    // =========================================================================
-    // NAVIGATION HANDLERS (Hoisted function declarations)
-    // =========================================================================
-    function goHome() {
-      appState.view = `shelf`;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: `smooth` });
-    }
-
-    function openBook(bookId, tab) {
-      const found = BOOKS.find(function(b) { return b.id === bookId; });
-      if (!found) return;
-      appState.view = `book`;
-      appState.activeBookId = bookId;
-      appState.activeTab = tab || `study`;
-      appState.activeChapterIdx = 0;
-      appState.examFilter = `all`;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: `smooth` });
-    }
-
-    function openBookChapter(bookId, chIdx) {
-      const found = BOOKS.find(function(b) { return b.id === bookId; });
-      if (!found) return;
-      appState.view = `book`;
-      appState.activeBookId = bookId;
-      appState.activeTab = `study`;
-      appState.activeChapterIdx = chIdx;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: `smooth` });
-    }
-
-    function switchTab(tab) {
-      appState.activeTab = tab;
-      renderApp();
-    }
-
-    function selectChapter(idx) {
-      appState.activeChapterIdx = idx;
-      renderApp();
-    }
-
-    function toggleChapterStudied(chapterId) {
-      const pos = appState.studiedChapters.indexOf(chapterId);
-      if (pos === -1) {
-        appState.studiedChapters.push(chapterId);
-      } else {
-        appState.studiedChapters.splice(pos, 1);
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (!reduced) {
+        m.x += m.vx + Math.sin(t / 3000 + m.p) * 0.05;
+        m.y += m.vy;
+        if (m.y < -4) { m.y = H + 4; m.x = Math.random() * W; }
       }
-      persistState();
-      renderApp();
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,213,150,' + (m.a * (0.6 + 0.4 * Math.sin(t / 1200 + m.p))).toFixed(3) + ')';
+      ctx.arc(m.x, m.y, m.r, 0, 6.283);
+      ctx.fill();
     }
-
-    function setShelfSearch(val) {
-      appState.shelfSearch = val;
-      renderShelfResults();
-    }
-
-    function clearShelfSearch() {
-      appState.shelfSearch = ``;
-      renderApp();
-    }
-
-    function setExamFilter(val) {
-      appState.examFilter = val;
-      renderApp();
-    }
-
-    function selectMcqOption(qId, optIdx) {
-      appState.mcqAnswers[qId] = optIdx;
-      persistState();
-      renderApp();
-    }
-
-    function toggleModelAnswer(qId) {
-      const pos = appState.revealedModel.indexOf(qId);
-      if (pos === -1) {
-        appState.revealedModel.push(qId);
-      } else {
-        appState.revealedModel.splice(pos, 1);
-      }
-      persistState();
-      renderApp();
-    }
-
-    function updateClozeInput(qId, blankIdx, value) {
-      if (!Array.isArray(appState.clozeAnswers[qId])) {
-        appState.clozeAnswers[qId] = [];
-      }
-      appState.clozeAnswers[qId][blankIdx] = value;
-      persistState();
-    }
-
-    function checkClozeQuestion(qId) {
-      if (appState.revealedModel.indexOf(qId) === -1) {
-        appState.revealedModel.push(qId);
-      }
-      persistState();
-      renderApp();
-    }
-
-    function resetSubjectExam(bookId, btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Click again to confirm reset`;
-        return;
-      }
-      const book = BOOKS.find(function(b) { return b.id === bookId; });
-      if (!book) return;
-      book.exams.forEach(function(q) {
-        delete appState.mcqAnswers[q.id];
-        delete appState.clozeAnswers[q.id];
-        const idx = appState.revealedModel.indexOf(q.id);
-        if (idx !== -1) appState.revealedModel.splice(idx, 1);
-      });
-      persistState();
-      renderApp();
-    }
-
-    function exportStudySummary() {
-      const g = computeGlobalStats();
-      const lines = [
-        `Faculty of Arts - Course Library & Exam Progress Log`,
-        `Overall Completion: ${g.masteryPct}% (${g.studiedChapters}/${g.totalChapters} Chapters, ${g.completedQuestions}/${g.totalQuestions} Exam Items)`,
-        ``
-      ];
-      BOOKS.forEach(function(b) {
-        const s = computeBookStats(b);
-        lines.push(`${b.title}: ${s.doneCh}/${s.totalCh} chapters studied | ${s.answeredQ}/${s.totalQ} exam items practiced | MCQ score ${s.correctMcq}/${s.totalMcq}`);
-      });
-      const content = lines.join(`\n`);
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: `faculty_of_arts_study_log.txt`
-        });
-      }
-    }
-
-    // =========================================================================
-    // INTERACTIVE STUDY WIDGET HANDLERS
-    // =========================================================================
-    function setCritStep(stepIdx, btn) {
-      const steps = [
-        {
-          title: `Step 1 · Description`,
-          body: `<strong>What you do:</strong> State the observable physical, stylistic, and historical facts of the work (genre, stanza form, setting, date, characters) <em>without</em> passing personal judgments or premature interpretations.<br><br><strong>Example:</strong> "Sophocles's <em>Oedipus the King</em> is an Athenian tragedy featuring a chorus, dialogue episodes, and a single continuous plot in Thebes."`
-        },
-        {
-          title: `Step 2 · Analysis`,
-          body: `<strong>What you do:</strong> Break the work down into its constituent parts (diction, imagery, irony, structure, conflict) to examine how the writer achieves specific effects.<br><br><strong>Example:</strong> "Sophocles uses dramatic irony in Oedipus's curse on Laius's killer and pairs the Corinthian messenger's entrance with <em>peripeteia</em>."`
-        },
-        {
-          title: `Step 3 · Interpretation`,
-          body: `<strong>What you do:</strong> Explain the underlying meaning, philosophical stakes, and purpose of the work, supported by internal text evidence, context, or literary theory.<br><br><strong>Example:</strong> "The confrontation with Creon and the Chorus's warning against arrogance reveal the tragic tension between human intellect and divine justice."`
-        },
-        {
-          title: `Step 4 · Judgment / Evaluation`,
-          body: `<strong>What you do:</strong> Assess the artistic quality and lasting value of the work in comparison to other works, keeping personal bias out.<br><br><strong>Example:</strong> "Because Oedipus's reversal and recognition arise organically from his own inquiry, the play exemplifies Aristotle's highest standard of complex tragedy."`
-        }
-      ];
-      const box = document.getElementById(`crit-step-display`);
-      if (box && steps[stepIdx]) {
-        box.innerHTML = `<p class="callout-title">${steps[stepIdx].title}</p><p>${steps[stepIdx].body}</p>`;
-      }
-      if (btn && btn.parentElement) {
-        Array.from(btn.parentElement.querySelectorAll(`.lab-pill-btn`)).forEach(function(b) {
-          b.classList.remove(`active`);
-        });
-        btn.classList.add(`active`);
-      }
-    }
-
-    function setPlatoAristotle(topic, btn) {
-      const data = {
-        mimesis: [
-          `Plato`, `Mimesis is a deceptive copy twice/thrice removed from the eternal Truth of the Forms.`,
-          `Aristotle`, `Mimesis is a natural human instinct; poetry reveals universal truths (probability/necessity), making it more philosophical than history.`
-        ],
-        emotions: [
-          `Plato`, `Poets manipulate irrational emotions (fear, pleasure), weakening citizens' rational self-control.`,
-          `Aristotle`, `Tragedy arouses pity and fear in order to refine and purge them through <em>catharsis</em>.`
-        ],
-        politics: [
-          `Plato`, `Banishes poets from his ideal Republic (allows only hymns to gods and praises of virtuous heroes).`,
-          `Aristotle`, `Defends tragic poetry as a teleological peak (<em>physis</em>) that deepens ethical insight and civic reflection.`
-        ]
-      };
-      const row = data[topic];
-      const box = document.getElementById(`plato-aristotle-box`);
-      if (box && row) {
-        box.innerHTML = `
-          <table class="charter-table">
-            <thead><tr><th>Philosopher</th><th>Position</th></tr></thead>
-            <tbody>
-              <tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td></tr>
-              <tr><td><strong>${row[2]}</strong></td><td>${row[3]}</td></tr>
-            </tbody>
-          </table>`;
-      }
-      if (btn && btn.parentElement) {
-        Array.from(btn.parentElement.querySelectorAll(`.lab-pill-btn`)).forEach(function(b) { b.classList.remove(`active`); });
-        btn.classList.add(`active`);
-      }
-    }
-
-    function setProsodyView(view, btn) {
-      const views = {
-        feet: `<p class="callout-title">Iambic vs. Trochaic Foot</p><p><strong>Iambic (u /):</strong> Unstressed + Stressed — <em>"When <strong>I</strong> have <strong>fears</strong> that <strong>I</strong> may <strong>cease</strong> to <strong>be</strong>"</em>. Both a rhythmic unit and a type of foot.</p><p><strong>Trochaic (/ u):</strong> Stressed + Unstressed — falling rhythm reversing the iamb.</p>`,
-        lines: `<p class="callout-title">Line Lengths (Feet per Line)</p><p><strong>Tetrameter:</strong> A line containing <strong>4</strong> metrical feet (e.g., 4 iambs in Marlowe's <em>"Come <strong>live</strong> with <strong>me</strong> and <strong>be</strong> my <strong>love</strong>"</em>).</p><p><strong>Pentameter:</strong> A line containing <strong>5</strong> metrical feet (standard in Keats's and Wordsworth's sonnets).</p>`,
-        rhyme: `<p class="callout-title">Rhyme Types &amp; Stanzas</p><p><strong>Perfect Rhyme:</strong> Identical final stressed vowel and following consonants (<em>cloud / crowd</em>).</p><p><strong>Imperfect / Slant Rhyme:</strong> Approximate sound match (e.g. modern ear hearing <em>love / prove</em> or <em>sing / morning</em> in Marlowe).</p><p><strong>Medial Rhyme:</strong> Rhyme occurring inside the middle of a line rather than at the end.</p>`
-      };
-      const box = document.getElementById(`prosody-display`);
-      if (box && views[view]) box.innerHTML = views[view];
-      if (btn && btn.parentElement) {
-        Array.from(btn.parentElement.querySelectorAll(`.lab-pill-btn`)).forEach(function(b) { b.classList.remove(`active`); });
-        btn.classList.add(`active`);
-      }
-    }
-
-    function setDramaChar(charKey, btn) {
-      const chars = {
-        juno: { title: `Juno Boyle — Moral &amp; Structural Anchor`, text: `Described by Brooks Atkinson as <em>"the plain foundation of the play"</em> and by Heinz Kosok as the dramatic center linking all subplots. After Johnny's death, she recalls Mrs. Tancred's grief, abandons her selfish pride, and leaves Jack to raise Mary's child.` },
-        boyle: { title: `Captain Jack Boyle — The "Paycock" &amp; Escapism`, text: `Vain, work-shy, and self-deceiving alongside his drinking partner Joxer Daly. Cares only for his social pride when Mary falls pregnant, ignores Johnny's murder, and ends drunkenly mourning his last coin ("tanner") while claiming the world is in "chassis."` },
-        mary: { title: `Mary Boyle &amp; Charles Bentham`, text: `Mary seeks education and upward mobility, only to be impregnated and deserted by the snobbish Charles Bentham (whose departure also leaves the will botched). Bentham's speech on lingering violent energy triggers Johnny's terror.` },
-        johnny: { title: `Johnny Boyle — Guilt &amp; Retribution`, text: `Physically maimed and psychologically haunted by betraying a fellow citizen. His terror during Bentham's ghost talk mirrors Shakespeare's Macbeth ("blood will have blood") before Die-Hard insurgents execute him.` }
-      };
-      const box = document.getElementById(`drama-char-box`);
-      const c = chars[charKey];
-      if (box && c) {
-        box.innerHTML = `<p class="callout-title">${c.title}</p><p>${c.text}</p>`;
-      }
-      if (btn && btn.parentElement) {
-        Array.from(btn.parentElement.querySelectorAll(`.lab-pill-btn`)).forEach(function(b) { b.classList.remove(`active`); });
-        btn.classList.add(`active`);
-      }
-    }
-
-    function setLatinParadigm(key, btn) {
-      const paradigms = {
-        amo: [
-          [`1st sg. Present`, `am`, `o`, `I love`],
-          [`3rd pl. Perfect`, `amav`, `erunt`, `they have loved`],
-          [`Infinitive`, `am`, `are`, `to love`]
-        ],
-        rosa: [
-          [`Nom. sg.`, `ros`, `a`, `rose (subject)`],
-          [`Gen. sg. / Nom. pl.`, `ros`, `ae`, `of a rose / roses`],
-          [`Gen. pl.`, `ros`, `arum`, `of roses`]
-        ],
-        urbs: [
-          [`Nom. sg.`, `urb`, `s`, `city (3rd decl. f.)`],
-          [`Gen. sg.`, `urb`, `is`, `of the city`],
-          [`Acc. pl.`, `urb`, `es`, `cities (object)`]
-        ],
-        ducere: [
-          [`Infinitive`, `duc`, `ere`, `to lead (3rd conj.)`],
-          [`3rd sg. Perfect`, `dux`, `it`, `he/she led`],
-          [`3rd pl. Perfect`, `dux`, `erunt`, `they led`]
-        ]
-      };
-      const rows = paradigms[key];
-      const box = document.getElementById(`latin-paradigm-box`);
-      if (box && rows) {
-        const tbodyHtml = rows.map(function(r) {
-          return `<tr><td>${r[0]}</td><td class="latin-word"><span class="latin-stem">${r[1]}</span><span class="latin-ending">${r[2]}</span></td><td>${r[3]}</td></tr>`;
-        }).join(``);
-        box.innerHTML = `<table class="charter-table"><thead><tr><th>Form</th><th>Word (Red Stem + Bold Ending)</th><th>Meaning</th></tr></thead><tbody>${tbodyHtml}</tbody></table>`;
-      }
-      if (btn && btn.parentElement) {
-        Array.from(btn.parentElement.querySelectorAll(`.lab-pill-btn`)).forEach(function(b) { b.classList.remove(`active`); });
-        btn.classList.add(`active`);
-      }
-    }
-
-    function filterLatinGlossary(query) {
-      const tbody = document.getElementById(`latin-legal-tbody`);
-      if (!tbody) return;
-      const q = (query || ``).trim().toLowerCase();
-      const filtered = LEGAL_LATIN_TERMS.filter(function(item) {
-        return !q || item.term.toLowerCase().indexOf(q) !== -1 || item.literal.toLowerCase().indexOf(q) !== -1 || item.use.toLowerCase().indexOf(q) !== -1;
-      });
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3">No legal terms match "${escapeHtml(query)}". Clear the filter to show all 20 terms.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map(function(item) {
-        return `<tr><td><strong><em>${escapeHtml(item.term)}</em></strong></td><td>${escapeHtml(item.literal)}</td><td>${escapeHtml(item.use)}</td></tr>`;
-      }).join(``);
-    }
-
-    // =========================================================================
-    // RENDERING: BOOKSHELF OVERVIEW & SUBJECT WORKSPACE
-    // =========================================================================
-    function renderShelfResults() {
-      const container = document.getElementById(`shelf-search-results`);
-      if (!container) return;
-      const query = appState.shelfSearch.trim().toLowerCase();
-      if (!query) {
-        container.classList.add(`hidden`);
-        container.innerHTML = ``;
-        return;
-      }
-
-      const hits = [];
-      BOOKS.forEach(function(book) {
-        book.chapters.forEach(function(ch, idx) {
-          const plain = ch.html.replace(/<[^>]+>/g, ` `).toLowerCase();
-          if (ch.title.toLowerCase().indexOf(query) !== -1 || plain.indexOf(query) !== -1) {
-            hits.push({
-              bookId: book.id,
-              bookTitle: book.title,
-              label: `Chapter · ${ch.title}`,
-              action: `openBookChapter('${book.id}', ${idx})`
-            });
-          }
-        });
-        book.exams.forEach(function(q) {
-          if (q.question.toLowerCase().indexOf(query) !== -1 || (q.explanation && q.explanation.toLowerCase().indexOf(query) !== -1)) {
-            hits.push({
-              bookId: book.id,
-              bookTitle: book.title,
-              label: `Exam Question · ${q.question.slice(0, 95)}…`,
-              action: `openBook('${book.id}', 'exam')`
-            });
-          }
-        });
-      });
-
-      container.classList.remove(`hidden`);
-      if (hits.length === 0) {
-        container.innerHTML = `<p class="section-meta">Search Results</p><p>No topics or exam questions matched "<strong>${escapeHtml(appState.shelfSearch)}</strong>". Try terms like <em>catharsis</em>, <em>iambic</em>, <em>Bentham</em>, <em>habeas</em>, or <em>cerebrum</em>.</p>`;
-        return;
-      }
-      const shown = hits.slice(0, 12);
-      container.innerHTML = `
-        <div class="q-header" style="margin-bottom: var(--space-sm);">
-          <span class="section-meta">${hits.length} matching entries across your library (showing top ${shown.length})</span>
-          <button type="button" class="btn-secondary" onclick="clearShelfSearch()">Clear Search</button>
-        </div>
-        ${shown.map(function(h) {
-          return `<div class="search-hit">
-            <div>
-              <span class="tag-stamp">${escapeHtml(h.bookTitle)}</span>
-              <p style="margin: var(--space-xs) 0 0; font-weight: 500;">${escapeHtml(h.label)}</p>
-            </div>
-            <button type="button" class="btn-primary" onclick="${h.action}">Open</button>
-          </div>`;
-        }).join(``)}
-      `;
-    }
-
-    function renderShelfView(root) {
-      const g = computeGlobalStats();
-      const homeBtn = document.getElementById(`btn-home-nav`);
-      if (homeBtn) homeBtn.classList.add(`hidden`);
-
-      const cardsHtml = BOOKS.map(function(book) {
-        const s = computeBookStats(book);
-        return `
-          <article class="book-card" data-accent="${book.accent}" tabindex="0" role="button" aria-label="Open ${escapeHtml(book.title)}" onclick="openBook('${book.id}', 'study')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBook('${book.id}','study');}">
-            <div>
-              <div class="book-top-meta">
-                <span class="book-vol">${escapeHtml(book.volume)}</span>
-                <span class="tag-stamp ${s.pct === 100 ? `green` : ``}">${s.pct}% Ready</span>
-              </div>
-              <h3 class="book-title">${escapeHtml(book.title)}</h3>
-              <p class="book-author">${escapeHtml(book.author)}</p>
-              <p class="book-summary" style="margin-top: var(--space-sm);">${escapeHtml(book.summary)}</p>
-            </div>
-            <div>
-              <div class="progress-track" style="margin-bottom: var(--space-sm);">
-                <div class="progress-fill" style="width: ${s.pct}%;"></div>
-              </div>
-              <div class="book-stats-row">
-                <div>
-                  <span class="book-stat-label">Study Units</span>
-                  <span class="book-stat-num">${s.doneCh}/${s.totalCh}</span>
-                </div>
-                <div>
-                  <span class="book-stat-label">Exam Items</span>
-                  <span class="book-stat-num">${s.answeredQ}/${s.totalQ}</span>
-                </div>
-                <div>
-                  <span class="book-stat-label">MCQ Score</span>
-                  <span class="book-stat-num">${s.correctMcq}/${s.totalMcq}</span>
-                </div>
-              </div>
-              <div class="book-actions-bar" style="margin-top: var(--space-md);">
-                <button type="button" class="btn-primary" onclick="event.stopPropagation(); openBook('${book.id}', 'study')">
-                  <i data-lucide="book-open" aria-hidden="true"></i> Study Book
-                </button>
-                <button type="button" class="btn-secondary" onclick="event.stopPropagation(); openBook('${book.id}', 'exam')">
-                  <i data-lucide="clipboard-check" aria-hidden="true"></i> Exam Bank (${s.totalQ})
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join(``);
-
-      root.innerHTML = `
-        <section class="kpi-grid" aria-label="Library Summary">
-          <div class="figure-card">
-            <p class="figure-label">College Volumes</p>
-            <p class="figure-value">${g.totalBooks} Books</p>
-            <p class="figure-delta">Criticism · Poetry · Drama · Latin · R&amp;W · Conversation</p>
-          </div>
-          <div class="figure-card">
-            <p class="figure-label">Study Guide Chapters</p>
-            <p class="figure-value">${g.studiedChapters} / ${g.totalChapters}</p>
-            <p class="figure-delta positive">Self-sufficient textbook notes</p>
-          </div>
-          <div class="figure-card">
-            <p class="figure-label">Exam &amp; Drill Items</p>
-            <p class="figure-value">${g.completedQuestions} / ${g.totalQuestions}</p>
-            <p class="figure-delta">MCQs, translations &amp; model essays</p>
-          </div>
-          <div class="figure-card">
-            <p class="figure-label">Overall Mastery</p>
-            <p class="figure-value">${g.masteryPct}%</p>
-            <p class="figure-delta positive">Saved automatically</p>
-          </div>
-        </section>
-
-        <div class="toolbar-row">
-          <div class="field-group">
-            <label class="field-label" for="shelf-search-input">Search Across All Six Books &amp; Exam Questions</label>
-            <input type="text" id="shelf-search-input" class="text-input" value="${escapeHtml(appState.shelfSearch)}" placeholder="Search any concept, poet, Latin term, or exam question (e.g., catharsis, iambic, habeas)..." oninput="setShelfSearch(this.value)">
-          </div>
-        </div>
-
-        <section id="shelf-search-results" class="search-results-panel hidden" aria-live="polite"></section>
-
-        <section aria-label="All Course Books">
-          <div class="section-head" style="margin-bottom: var(--space-lg);">
-            <h2>All Subject Books Side by Side</h2>
-            <span class="section-meta">Select a volume to enter Study Guide or Exam Simulator</span>
-          </div>
-          <div class="bookshelf-grid">
-            ${cardsHtml}
-          </div>
-        </section>
-
-        <footer class="site-footer">
-          <span>Sources: Kafrelsheikh Faculty of Arts packs (Dr. Islam Aly El-Naggar, Dr. Adel Afifi, Dr. Osama Wafa), O'Casey's <em>Juno and the Paycock</em>, Reading &amp; Writing L2–L12, and <em>Speaking Naturally</em> (Tillitt &amp; Bruder, 1985).</span>
-          <span>Note: Standalone untranscribed photo attachments without OCR text are excluded from fabricated claims; all text-extracted exams are included in full.</span>
-        </footer>
-      `;
-
-      renderShelfResults();
-    }
-
-    function renderBookView(root) {
-      const book = BOOKS.find(function(b) { return b.id === appState.activeBookId; });
-      if (!book) {
-        goHome();
-        return;
-      }
-      const homeBtn = document.getElementById(`btn-home-nav`);
-      if (homeBtn) homeBtn.classList.remove(`hidden`);
-
-      const stats = computeBookStats(book);
-      const switcherHtml = BOOKS.map(function(b) {
-        return `<button type="button" class="switch-chip ${b.id === book.id ? `active` : ``}" onclick="openBook('${b.id}', '${appState.activeTab}')">${escapeHtml(b.volume)}</button>`;
-      }).join(``);
-
-      let mainContentHtml = ``;
-      if (appState.activeTab === `study`) {
-        const chIdx = Math.min(appState.activeChapterIdx, book.chapters.length - 1);
-        const chapter = book.chapters[chIdx];
-        const isDone = appState.studiedChapters.indexOf(chapter.id) !== -1;
-
-        const navListHtml = book.chapters.map(function(ch, idx) {
-          const done = appState.studiedChapters.indexOf(ch.id) !== -1;
-          return `
-            <button type="button" class="chapter-nav-btn ${idx === chIdx ? `active` : ``}" onclick="selectChapter(${idx})">
-              <span>${escapeHtml(ch.title)}</span>
-              <span class="chapter-status-dot">${done ? `DONE` : ch.readTime}</span>
-            </button>
-          `;
-        }).join(``);
-
-        const prevBtn = chIdx > 0
-          ? `<button type="button" class="btn-secondary" onclick="selectChapter(${chIdx - 1})"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Chapter</button>`
-          : `<span></span>`;
-        const nextBtn = chIdx < book.chapters.length - 1
-          ? `<button type="button" class="btn-primary" onclick="selectChapter(${chIdx + 1})">Next Chapter <i data-lucide="arrow-right" aria-hidden="true"></i></button>`
-          : `<button type="button" class="btn-primary" onclick="switchTab('exam')">Proceed to Exam Bank <i data-lucide="clipboard-check" aria-hidden="true"></i></button>`;
-
-        mainContentHtml = `
-          <div class="workspace-split">
-            <aside class="outline-aside" aria-label="Book Chapters">
-              <p class="outline-title">${escapeHtml(book.title)} · Contents</p>
-              ${navListHtml}
-              <div style="padding-top: var(--space-md); margin-top: var(--space-xs);">
-                <button type="button" class="btn-secondary" style="width: 100%;" onclick="switchTab('exam')">
-                  <i data-lucide="clipboard-check" aria-hidden="true"></i>
-                  Go to Exam Bank (${stats.totalQ})
-                </button>
-              </div>
-            </aside>
-            <section class="study-panel">
-              <div class="chapter-header">
-                <div>
-                  <span class="tag-stamp">${escapeHtml(book.termTag)} · ${escapeHtml(chapter.readTime)}</span>
-                  <h2>${escapeHtml(chapter.title)}</h2>
-                </div>
-                <button type="button" class="${isDone ? `btn-primary` : `btn-secondary`}" onclick="toggleChapterStudied('${chapter.id}')">
-                  <i data-lucide="${isDone ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
-                  ${isDone ? `Studied` : `Mark as Studied`}
-                </button>
-              </div>
-              ${chapter.html}
-              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--hairline);">
-                ${prevBtn}
-                ${nextBtn}
-              </div>
-            </section>
-          </div>
-        `;
-      } else {
-        // EXAM BANK VIEW
-        const filteredExams = book.exams.filter(function(q) {
-          if (appState.examFilter === `all`) return true;
-          return q.type === appState.examFilter;
-        });
-
-        const examCardsHtml = filteredExams.length === 0
-          ? `<div class="exam-card"><p>No questions match this filter in ${escapeHtml(book.title)}. Select "All Questions" above.</p></div>`
-          : filteredExams.map(function(q, idx) {
-              if (q.type === `mcq`) {
-                const chosen = Object.prototype.hasOwnProperty.call(appState.mcqAnswers, q.id) ? appState.mcqAnswers[q.id] : null;
-                const letters = [`A`, `B`, `C`, `D`];
-                const optionsHtml = q.options.map(function(opt, oIdx) {
-                  let cls = `option-btn`;
-                  if (chosen !== null) {
-                    if (oIdx === q.answer) cls += ` correct`;
-                    else if (oIdx === chosen) cls += ` incorrect`;
-                  }
-                  return `
-                    <button type="button" class="${cls}" onclick="selectMcqOption('${q.id}', ${oIdx})">
-                      <span class="opt-letter">${letters[oIdx] || oIdx + 1}</span>
-                      <span>${escapeHtml(opt)}</span>
-                    </button>
-                  `;
-                }).join(``);
-
-                let feedbackHtml = ``;
-                if (chosen !== null) {
-                  const isRight = chosen === q.answer;
-                  feedbackHtml = `
-                    <div class="feedback-box ${isRight ? `` : `wrong`}">
-                      <strong>${isRight ? `Correct.` : `Not quite — Correct answer is ${letters[q.answer]}.`}</strong>
-                      ${escapeHtml(q.explanation)}
-                    </div>
-                  `;
-                }
-
-                return `
-                  <article class="exam-card">
-                    <div class="q-header">
-                      <span class="q-source-note">Question ${idx + 1} · ${escapeHtml(q.source)}</span>
-                      <span class="tag-stamp ${chosen === q.answer ? `green` : ``}">Multiple Choice</span>
-                    </div>
-                    <p class="q-stem">${escapeHtml(q.question)}</p>
-                    <div class="options-list">${optionsHtml}</div>
-                    ${feedbackHtml}
-                  </article>
-                `;
-              } else if (q.type === `written`) {
-                const isOpen = appState.revealedModel.indexOf(q.id) !== -1;
-                return `
-                  <article class="exam-card">
-                    <div class="q-header">
-                      <span class="q-source-note">Question ${idx + 1} · ${escapeHtml(q.source)}</span>
-                      <span class="tag-stamp">Written / Essay Exam</span>
-                    </div>
-                    <p class="q-stem">${escapeHtml(q.question)}</p>
-                    <div>
-                      <button type="button" class="${isOpen ? `btn-secondary` : `btn-primary`}" onclick="toggleModelAnswer('${q.id}')">
-                        <i data-lucide="${isOpen ? `eye-off` : `eye`}" aria-hidden="true"></i>
-                        ${isOpen ? `Hide Model Answer` : `Reveal Full Model Answer`}
-                      </button>
-                    </div>
-                    ${isOpen ? `<div class="model-answer-box"><p class="callout-title" style="margin-bottom: var(--space-xs);">Exam-Ready Model Answer</p>${q.modelAnswer}</div>` : ``}
-                  </article>
-                `;
-              } else {
-                // CLOZE
-                const savedArr = Array.isArray(appState.clozeAnswers[q.id]) ? appState.clozeAnswers[q.id] : [];
-                const checked = appState.revealedModel.indexOf(q.id) !== -1;
-                const blanksHtml = q.blanks.map(function(b, bIdx) {
-                  const val = savedArr[bIdx] || ``;
-                  const match = val.trim().toLowerCase() === b.answer.trim().toLowerCase();
-                  return `
-                    <div style="padding: var(--space-sm) 0; border-bottom: var(--hairline);">
-                      <label class="field-label" for="cloze-${q.id}-${bIdx}" style="display:block; text-transform:none; letter-spacing:0; font-size:0.9375rem; color: var(--on-surface); margin-bottom: var(--space-xs);">${escapeHtml(b.prompt)}</label>
-                      <div class="cloze-row">
-                        <input type="text" id="cloze-${q.id}-${bIdx}" class="text-input" style="flex:1 1 240px;" value="${escapeHtml(val)}" placeholder="Type exact phrase..." oninput="updateClozeInput('${q.id}', ${bIdx}, this.value)">
-                        ${checked ? `<span class="tag-stamp ${match ? `green` : ``}">${match ? `Exact Match` : `Answer: ${escapeHtml(b.answer)}`}</span>` : ``}
-                      </div>
-                    </div>
-                  `;
-                }).join(``);
-
-                return `
-                  <article class="exam-card">
-                    <div class="q-header">
-                      <span class="q-source-note">Drill ${idx + 1} · ${escapeHtml(q.source)}</span>
-                      <span class="tag-stamp">Fill-in-the-Blanks</span>
-                    </div>
-                    <p class="q-stem">${escapeHtml(q.question)}</p>
-                    <div>${blanksHtml}</div>
-                    <div>
-                      <button type="button" class="btn-primary" onclick="checkClozeQuestion('${q.id}')">
-                        <i data-lucide="check" aria-hidden="true"></i>
-                        Check Blanks &amp; Show Key
-                      </button>
-                    </div>
-                  </article>
-                `;
-              }
-            }).join(``);
-
-        mainContentHtml = `
-          <div class="exam-panel">
-            <div class="toolbar-row">
-              <div class="field-group" style="max-width: 280px;">
-                <label class="field-label" for="exam-filter-select">Filter Question Format</label>
-                <select id="exam-filter-select" class="select-input" onchange="setExamFilter(this.value)">
-                  <option value="all" ${appState.examFilter === `all` ? `selected` : ``}>All Questions (${book.exams.length})</option>
-                  <option value="mcq" ${appState.examFilter === `mcq` ? `selected` : ``}>Multiple Choice</option>
-                  <option value="written" ${appState.examFilter === `written` ? `selected` : ``}>Written / Essay / Translation</option>
-                  <option value="cloze" ${appState.examFilter === `cloze` ? `selected` : ``}>Fill-in-the-Blanks</option>
-                </select>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
-                <span class="section-meta">MCQ Score: ${stats.correctMcq}/${stats.totalMcq} · Practiced: ${stats.answeredQ}/${stats.totalQ}</span>
-                <button type="button" class="btn-danger-outline" onclick="resetSubjectExam('${book.id}', this)">
-                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-                  Reset Subject Exam
-                </button>
-              </div>
-            </div>
-            <div class="notice-banner">
-              <strong>Source Coverage Note:</strong> Every transcribed exam question, model exam, and exercise from your uploaded course PDFs for <em>${escapeHtml(book.title)}</em> is built in below. Standalone image-only files without embedded text were not OCR-transcribed by the notebook uploader and are not fabricated.
-            </div>
-            ${examCardsHtml}
-          </div>
-        `;
-      }
-
-      root.innerHTML = `
-        <nav class="workspace-nav" aria-label="Course Book Navigation">
-          <button type="button" class="btn-secondary" onclick="goHome()">
-            <i data-lucide="arrow-left" aria-hidden="true"></i>
-            Back to All Books
-          </button>
-          <div class="book-switcher" role="group" aria-label="Switch Subject Book">
-            ${switcherHtml}
-          </div>
-        </nav>
-
-        <section class="mode-bar">
-          <div>
-            <span class="book-vol">${escapeHtml(book.volume)} · ${escapeHtml(book.author)}</span>
-            <h2 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--headline-size); margin: var(--space-xs) 0 0;">${escapeHtml(book.title)}</h2>
-          </div>
-          <div class="mode-tabs" role="tablist" aria-label="Subject Workspace Mode">
-            <button type="button" role="tab" aria-selected="${appState.activeTab === `study`}" class="mode-tab ${appState.activeTab === `study` ? `active` : ``}" onclick="switchTab('study')">
-              <i data-lucide="book-open" aria-hidden="true"></i>
-              Study Guide (${stats.doneCh}/${stats.totalCh})
-            </button>
-            <button type="button" role="tab" aria-selected="${appState.activeTab === `exam`}" class="mode-tab ${appState.activeTab === `exam` ? `active` : ``}" onclick="switchTab('exam')">
-              <i data-lucide="clipboard-check" aria-hidden="true"></i>
-              Exam Bank (${stats.answeredQ}/${stats.totalQ})
-            </button>
-          </div>
-        </section>
-
-        ${mainContentHtml}
-      `;
-
-      // Populate dynamic Latin glossary table if currently rendered
-      if (document.getElementById(`latin-legal-tbody`)) {
-        filterLatinGlossary(``);
-      }
-    }
-
-    function renderApp() {
-      const root = document.getElementById(`app-root`);
-      if (!root) return;
-      if (appState.view === `book`) {
-        renderBookView(root);
-      } else {
-        renderShelfView(root);
-      }
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-    }
-
-    // =========================================================================
-    // INITIALIZATION & SHIM STATE RESTORATION
-    // =========================================================================
-    async function initApp() {
-      let saved = null;
-      try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          saved = JSON.parse(localRaw);
-        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          saved = await window.notebookAppApi.getAppState();
-        }
-      } catch (e) {}
-
-      if (saved && typeof saved === `object`) {
-        if (Array.isArray(saved.studiedChapters)) appState.studiedChapters = saved.studiedChapters;
-        if (saved.mcqAnswers && typeof saved.mcqAnswers === `object`) appState.mcqAnswers = saved.mcqAnswers;
-        if (Array.isArray(saved.revealedModel)) appState.revealedModel = saved.revealedModel;
-        if (saved.clozeAnswers && typeof saved.clozeAnswers === `object`) appState.clozeAnswers = saved.clozeAnswers;
-      }
-
-      renderApp();
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
-    }
-
-    if (document.readyState === `loading`) {
-      document.addEventListener(`DOMContentLoaded`, initApp);
-    } else {
-      initApp();
-    }
-  </script>
+    if (!reduced) requestAnimationFrame(draw);
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { size(); if (reduced) draw(0); }, 150);
+  });
+  size();
+  requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
