@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drama plays</title>
-<meta name="claude:search" content="The Drama page of a college finals site. Two large animated icon tiles, Juno and the Paycock and Macbeth, each opening a full study companion for that play. Dark night-library look with warm lamp light and floating dust. Also called a play picker or drama menu.">
+<meta name="claude:search" content="The Drama page of a college finals site. Three large animated icon tiles: Juno and the Paycock and Macbeth, each opening a full study companion for that play, plus a videos and summaries page. Dark night-library look with warm lamp light and floating dust. Also called a play picker or drama menu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,700&display=swap">
 <style>
 /* Layout: same night library as the main page. Two big squircle icons side by side,
@@ -133,6 +133,8 @@ h1 em{font-style:italic;color:var(--lamp)}
 .blurb{display:block;max-width:26ch;color:var(--muted);font-size:.86rem;line-height:1.4}
 .t-juno{font-family:var(--f-juno);font-style:italic;font-weight:700}
 .t-macbeth{font-family:var(--f-macbeth);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.t-res{font-family:var(--f-display);font-style:italic;font-weight:400}
+.tile .t-res{font-size:1.85rem}
 .tile .t-juno{font-size:1.6rem}
 .tile .t-macbeth{font-size:1.45rem}
 
@@ -209,7 +211,7 @@ h1 em{font-style:italic;color:var(--lamp)}
     </a>
     <p class="eyebrow">Drama</p>
     <h1 aria-label="Pick a play."><span class="w" style="--k:0"><span>Pick</span></span> <span class="w" style="--k:1"><span>a</span></span> <span class="w" style="--k:2"><span><em>play.</em></span></span></h1>
-    <p class="sub">Two plays. Open one to start studying.*Thanks to Alaa Ataa for the content*.</p>
+    <p class="sub">Two plays and a page of videos and summaries. Open one to start studying.</p>
   </header>
 
   <section class="row" id="row" aria-label="Plays">
@@ -246,6 +248,18 @@ h1 em{font-style:italic;color:var(--lamp)}
       <span class="blurb">William Shakespeare. A gothic theatre study companion.</span>
     </a>
 
+<a class="tile" href="drama-resources.html" aria-label="Videos and summaries" data-live data-title="Videos and Summaries" data-blurb="Video lessons and quick summaries for the drama exam." data-cls="t-res" style="--c1:#0f4c5c;--c2:#2a9d8f;--n:2">      <span class="float"><span class="icon">
+        <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+          <circle pathLength="1" cx="60" cy="46" r="28"/>
+          <path pathLength="1" d="M52 34 L74 46 L52 58 Z"/>
+          <line pathLength="1" x1="26" y1="92" x2="94" y2="92"/>
+          <line pathLength="1" x1="26" y1="104" x2="72" y2="104"/>
+        </svg>
+      </span></span>
+      <span class="label t-res">Videos and Summaries</span>
+      <span class="blurb">Video lessons and quick summaries for the drama exam.</span>
+    </a>
+
   </section>
 
   <p class="credit"><span>Good luck on your finals.</span><span lang="ar" dir="rtl">بالتوفيق</span></p>
@@ -267,7 +281,8 @@ h1 em{font-style:italic;color:var(--lamp)}
 <script>
 (function () {
   // An icon with the data-live attribute plays the opening animation and then
-  // goes to its page (juno.html, macbeth.html).
+  // goes to its page (juno.html, macbeth.html). The videos and summaries icon
+  // goes live the same way: build drama-resources.html, then add data-live to it.
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var row = document.getElementById('row');
