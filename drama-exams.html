@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drama Exams – Kafrelsheikh University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a08; --bg2:#17110c; --card:#1d1610; --card2:#251c14;
+  --line:#3a2c1e; --text:#f1e6d3; --muted:#a8957b;
+  --lamp:#f0b34a; --lamp-soft:rgba(240,179,74,.16);
+  --ok:#7fc98f; --ok-bg:rgba(127,201,143,.12);
+  --bad:#e07a6a; --bad-bg:rgba(224,122,106,.12);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"Cairo","Segoe UI",system-ui,sans-serif;color:var(--text);min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(240,179,74,.22), transparent 62%),
+    radial-gradient(600px 400px at 100% 100%, rgba(240,179,74,.06), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+  background-attachment:fixed;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(29,22,16,.6);margin-bottom:22px;transition:.2s}
+.back:hover{color:var(--lamp);border-color:var(--lamp)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lamp);text-align:center;direction:ltr}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1.05;text-align:center;margin:8px 0 6px;direction:ltr}
+h1 em{color:var(--lamp);font-style:italic}
+.sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.tab{background:var(--card);border:1.5px solid var(--line);border-radius:18px;color:var(--text);padding:14px 10px;cursor:pointer;font:700 15px "Cairo",sans-serif;transition:.2s;text-align:center}
+.tab small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px;direction:ltr}
+.tab.on{border-color:var(--lamp);background:var(--lamp-soft);box-shadow:0 0 28px rgba(240,179,74,.15)}
+.tab:hover{border-color:var(--lamp)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px;gap:8px}
+.pill{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 12px;color:var(--lamp);font-weight:600;direction:ltr;white-space:nowrap}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-bottom:24px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a2b,var(--lamp));border-radius:99px;box-shadow:0 0 14px rgba(240,179,74,.6);transition:width .4s ease;float:right}
+.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp);text-align:center;direction:ltr;margin-bottom:8px}
+.q{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,5.4vw,28px);font-weight:700;line-height:1.38;text-align:center;direction:ltr;margin-bottom:22px;white-space:pre-line}
+.q.long{font-size:clamp(19px,4.8vw,23px);text-align:left;font-weight:500}
+.q i{color:var(--lamp)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;direction:ltr;text-align:left;width:100%;background:var(--bg2);border:1.5px solid var(--line);color:var(--text);border-radius:var(--r);padding:15px 16px;font:600 16px/1.4 "Cairo",sans-serif;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--lamp);transform:translateY(-1px)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;transition:.18s}
+.opt.sel{border-color:var(--lamp);background:var(--lamp-soft);box-shadow:0 0 0 3px rgba(240,179,74,.1),0 0 24px rgba(240,179,74,.12)}
+.opt.sel .dot{border-color:var(--lamp)}
+.opt.sel .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lamp)}
+.opt .ltr{flex:none;font-weight:700;color:var(--lamp);width:18px}
+textarea{width:100%;min-height:190px;resize:vertical;direction:ltr;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:var(--r);color:var(--text);padding:14px;font:500 16px/1.6 "Cairo",sans-serif}
+textarea:focus{outline:none;border-color:var(--lamp);box-shadow:0 0 0 3px rgba(240,179,74,.12)}
+.note{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+.pick{display:grid;gap:10px;margin-bottom:14px}
+.nav{display:flex;gap:12px;margin-top:24px}
+.btn{flex:1;border:0;border-radius:16px;padding:14px;font:700 16px "Cairo",sans-serif;cursor:pointer;transition:.18s}
+.btn.primary{background:linear-gradient(180deg,#f6c56a,#d99a2f);color:#2a1a05;box-shadow:0 8px 22px rgba(240,179,74,.25)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--bg2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed;filter:none}
+.hidden{display:none!important}
+.score{text-align:center;padding:8px 0 4px}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:conic-gradient(var(--lamp) calc(var(--p)*1%), var(--bg) 0);box-shadow:0 0 40px rgba(240,179,74,.2)}
+.ring div{width:140px;height:140px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;direction:ltr;text-align:center;line-height:1}
+.ring small{display:block;font:600 14px "Cairo";color:var(--muted);margin-top:6px}
+.verdict{font-size:20px;font-weight:700;margin:6px 0 4px}
+.detail{color:var(--muted);font-size:15px}
+.review{margin-top:22px;display:grid;gap:12px}
+.rv{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg2);direction:ltr;text-align:left}
+.rv.ok{border-color:rgba(127,201,143,.5);background:var(--ok-bg)}
+.rv.no{border-color:rgba(224,122,106,.5);background:var(--bad-bg)}
+.rv h4{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.35;margin-bottom:8px}
+.rv p{font-size:14px;line-height:1.55;white-space:pre-line}
+.rv .y{color:var(--ok)} .rv .n{color:var(--bad)}
+.rv .w{color:var(--muted)}
+.foot{text-align:center;color:var(--muted);margin-top:26px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+<div class="wrap">
+  <a class="back" href="drama.html">→ Back to plays · رجوع</a>
+  <div class="eyebrow">Drama 1 · Final exams</div>
+  <h1>Past <em>papers.</em></h1>
+  <p class="sub">Juno and the Paycock &amp; Macbeth — امتحانات جامعة كفر الشيخ، كلية الآداب، الفرقة الثانية</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section class="card" id="quiz">
+    <div class="meta"><span class="pill" id="count"></span><span id="progTxt"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="sec" id="secName"></div>
+    <div class="q" id="qText"></div>
+    <div id="body"></div>
+    <div class="nav">
+      <button class="btn primary" id="next">التالي ⬅</button>
+      <button class="btn ghost" id="prev">➡ السابق</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="score">
+      <div class="ring" id="ring"><div id="scoreBox"></div></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="nav"><button class="btn primary" id="retry">إعادة الامتحان ↻</button><button class="btn ghost" id="toggleReview">مراجعة الإجابات</button></div>
+    <div class="review hidden" id="review"></div>
+  </section>
+
+  <p class="foot">Good luck on your finals. بالتوفيق — التقدم محفوظ تلقائيًا 💾</p>
+</div>
+
+<script>
+const EXAMS = [
+{
+  id:"2025", title:"امتحان 2025–2026", sub:"First term · 2025–2026",
+  items:[
+    {type:"w", sec:"I · Comment on the following lines",
+     q:"It’s a terrible thing to be tied to a woman that’s always grousin’. I don’t know how you stick it — it ud put years on me. It’s a good job she has to be so ofen away, for (with a shrug) when the cat’s away, the mice can play!", long:true},
+    {type:"w", sec:"II · Answer ONE only of the following questions",
+     choose:[
+      "Discuss how Juno and the Paycock highlights the strength and superiority of women through the character of Juno, particularly in contrast to the weaknesses of the male characters.",
+      "Discuss how William Shakespeare’s Macbeth can be viewed as a tragedy driven by unchecked ambition."]},
+    {type:"mcq", q:"Juno and the Paycock is set during the:", options:["Easter Rising","Great Famine","World War I","Irish Civil War"], answer:3},
+    {type:"mcq", q:"The Boyle family’s financial troubles worsen mainly because:", options:["Juno quits her job","Johnny loses his pension","The legacy turns out to be worthless","Mary refuses to marry"], answer:2},
+    {type:"mcq", q:"The play ends with Boyle:", options:["Choosing to work","Reconciling with Juno","Drunk and ranting about “the state o’ chassis”","Joining the Free Staters"], answer:2},
+    {type:"mcq", q:"Captain Boyle is best described as:", options:["A brave war hero","A strict father","A boastful, irresponsible drunkard","A wealthy businessman"], answer:2},
+    {type:"mcq", q:"Juno’s defining quality is her:", options:["Naivety","Submission","Strength and practicality","Indifference"], answer:2},
+    {type:"mcq", q:"Mary Boyle becomes devastated because:", options:["She loses her job permanently","Jerry refuses to speak to her","Bentham abandons her after impregnating her","Her mother supports Bentham"], answer:2},
+    {type:"mcq", q:"O’Casey presents women as:", options:["Emotionally unstable","Dependent on men","Stronger and more responsible than men","Silent sufferers"], answer:2},
+    {type:"mcq", q:"Juno proves her superiority over Boyle mainly through:", options:["Her political influence","Her religious devotion","Her ability to manage the family and face crises","Her financial inheritance"], answer:2},
+    {type:"mcq", q:"The clash between Juno and her children reflects:", options:["Religious conflict","Class struggle","Idealism versus practicality","Nationalist versus Unionist issues"], answer:2},
+    {type:"mcq", q:"Johnny and Mary justify their actions through the phrase:", options:["“Follow the leader.”","“Hope is everything.”","“A principle’s a principle.”","“Family first.”"], answer:2},
+    {type:"mcq", q:"Macbeth becomes Thane of Cawdor because:", options:["He asks Duncan for the title","Malcolm nominates him","The previous thane is executed for treason","The witches force Duncan to choose him"], answer:2},
+    {type:"mcq", q:"Macbeth kills Duncan mainly because:", options:["Duncan threatened him","Banquo advises him to…","His ambition is ignited by the witches and Lady Macbeth","He fears Malcolm"], answer:2},
+    {type:"mcq", q:"Macbeth at the start of the play is described as:", options:["A deceitful traitor","A weak soldier","A brave and loyal warrior","An indecisive coward"], answer:2},
+    {type:"mcq", q:"Lady Macbeth is the one who:", options:["Prevents Macbeth from killing Duncan","Tries to save Duncan","Manipulates Macbeth and questions his manhood","Refuses to help with the murder"], answer:2},
+    {type:"mcq", q:"The major difference between Macbeth and Lady Macbeth is:", options:["Macbeth is imaginative; she is practical","Macbeth is rational while she is emotional","Macbeth is braver than she is","Macbeth is innocent; she is guilty"], answer:0}
+  ]
+},
+{
+  id:"2023", title:"امتحان 2023–2024", sub:"First term · 2023–2024",
+  items:[
+    {type:"w", sec:"I · Attempt ONE question only of the following",
+     choose:[
+      "Comment on the following lines:\n“What’s the use of belongin’ to a Trades Union if you won’t stand up for your principles? Why did they sack her? It was a clear case of victimization. We couldn’t let her walk the streets, could we?”",
+      "Both Juno and the Paycock and Macbeth are based on the contrast between male and female. Discuss."]},
+    {type:"mcq", q:"Why was Jerry Devine looking for Boyle?", options:["He wanted to ask for Mary’s hand in marriage","He had news about a legacy left to Boyle","He wanted to go drinking with him","He had news from Father Farrell about a job"], answer:3},
+    {type:"mcq", q:"To what animal does Juno compare Boyle?", options:["A mouse","A mule","A rat","A peacock"], answer:3},
+    {type:"mcq", q:"Where did Juno hide while Boyle and Joxer talked about her?", options:["Under the bed","In the closet","On the roof","Behind a curtain"], answer:3},
+    {type:"mcq", q:"What was Boyle’s excuse for not working?", options:["He had a pain in his arms","He had been shot in the hip during the Easter Rising","He had no excuse – he wanted to work","He had a pain in his legs"], answer:3},
+    {type:"mcq", q:"Why was Boyle nicknamed ‘Captain’?", options:["He served as a captain in the army","He once rode a coal ship from Dublin to Liverpool","He once was the captain of a ship off the coast of Ireland","People believed his invented stories of seafaring life"], answer:3},
+    {type:"mcq", q:"In Act 1 scene 1 of Macbeth, the Third Witch says, “All hail, Macbeth, that shalt be King hereafter!” This is an example of:", options:["Imagery","Personification","Foreshadowing","Aside"], answer:2},
+    {type:"mcq", q:"Who flees Scotland to join Malcolm in England?", options:["Ross","Lennox","Macduff","Banquo"], answer:2},
+    {type:"mcq", q:"What title is Macbeth given after his victory described in Act 1?", options:["Thane of Ross","Prince of Cumberland","Thane of Cawdor","King of Scotland"], answer:2},
+    {type:"mcq", q:"Who is the king when the play starts?", options:["Malcolm","Cawdor","Duncan","Macduff"], answer:2},
+    {type:"mcq", q:"How does Macbeth die?", options:["He is attacked by a group of Macduff’s soldiers","He “accidentally” falls on his own sword","Macduff beheads him (after killing him)","One of his own soldiers mistakenly kills him"], answer:2},
+    {type:"mcq", q:"Juno and the Paycock was …….. Play.", options:["Tragedy","Comedy","Feminist","All of these"], answer:3},
+    {type:"mcq", q:"“There isn’t a GOD, there isn’t a GOD; if there is HE wouldn’t let these things happen” — this dialogue is uttered by …….", options:["Jack Boyle","Juno","Johnny Boyle","Mary Boyle"], answer:3},
+    {type:"mcq", q:"The witches prophesized that those who will reign as the king of Scotland would be Banquo’s …", options:["contemporaries","predecessors","fathers","successors"], answer:3},
+    {type:"mcq", q:"“A principle’s a principle” — this dialogue is repeated by the characters:", options:["Mary and Juno","Joxer and Jack","Johnny and Jack","Mary and Johnny"], answer:3},
+    {type:"mcq", q:"According to Lady Macbeth, for the fulfillment of the prophecies of the witches the murder of King Duncan is:", options:["absolutely unnecessary","barely needed","barely needed","absolutely necessary"], answer:3}
+  ]
+}];
+
+const STORE_KEY = "kfs_drama_exams_v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L = "ABCD";
+
+let state = loadState();
+let E, cur, picks, texts, choices, finished;
+
+function defaultExamState(exam){
+  return {
+    cur: 0,
+    picks: new Array(exam.items.length).fill(null),
+    texts: new Array(exam.items.length).fill(""),
+    choices: new Array(exam.items.length).fill(0),
+    finished: false
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === "object" && parsed.exams) return parsed;
+    }
+  }catch(e){}
+  return { activeExam: EXAMS[0].id, exams: {} };
+}
+
+function saveState(){
+  if(!E) return;
+  state.activeExam = E.id;
+  state.exams[E.id] = { cur, picks, texts, choices, finished };
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+
+function start(i, reset = false){
+  E = EXAMS[i];
+  const saved = !reset && state.exams[E.id];
+  if(saved && Array.isArray(saved.picks) && saved.picks.length === E.items.length){
+    cur = Math.min(Math.max(0, saved.cur || 0), E.items.length - 1);
+    picks = saved.picks.slice();
+    texts = Array.isArray(saved.texts) && saved.texts.length === E.items.length ? saved.texts.slice() : new Array(E.items.length).fill("");
+    choices = Array.isArray(saved.choices) && saved.choices.length === E.items.length ? saved.choices.slice() : new Array(E.items.length).fill(0);
+    finished = !!saved.finished;
+  } else {
+    const def = defaultExamState(E);
+    cur = def.cur; picks = def.picks; texts = def.texts; choices = def.choices; finished = def.finished;
+  }
+  saveState();
+  [...document.querySelectorAll(".tab")].forEach((t,k)=>t.classList.toggle("on",k===i));
+  $("review").classList.add("hidden");
+  if(finished){
+    showResult(false);
+  } else {
+    $("result").classList.add("hidden");
+    $("quiz").classList.remove("hidden");
+    render();
+  }
+}
+
+EXAMS.forEach((e,i)=>{
+  const b=document.createElement("button"); b.className="tab";
+  b.innerHTML=esc(e.title)+"<small>"+esc(e.sub)+"</small>";
+  b.onclick=()=>start(i, false); $("tabs").appendChild(b);
+});
+
+function isDone(k){ const it=E.items[k]; return it.type==="w" ? true : picks[k]!==null; }
+function updateProgressUI(){
+  const n = E.items.length;
+  const answered = E.items.filter((x,k)=> x.type==="w" ? (texts[k].trim()!=="") : picks[k]!==null).length;
+  const pct = Math.round(answered/n*100);
+  $("prog").style.width = pct+"%";
+  $("progTxt").textContent = "التقدم: "+pct+"%";
+}
+
+function render(){
+  const it = E.items[cur], n = E.items.length;
+  $("count").textContent = (cur+1)+" / "+n;
+  updateProgressUI();
+  $("secName").textContent = it.type==="mcq" ? (cur===E.items.findIndex(x=>x.type==="mcq") ? "Choose the correct answer" : "") : it.sec;
+  const body = $("body"); body.innerHTML = "";
+  const q = $("qText");
+  q.classList.toggle("long", !!it.long || it.type==="w");
+
+  if(it.type==="mcq"){
+    q.textContent = it.q;
+    const w=document.createElement("div"); w.className="opts";
+    it.options.forEach((t,i)=>{
+      const b=document.createElement("button");
+      b.className="opt"+(picks[cur]===i?" sel":"");
+      b.innerHTML='<span class="dot"></span><span class="ltr">'+L[i]+'</span><span>'+esc(t)+'</span>';
+      b.onclick=()=>{picks[cur]=i;saveState();render();};
+      w.appendChild(b);
+    });
+    body.appendChild(w);
+  } else {
+    if(it.choose){
+      q.textContent = "";
+      const pk=document.createElement("div"); pk.className="pick";
+      it.choose.forEach((t,i)=>{
+        const b=document.createElement("button");
+        b.className="opt"+(choices[cur]===i?" sel":"");
+        b.style.fontWeight="500";
+        b.innerHTML='<span class="dot"></span><span class="ltr">'+(i+1)+'</span><span style="white-space:pre-line">'+esc(t)+'</span>';
+        b.onclick=()=>{choices[cur]=i;saveState();render();};
+        pk.appendChild(b);
+      });
+      body.appendChild(pk);
+    } else q.textContent = it.q;
+    const ta=document.createElement("textarea");
+    ta.placeholder="اكتب إجابتك هنا… (Write your answer)";
+    ta.value=texts[cur];
+    ta.oninput=()=>{texts[cur]=ta.value;saveState();updateProgressUI();};
+    ta.onblur=()=>{saveState();updateProgressUI();};
+    body.appendChild(ta);
+    const nt=document.createElement("div"); nt.className="note";
+    nt.textContent="سؤال مقال — مش بيتصحح أوتوماتيك، وإجابتك بتتحفظ تلقائيًا.";
+    body.appendChild(nt);
+  }
+  $("prev").disabled = cur===0;
+  $("next").disabled = !isDone(cur);
+  $("next").textContent = cur===n-1 ? "إنهاء ✓" : "التالي ⬅";
+}
+
+$("next").onclick=()=>{
+  if(cur===E.items.length-1){ finish(); }
+  else { cur++; saveState(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+};
+$("prev").onclick=()=>{ if(cur>0){ cur--; saveState(); render(); } };
+
+function finish(){
+  finished = true;
+  saveState();
+  showResult(true);
+}
+
+function showResult(scrollTop){
+  const mcqs = E.items.map((it,k)=>({it,k})).filter(x=>x.it.type==="mcq");
+  let score=0; mcqs.forEach(({it,k})=>{ if(picks[k]===it.answer) score++; });
+  const total=mcqs.length, pct=Math.round(score/total*100);
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("scoreBox").innerHTML='<div>'+score+'<small>من '+total+'</small></div>';
+  $("ring").style.setProperty("--p",pct);
+  $("verdict").textContent = pct>=90?"ممتاز! 🔥":pct>=70?"جيد جدًا 👏":pct>=50?"كويس، راجع الغلط وهتبقى أحسن":"محتاج مراجعة تانية 📖";
+  $("detail").textContent = "النسبة: "+pct+"%  (أسئلة الاختيار من متعدد فقط)";
+  let n=0;
+  $("review").innerHTML = E.items.map((it,k)=>{
+    if(it.type==="w"){
+      const prompt = it.choose ? it.choose[choices[k]] : it.q;
+      return '<div class="rv"><h4>'+esc(it.sec)+'</h4><p>'+esc(prompt)+'</p><p class="w">'+(texts[k].trim()?('Your answer:\n'+esc(texts[k])):'(لم تجب على هذا السؤال)')+'</p></div>';
+    }
+    n++; const ok=picks[k]===it.answer;
+    return '<div class="rv '+(ok?'ok':'no')+'"><h4>'+n+'. '+esc(it.q)+'</h4>'+
+      '<p class="'+(ok?'y':'n')+'">Your answer: '+esc(it.options[picks[k]] ?? '(لم تختر إجابة)')+(ok?' ✓':' ✗')+'</p>'+
+      (ok?'':'<p class="y">Correct: '+esc(it.options[it.answer])+'</p>')+'</div>';
+  }).join("");
+  if(scrollTop) window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("toggleReview").onclick=()=>$("review").classList.toggle("hidden");
+$("retry").onclick=()=>start(EXAMS.indexOf(E), true);
+
+const initialIdx = Math.max(0, EXAMS.findIndex(e => e.id === state.activeExam));
+start(initialIdx, false);
+
+/* floating dust */
+(function(){
+  const c=$("dust"),x=c.getContext("2d");let W,H,P=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  size();addEventListener("resize",size);
+  for(let i=0;i<45;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.15+.03,d:Math.random()*6});
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  (function loop(t){
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y-=p.s/300;if(p.y<0)p.y=1;
+      const px=(p.x+Math.sin(t/3000+p.d)*.02)*W,py=p.y*H;
+      x.beginPath();x.arc(px,py,p.r,0,6.3);x.fillStyle="rgba(240,179,74,"+(.12+.18*Math.abs(Math.sin(t/2000+p.d)))+")";x.fill();});
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
+</html>
