@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Literary Criticism Study Guide</title>
+<meta name="claude:search" content="Arabic study guide for a classical literary criticism course: Plato, Aristotle, plot, catharsis and the tragic hero. Each lecture can include an audio player that remembers listening progress.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f2f3f0;
+  --card: #fff;
+  --ink: #1e1b19;
+  --soft: #625b56;
+  --line: #dcdbd5;
+  --clay: #a8431f;
+  --glaze: #1e1b19;
+  --onglaze: #f6ece4;
+  --hot: #e8774a;
+  --note: #f6e6dc;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --bg: #151312;
+    --card: #201d1b;
+    --ink: #efe9e4;
+    --soft: #b3a9a1;
+    --line: #3a3430;
+    --clay: #ee8a60;
+    --glaze: #0c0b0a;
+    --note: #35241c;
+  }
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #151312;
+  --card: #201d1b;
+  --ink: #efe9e4;
+  --soft: #b3a9a1;
+  --line: #3a3430;
+  --clay: #ee8a60;
+  --glaze: #0c0b0a;
+  --note: #35241c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top,0px) + 64px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.85 "IBM Plex Sans Arabic",sans-serif;
+}
+
+main {
+  max-width: 740px;
+  margin: auto;
+  padding: 16px 16px 48px;
+}
+
+h1,h2 {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  line-height: 1.2;
+  margin: 0;
+}
+
+header {
+  background: var(--glaze);
+  color: var(--onglaze);
+  border-radius: 4px 4px 0 0;
+  padding: 32px 22px 24px;
+}
+
+h1 {
+  font-size: clamp(2.2rem,8vw,3.3rem);
+}
+
+header div {
+  color: #cdbfb4;
+  margin-top: 8px;
+}
+
+.key {
+  height: 20px;
+  background: var(--glaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M0 17H17V3H3V13H12V8H8M17 17H20' fill='none' stroke='%23e8774a' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+}
+
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top,0px);
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  background: var(--bg);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  white-space: nowrap;
+  color: var(--ink);
+  padding: 4px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+nav a:hover {
+  background: var(--note);
+  color: var(--clay);
+}
+
+section {
+  margin-top: 40px;
+}
+
+h2 {
+  font-size: 1.9rem;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 3px solid var(--clay);
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 8px 0;
+  padding: 0 16px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  color: var(--clay);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+details[open]>summary::after {
+  content: "−";
+}
+
+details[open] {
+  padding-bottom: 14px;
+}
+
+ul,ol {
+  padding-inline-start: 22px;
+  margin: 8px 0;
+}
+
+li::marker {
+  color: var(--clay);
+}
+
+button,select {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 2px;
+}
+
+.tr {
+  display: block;
+  margin-left: auto;
+  font-size: .82rem;
+  color: var(--clay);
+}
+
+.ar {
+  background: var(--note);
+  border-radius: 6px;
+  padding: 4px 14px;
+  margin-top: 10px;
+  text-align: right;
+}
+
+.en {
+  border-left: 3px solid var(--clay);
+  padding-left: 10px;
+  font-size: .93rem;
+  color: var(--soft);
+}
+
+.note {
+  background: var(--note);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.rec:empty {
+  display: none;
+}
+
+.pl {
+  background: var(--glaze);
+  color: var(--onglaze);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 14px;
+  direction: ltr;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(to right,var(--hot) var(--p,0%),#4b4340 var(--p,0%));
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--hot);
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--hot);
+}
+
+.t {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  color: #cdbfb4;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.pl button,.pl select {
+  border-color: #554b46;
+}
+
+.pl option {
+  color: #000;
+}
+
+.row .play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--hot);
+  border: 0;
+  color: #1e1b19;
+  font-size: 1.3rem;
+  padding: 0;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style></head>
+<body>
+<main>
+<header>
+<h1>Classical Literary Criticism</h1>
+<div>Dr Islam Aly El-Naggar’s lectures (2026–2027). Tap a title to open it, use the translate button for Arabic, and listen to lecture recordings where available.</div>
+</header>
+<div class="key">
+</div>
+<nav>
+<a href="#l1">Introduction</a>
+<a href="#l2">Classicism</a>
+<a href="#l3">Aristotle</a>
+<a href="#l4">Plot</a>
+<a href="#l5">Tragic hero</a>
+</nav>
+
+<section id="l1">
+<h2>1. Introduction to literary criticism</h2>
+<details open>
+<summary>What is literary criticism?</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p>Literary criticism is the reasoned study, analysis, interpretation, and evaluation of literary works, supported by evidence. It is not just fault-finding or plot summary.</p>
+<p>Extra: theory is the general lens or principles; criticism applies them to a particular text.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>دراسة وتحليل وتفسير وتقييم الأعمال الأدبية برأي مدعوم بالدليل. مش مجرد تصيّد أخطاء ولا تلخيص للقصة.</p>
+<p class="en">Literary criticism is the reasoned study, analysis, interpretation, and evaluation of literary works.</p>
+<p>الفرق عن النظرية (إضافة للتوضيح): النظرية هي العدسة أو المبادئ العامة، والنقد تطبيقها على نص معين.</p>
+</div>
+</details>
+<details>
+<summary>The four steps</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ol>
+<li><b>Description:</b> what is in the text?</li>
+<li><b>Analysis:</b> how do its parts connect?</li>
+<li><b>Interpretation:</b> what does it mean?</li>
+<li><b>Judgment:</b> what is its value, and why?</li>
+</ol>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ol>
+<li><b>Description</b> الوصف: إيه الموجود في النص؟</li>
+<li><b>Analysis</b> التحليل: أجزاؤه مترابطة إزاي؟</li>
+<li><b>Interpretation</b> التفسير: معناه إيه؟</li>
+<li><b>Judgment</b> الحكم: قيمته إيه وليه؟</li>
+</ol>
+</div>
+</details>
+<details>
+<summary>Key terms</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Denotation</b> is the dictionary meaning; <b>connotation</b> is the positive or negative associations (home vs house).</li>
+<li><b>Subjective / impressionistic</b> means personal; <b>objective / neutral</b> means unbiased.</li>
+<li><b>Theme</b>: main idea. <b>Motif</b>: recurring element. <b>Form / structure</b>: shape and construction. <b>Style</b>: manner of writing.</li>
+<li><b>Genre</b>: literary kind. <b>Canon</b>: accepted great works. <b>Decorum</b>: appropriateness. <b>Context</b>: surroundings. <b>Reductionism</b>: oversimplifying.</li>
+<li><b>Claim</b>: assertion. <b>Stance</b>: position. <b>Critique</b>: detailed assessment.</li>
+<li><b>Dyed in the wool / ingrained</b>: deep-rooted.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Denotation</b> المعنى القاموسي، و<b>Connotation</b> الإيحاءات الإيجابية أو السلبية. مثال: home غير house في الإحساس.</li>
+<li><b>Subjective / Impressionistic</b> ذاتي وانطباعي، و<b>Objective / Neutral</b> موضوعي ومحايد.</li>
+<li><b>Theme</b> الفكرة الرئيسية، <b>Motif</b> عنصر متكرر، <b>Form / Structure</b> الشكل والبناء، <b>Style</b> الأسلوب.</li>
+<li><b>Genre</b> النوع الأدبي، <b>Canon</b> الأعمال المعتمدة، <b>Decorum</b> اللياقة والملاءمة، <b>Context</b> السياق، <b>Reductionism</b> الاختزال.</li>
+<li><b>Claim</b> ادعاء، <b>Stance</b> موقف، <b>Critique</b> نقد متعمق.</li>
+<li><b>Dyed in the wool / Ingrained</b> متأصل وراسخ.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>The doctor’s questions and course aims</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Why criticise?</b> To understand a work more deeply and judge its value.</li>
+<li><b>Only literary texts?</b> No, films, art and culture too.</li>
+<li><b>Can anyone be a critic?</b> Anyone can give an opinion, but a good critic needs an educated sensibility, wide reading, evidence and fairness.</li>
+<li><b>One method only?</b> No, there are many.</li>
+</ul>
+<p>Aims: understand literature and criticism, Plato’s Forms, Aristotle’s defence of poetry, tragedy and its six elements, and catharsis. The sea pictures probably suggest surface reading versus depth.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>ليه ننقد؟</b> لفهم أعمق وتقدير قيمة العمل.</li>
+<li><b>هل النقد للنص الأدبي بس؟</b> لا، ممكن يشمل الأفلام والفنون والثقافة.</li>
+<li><b>أي حد ناقد؟</b> أي حد يقدر يبدي رأي، لكن الناقد الجيد محتاج ذوق مثقف (educated sensibility) وقراءة واسعة ودليل وحياد.</li>
+<li><b>منهج واحد؟</b> لا، مناهج كتير.</li>
+</ul>
+<p>الأهداف: فهم الأدب والنقد، نظرية المُثُل عند أفلاطون، دفاع أرسطو عن الشعر، التراجيديا وعناصرها الستة، والتطهير. صور البحر والسباحة في العرض غالباً بترمز للفرق بين القراءة السطحية والعمق (Depth).</p>
+</div>
+</details>
+<div class="rec">
+</div>
+</section>
+
+<section id="l2">
+<h2>2. Classical criticism</h2>
+<details open>
+<summary>Pleasure or teaching?</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p>Literature may only please, only instruct (didactic), or do both. Refined, intellectual pleasure differs from hedonistic pleasure.</p>
+<p><b>Aesthetics</b> is the branch of philosophy that studies beauty and artistic taste.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>الاحتمالات: يمتّع فقط، يعلّم فقط (didactic)، أو الاتنين. وفيه فرق بين المتعة الراقية (refined / intellectual) والمتعة الحسية (hedonistic).</p>
+<p><b>Aesthetics</b>: فرع من الفلسفة بيدرس الجمال والذوق الفني.</p>
+</div>
+</details>
+<details>
+<summary>The four giants</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Plato</b> (The Republic, Ion): idealism.</li>
+<li><b>Aristotle</b> (Poetics): realism.</li>
+<li><b>Longinus</b> (On the Sublime): the sublime is the echo of a great soul; it teaches, pleases and purifies.</li>
+<li><b>Horace</b> (Ars Poetica): teach and please; no teaching without decorum.</li>
+</ul>
+<p>“Reinventing the wheel”: many modern questions were already asked by them, and all literary theory can be seen as a response to Plato.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Plato</b> (The Republic, Ion): المثالية.</li>
+<li><b>Aristotle</b> (Poetics): الواقعية.</li>
+<li><b>Longinus</b> (On the Sublime): السمو "صدى الروح العظيمة"، يعلّم ويمتّع ويطهّر.</li>
+<li><b>Horace</b> (Ars Poetica): يعلّم ويمتّع، ومفيش تعليم من غير decorum.</li>
+</ul>
+<p>"إعادة اختراع العجلة": أغلب أسئلة النقد الحديث اتطرحت عندهم، وكل النظرية ممكن تعتبر رد على أفلاطون.</p>
+</div>
+</details>
+<details>
+<summary>Classicism and its features</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li>Hard to define (Anthony Burgess); the Greeks and Romans did not use the term.</li>
+<li><b>A classic</b> is excellent, first-class, of lasting value and worth studying.</li>
+<li>Reason over emotion; social conventions over individual ones.</li>
+<li>Imitation of the ancients, rules, proportion, harmony, symmetry, decorum, clarity, formality and understatement.</li>
+<li><b>Euphemism</b>: a mild expression for a harsh one (“passed away” for “died”).</li>
+<li>Also linked to the 18th century: the Augustan Age, Age of Reason and Enlightenment (Neoclassicism).</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li>المصطلح صعب تعريفه (Anthony Burgess)، وما استخدمهوش اليونان ولا الرومان.</li>
+<li><b>A classic</b>: عمل ممتاز من الطبقة الأولى، تميزه مستمر ويصلح للتدريس.</li>
+<li>العقل أهم من العاطفة، وأعراف المجتمع أهم من الفرد.</li>
+<li>الملامح: تقليد القدماء، الالتزام بالقواعد، التناسب والتناغم والتماثل، اللياقة، وضوح الفكر، الرسمية، والتلميح.</li>
+<li><b>Euphemism</b>: تعبير مهذب بدل القاسي، زي passed away بدل died.</li>
+<li>مرتبطة كمان بالقرن 18: Augustan Age وعصر العقل والتنوير (Neoclassicism).</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Plato against the poets</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p>Theory of Forms: the physical world is an impermanent copy of unchanging Ideas known by the mind. Art copies the physical world, so it is an <b>imitation of an imitation</b>.</p>
+<p>Extra example from the Republic: the Form of a bed, the carpenter’s bed, then a painting of the bed.</p>
+<p>So poets are liars who stir emotions, are dangerous and need censorship. Aristotle replies that poetry is useful: it produces <b>catharsis</b> and lets us feel experiences we have not lived.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>نظرية المُثُل (Forms): العالم المحسوس نسخة مؤقتة من أفكار ثابتة كاملة تُدرك بالعقل. والفن بيقلد المحسوس، فيبقى <b>تقليد للتقليد</b>.</p>
+<p>مثال من برة: مثال السرير في الجمهورية: فكرة السرير، ثم سرير النجار، ثم رسمة السرير.</p>
+<p>لذلك الشعراء في رأيه كاذبون، بيثيروا العواطف وخطر على المدينة، ولازم رقابة. أرسطو يرد: الشعر مفيد لأنه بيعمل <b>Catharsis</b> ويخلينا نعيش تجارب من غير ما نمر بيها.</p>
+</div>
+</details>
+<details>
+<summary>Historical survey</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ol>
+<li>Classical: aesthetics.</li>
+<li>Medieval: hermeneutics, exegesis, scholasticism.</li>
+<li>Renaissance: peak of humanism, art of persuasion.</li>
+<li>Augustan / Neoclassical: revival of classical models; ancients vs moderns.</li>
+<li>Romantic: the poet’s subjectivity.</li>
+<li>Modern: aestheticism and theory as a lens.</li>
+</ol>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ol>
+<li>الكلاسيكي: الجماليات.</li>
+<li>الوسيط: التأويل وتفسير النصوص والسكولائية.</li>
+<li>النهضة: قمة الإنسانية وفن الإقناع.</li>
+<li>الأوغسطي / النيوكلاسيكي: إحياء النماذج القديمة وصراع القديم والحديث.</li>
+<li>الرومانسي: ذاتية الشاعر.</li>
+<li>الحديث: الجمالية والنظرية الأدبية كعدسة.</li>
+</ol>
+</div>
+</details>
+<div class="rec">
+</div>
+</section>
+
+<section id="l3">
+<h2>3. Aristotle (384–322 BC)</h2>
+<details open>
+<summary>Aristotle vs Plato</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li>Plato’s student and Alexander the Great’s teacher. The Poetics (c. 330 BC) survives only in part, as notes.</li>
+<li>The essence of things is <b>in the things themselves</b>, not in a world of Ideas; change does not mean falsity.</li>
+<li>Poetry is an art with its own object and rules, used mainly to <b>evaluate</b> works.</li>
+<li>His approach is more intrinsic and less political.</li>
+<li>He joins teaching and pleasure: pleasure comes from intellectual activity.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li>تلميذ أفلاطون ومعلم الإسكندر. كتابه Poetics (حوالي 330 ق.م) وصلنا جزء منه في شكل ملاحظات.</li>
+<li>جوهر الأشياء <b>في الأشياء نفسها</b> مش في عالم المُثُل، والتغير مش معناه الزيف.</li>
+<li>الشعر فن له موضوعه وقواعده، والقواعد هدفها <b>تقييم</b> الأعمال أكتر من تأليفها.</li>
+<li>منهجه أكتر intrinsic (من داخل العمل) وأقل ارتباطاً بالسياسة.</li>
+<li>جمع بين التعليم والمتعة: متعة ناتجة عن نشاط عقلي.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Teleology and the genres</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Teleology:</b> natural and artistic processes have an end (telos) in their nature. He stresses material and formal causes, unlike the sophists’ nomos (custom) vs physis (nature).</li>
+<li>Poetry springs from the <b>instinct to imitate</b>.</li>
+<li>It develops from epic (Homer) to comedy and tragedy; tragedy is the highest.</li>
+<li>Tragedy grew from the <b>dithyramb</b>, a choral dance-hymn to Dionysus by 50 men or boys. <b>Nomic poetry</b> was sung at religious festivals.</li>
+<li><b>Aeschylus</b> raised actors from 1 to 2, reduced the chorus and put dialogue first.</li>
+<li><b>Sophocles</b> added a third actor and painted scenery.</li>
+<li>Metre changed from tetrameter to iambic, which suits speech.</li>
+<li>Comedy is higher than <b>lampoon</b> because it is general, not aimed at a person.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Teleology</b>: كل عملية طبيعية أو فنية لها غاية (telos) في طبيعتها. بيهتم بالعلة المادية والصورية، وده غير فكرة السفسطائيين عن العرف (nomos) مقابل الطبيعة (physis).</li>
+<li>أصل الشعر <b>غريزة المحاكاة</b>.</li>
+<li>من الملاحم (هوميروس) إلى الكوميديا والتراجيديا، والتراجيديا هي القمة.</li>
+<li>التراجيديا أصلها <b>Dithyramb</b>: أنشودة جماعية راقصة لديونيسوس (50 رجل أو صبي). <b>Nomic poetry</b> غناء في الأعياد الدينية.</li>
+<li><b>Aeschylus</b>: زود الممثلين من 1 لـ2، قلل الكورس، وخلى الأولوية للحوار.</li>
+<li><b>Sophocles</b>: 3 ممثلين ومناظر مرسومة.</li>
+<li>الوزن اتغير من tetrameter إلى iambic لأنه أقرب للكلام.</li>
+<li>الكوميديا أرقى من الهجاء (lampoon) لأنها عامة مش موجهة لشخص.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Mimesis: three differences</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ol>
+<li><b>Medium:</b> colour, voice, language, rhythm, metre.</li>
+<li><b>Object:</b> people better than us (tragedy), worse (comedy), or like us.</li>
+<li><b>Manner:</b> narration (epic) or action (drama).</li>
+</ol>
+<p>All elements of epic are in tragedy, but not all elements of tragedy are in epic.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ol>
+<li><b>Medium</b> الوسيلة: لون، صوت، لغة، إيقاع ووزن.</li>
+<li><b>Object</b> الموضوع: ناس أفضل منا (تراجيديا)، أسوأ (كوميديا)، أو زينا.</li>
+<li><b>Manner</b> الطريقة: سرد (ملحمة) أو فعل وتمثيل (دراما).</li>
+</ol>
+<p>كل عناصر الملحمة موجودة في التراجيديا، والعكس مش صحيح.</p>
+</div>
+</details>
+<details>
+<summary>Definition of tragedy (memorise)</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p class="en">Tragedy is an imitation of an action that is serious, complete, and of a certain magnitude; in language embellished with each kind of artistic ornament, the several kinds being found in separate parts of the play; in the form of action, not of narrative; through pity and fear effecting the proper purgation of these emotions.</p>
+<p><b>Six elements:</b> plot, character, thought, diction, song, spectacle.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>محاكاة لفعل جاد وكامل وله طول مناسب، بلغة مزينة، بالتمثيل لا بالسرد، وبتطهر عاطفتي الشفقة والخوف.</p>
+<p><b>العناصر الستة:</b> Plot الحبكة، Character الشخصية، Thought الفكر، Diction اللغة، Song الغناء، Spectacle المشهد المرئي.</p>
+</div>
+</details>
+<div class="rec">
+</div>
+</section>
+
+<section id="l4">
+<h2>4. The Aristotelian plot</h2>
+<p>“The plot is the soul of tragedy.”</p>
+<details open>
+<summary>Types of plot (as in the lecture)</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Simple</b> ✗: no middle, no complication.</li>
+<li><b>Complex</b> ✓: beginning, middle and end, with complication, causality and catharsis.</li>
+<li><b>Episodic</b> ✗: open ending with no resolution.</li>
+</ul>
+<p class="note">Extra: in the Poetics itself, a simple plot has a beginning, middle and end but no reversal or recognition; a complex one has one or both; an episodic one has episodes that do not follow by probability or necessity. Ask your doctor which to write in the exam.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Simple</b> ✗: من غير وسط ولا تعقيد.</li>
+<li><b>Complex</b> ✓: بداية ووسط ونهاية، تعقيد وسببية وتطهير.</li>
+<li><b>Episodic</b> ✗: نهاية مفتوحة من غير حل.</li>
+</ul>
+<p class="note">معلومة من برة: في كتاب Poetics نفسه، الـSimple ليها بداية ووسط ونهاية لكن من غير انقلاب أو تعرّف، والـComplex فيها واحد منهم أو الاتنين، والـEpisodic أحداثها ورا بعض من غير احتمال أو ضرورة. اسأل الدكتور تكتب أنهي صيغة في الامتحان.</p>
+</div>
+</details>
+<details>
+<summary>Parts of the plot</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ol>
+<li>Exposition</li>
+<li>Inciting incident</li>
+<li>Rising action</li>
+<li>Crisis</li>
+<li>Climax</li>
+<li>Falling action</li>
+<li>Denouement / resolution</li>
+</ol>
+<p><b>Anagnorisis:</b> recognition of the truth. <b>Peripeteia:</b> sudden reversal of fortune. Tragedy ends in catastrophe.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ol>
+<li>Exposition العرض والتمهيد</li>
+<li>Inciting incident الحدث المحرك</li>
+<li>Rising action تصاعد الأحداث</li>
+<li>Crisis الأزمة</li>
+<li>Climax الذروة</li>
+<li>Falling action الهبوط</li>
+<li>Denouement / Resolution الحل</li>
+</ol>
+<p><b>Anagnorisis</b>: لحظة اكتشاف الحقيقة. <b>Peripeteia</b>: انقلاب مفاجئ في الحال. وفي التراجيديا النهاية كارثية.</p>
+</div>
+</details>
+<details>
+<summary>Unity of action and deus ex machina</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p>One action linked by cause and effect: no subplots, and no scene or character that does not advance it.</p>
+<p><b>Deus ex machina</b> (“god from the machine”) is a sudden artificial solution. Aristotle rejects it because the ending must grow from the action. It is sometimes used in comedy.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>حدث واحد مترابط بالسبب والنتيجة، مفيش مشهد أو شخصية ما بتحركش الأحداث، ومفيش حبكات فرعية.</p>
+<p><b>Deus ex machina</b> "الإله من الآلة": حل مفاجئ مصطنع. أرسطو يرفضه لأن الحل لازم يطلع من الأحداث نفسها. بيستخدم أحياناً في الكوميديا.</p>
+</div>
+</details>
+<details>
+<summary>Application: Oedipus Rex</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Plot:</b> complex.</li>
+<li><b>Three unities:</b> one action (finding Laius’s killer), one place (before the palace), one day. (Extra: Aristotle stressed action; later critics formulated place and time.)</li>
+<li><b>Recognition and reversal:</b> the messenger means to reassure him but reveals his origin: he has killed his father and married his mother.</li>
+<li><b>Catharsis:</b> pity, because he did not intend it; fear, because it could happen to anyone.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>الحبكة:</b> Complex.</li>
+<li><b>الوحدات الثلاث:</b> فعل واحد (البحث عن قاتل لايوس)، مكان واحد (قدام القصر)، وزمن يوم واحد. (إضافة: أرسطو أكد على وحدة الفعل، ووحدة المكان والزمن صاغها نقاد بعده.)</li>
+<li><b>التعرف والانقلاب:</b> الرسول جاي يطمنه فيكشف أصله، فيعرف إنه قتل أباه وتزوج أمه.</li>
+<li><b>التطهير:</b> نشفق عليه لأنه ما قصدش، ونخاف لأن ده ممكن يحصل لأي حد.</li>
+</ul>
+</div>
+</details>
+<div class="rec">
+</div>
+</section>
+
+<section id="l5">
+<h2>5. Catharsis and the tragic hero</h2>
+<details open>
+<summary>Catharsis</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<p>Purification or purgation of emotions (pity and fear) through art, bringing spiritual renewal or release from tension. It is achieved by skilful handling of the six elements.</p>
+<p>Slide questions: the emotions are <b>pity and fear (c)</b>. First result question: <b>All (d)</b>. In the second, <b>release from tension / cognitive clarification (c)</b> is certain; the slide questions “identification with the hero”, so check “All” with your doctor.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<p>تطهير أو تنقية العواطف (الشفقة والخوف) من خلال الفن، وبتجيب تجدد روحي وراحة من التوتر. بتتحقق بحسن استخدام العناصر الستة.</p>
+<p>إجابات أسئلة العرض: العواطف = <b>pity and fear (c)</b>. نتيجة التطهير في السؤال الأول = <b>All (d)</b>. وفي الثاني المؤكد <b>release from tension / cognitive clarification (c)</b>، والشرائح فيها علامة استفهام على التماهي مع البطل و"All" كاختيار، فراجعه مع الدكتور.</p>
+</div>
+</details>
+<details>
+<summary>Types of criticism</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Textual:</b> establishing the original text and reading it closely.</li>
+<li><b>Historical-biographical:</b> the work reflects the author’s life and times.</li>
+<li><b>Reader-response:</b> focuses on the reader’s experience; <b>catharsis belongs here</b>.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Textual</b>: تحقيق النص الأصلي وقراءته قراءة دقيقة.</li>
+<li><b>Historical-biographical</b>: العمل انعكاس لحياة المؤلف وعصره.</li>
+<li><b>Reader-response</b>: التركيز على القارئ وتجربته، و<b>التطهير هنا</b>.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>The tragic hero</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ol>
+<li><b>Goodness:</b> noble and above average, not perfect; misfortune comes from error, not vice.</li>
+<li><b>Propriety:</b> behaves appropriately.</li>
+<li><b>True to life:</b> believable and human.</li>
+<li><b>Consistency:</b> speaks and acts consistently.</li>
+</ol>
+<p><b>Hamartia:</b> error of judgment or flaw. <b>Hubris:</b> excessive pride (the lecture pairs them, but hubris is one possible cause of error, not a synonym). <b>Frailty:</b> weakness. <b>Depravity:</b> moral corruption.</p>
+<p><b>Law of probability and necessity:</b> each event follows logically from the one before, not by chance.</p>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ol>
+<li><b>Goodness</b>: نبيل وأفضل من المتوسط لكن مش كامل، ومصيبته من خطأ مش من شر.</li>
+<li><b>Propriety</b>: سلوكه لائق ومناسب له.</li>
+<li><b>True to life</b>: مقنع وشبه البشر.</li>
+<li><b>Consistency</b>: متسق في كلامه وتصرفه.</li>
+</ol>
+<p><b>Hamartia</b> خطأ في التقدير أو عيب، <b>Hubris</b> الكبرياء الزائد (المحاضرة بتقرنهم، وهو في الأصل نوع ممكن من الخطأ مش مرادف)، <b>Frailty</b> ضعف، <b>Depravity</b> فساد أخلاقي.</p>
+<p><b>قانون الاحتمال والضرورة</b>: كل حدث يطلع منطقياً من اللي قبله، مش صدفة. خطأ البطل يبدأ السلسلة، فنشفق ونخاف.</p>
+</div>
+</details>
+<details>
+<summary>Protagonist, hero, antagonist</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li>The protagonist is the main character and may be a villain; a hero is a positive kind of protagonist.</li>
+<li>The antagonist opposes the protagonist’s goals.</li>
+<li>According to the lecture, all villains are antagonists, but not all antagonists are villains.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li>Protagonist الشخصية الرئيسية، وممكن تكون شريرة. Hero نوع منه بإيحاء إيجابي.</li>
+<li>Antagonist القوة المضادة لأهدافه.</li>
+<li>كل villain antagonist حسب المحاضرة، لكن مش كل antagonist شرير.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Examples</summary>
+<button class="tr" aria-pressed="false">ترجمة للعربي</button>
+<div>
+<ul>
+<li><b>Oedipus:</b> ignorance of who he is, pride and his quest for truth cause his downfall (Nemesis).</li>
+<li><b>Nora</b> (A Doll’s House): a modern heroine who broke the law to save her husband. Suggested exception (my view): she is not noble and has no classical catastrophe; she leaves to start again.</li>
+<li><b>Death of a Salesman:</b> modern tragedy centres on the middle class.</li>
+</ul>
+</div>
+<div class="ar" dir="rtl" lang="ar" hidden>
+<ul>
+<li><b>Oedipus</b>: جهله بحقيقته، وكبرياؤه، وإصراره على الحقيقة سبب سقوطه (Nemesis العقاب).</li>
+<li><b>Nora</b> في A Doll's House: بطلة حديثة خالفت القانون لإنقاذ زوجها. الاستثناء المقترح (اجتهاد): مش من النبلاء، ونهايتها مش كارثية بالمعنى الكلاسيكي لأنها بتمشي وتبدأ من جديد.</li>
+<li><b>Death of a Salesman</b>: التراجيديا الحديثة بطلها من الطبقة المتوسطة.</li>
+</ul>
+</div>
+</details>
+<div class="rec">
+</div>
+</section>
+</main>
+<script>
+/* =====================================================================
+   للمطوّر بس: ضيف تسجيلات المحاضرات هنا
+   1) حط ملف الصوت في فولدر اسمه audio جنب ملف الـ HTML
+   2) شيل // من أول سطر المحاضرة، وعدّل الاسم ومسار الملف
+   l1 = Introduction, l2 = Classicism, l3 = Aristotle,
+   l4 = Plot, l5 = Tragic hero
+   ممكن تحط أكتر من تسجيل للمحاضرة الواحدة (افصل بينهم بفاصلة)
+   ===================================================================== */
+const RECORDINGS = {
+  l1: [{ title: 'Lecture 2', src: 'audio/Lecture 2.m4a' }],
+  l2: [{ title: 'المحاضرة الثالثة نقد', src: 'audio/المحاضرة التالته نقد.mp3' }],
+  l3: [{ title: 'Lecture 4', src: 'audio/Lecture 4.m4a' }],
+  l4: [{ title: 'Lecture 5', src: 'audio/Lecture 5.m4a' }],
+  l5: [{ title: 'Lecture 6', src: 'audio/Lecture 6.m4a' }],
+};
+/* ===================== نهاية الجزء اللي بتعدّله ===================== */
+
+const get = (k, d = 0) => {
+  try {
+    const v = localStorage.getItem("litcrit:" + k);
+    return v === null ? d : +v;
+  } catch (e) {
+    return d;
+  }
+}, set = (k, v) => {
+  try {
+    localStorage.setItem("litcrit:" + k, v);
+  } catch (e) {
+  }
+};
+const fmt = (s) => {
+  if (!isFinite(s)) return "--:--";
+  s = Math.floor(s);
+  const h = s / 3600 | 0;
+  return (h ? h + ":" : "") + String(s / 60 % 60 | 0).padStart(h ? 2 : 1, "0") + ":" + String(s % 60).padStart(2, "0");
+};
+const all = [];
+function player(box, r) {
+  const d = document.createElement("div");
+  d.className = "pl";
+  d.innerHTML = '<div class="name" dir="auto"></div><input type="range" min="0" max="1000" value="0" aria-label="Position"><div class="t"><span></span><span></span><span></span></div><div class="row"><button aria-label="Back 10 seconds">−10s</button><button class="play" aria-label="Play">▶</button><button aria-label="Forward 10 seconds">+10s</button><select aria-label="Speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>';
+  d.querySelector(".name").textContent = r.title;
+  const a = new Audio(), bar = d.querySelector("input"), [cur, pct, left] = d.querySelectorAll(".t span"), [back, play, fwd] = d.querySelectorAll("button"), sp = d.querySelector("select"), key = "pos:" + r.src;
+  let ready = false, max = get("max:" + r.src);
+  const draw = () => {
+    const L = a.duration, ok = isFinite(L) && L > 0, t = ready ? a.currentTime : get(key), p = ok ? t / L * 100 : 0;
+    if (ok && ready && p > max) {
+      max = p;
+      set("max:" + r.src, max);
+    }
+    bar.value = p * 10;
+    bar.style.setProperty("--p", p + "%");
+    cur.textContent = fmt(t);
+    pct.textContent = Math.round(max) + "% heard";
+    left.textContent = ok ? fmt(L - t) + " left" : "--:--";
+  };
+  const save = () => {
+    if (ready) set(key, a.currentTime);
+  };
+  a.onloadedmetadata = () => {
+    const t = get(key);
+    if (t < a.duration - 2) a.currentTime = t;
+    ready = true;
+    sp.value = get("speed", 1);
+    a.playbackRate = +sp.value;
+    draw();
+  };
+  a.ontimeupdate = () => {
+    draw();
+    save();
+  };
+  a.onpause = () => {
+    save();
+    play.textContent = "▶";
+    play.setAttribute("aria-label", "Play");
+  };
+  a.onplay = () => {
+    all.forEach((o) => o !== a && o.pause());
+    a.playbackRate = +sp.value;
+    play.textContent = "❚❚";
+    play.setAttribute("aria-label", "Pause");
+  };
+  a.onerror = () => pct.textContent = "File not found: " + r.src;
+  play.onclick = () => a.paused ? a.play().catch(() => {
+  }) : a.pause();
+  back.onclick = () => a.currentTime -= 10;
+  fwd.onclick = () => a.currentTime += 10;
+  bar.oninput = () => {
+    if (isFinite(a.duration)) a.currentTime = bar.value / 1e3 * a.duration;
+  };
+  sp.onchange = () => {
+    a.playbackRate = +sp.value;
+    set("speed", sp.value);
+  };
+  addEventListener("pagehide", save);
+  a.preload = "metadata";
+  a.src = r.src;
+  all.push(a);
+  box.append(d);
+  draw();
+}
+document.querySelectorAll(".rec").forEach((box) => (RECORDINGS[box.closest("section").id] || []).forEach((r) => player(box, r)));
+document.querySelectorAll(".tr").forEach((b) => b.onclick = () => {
+  const a = b.nextElementSibling.nextElementSibling;
+  a.hidden = !a.hidden;
+  b.setAttribute("aria-pressed", !a.hidden);
+  b.textContent = a.hidden ? "ترجمة للعربي" : "إخفاء الترجمة";
+});
+</script></body></html>

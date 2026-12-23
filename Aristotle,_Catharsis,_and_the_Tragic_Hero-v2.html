@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>The Critical Lab — Classical Literary Criticism &amp; Aesthetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Deep Charcoal Black & Cool Slate */
+      --background: #0D0D0D;
+      --surface-container-low: #141414;
+      --surface-container: #1A1A1A;
+      --surface-container-high: #2C2C2E;
+
+      /* Text */
+      --on-surface: #E5E5EA;
+      --on-surface-variant: #AEAEB4;
+      --on-surface-muted: #8E8E93;
+
+      /* Borders */
+      --outline: #3A3A3C;
+      --outline-variant: #2C2C2E;
+
+      /* Accents: Rich Dark Burgundy & Luminous Rose-Burgundy */
+      --primary: #800020;
+      --primary-hover: #9E1B3B;
+      --on-primary: #E5E5EA;
+      --primary-container: #4A0E17;
+      --primary-container-alt: #58111A;
+      --on-primary-container: #F5D5DC;
+      --secondary: #8E8E93;
+      --tertiary: #E0637D;
+      --gold-accent: #D4AF37;
+      --gold-tint: rgba(212, 175, 55, 0.14);
+
+      /* Semantic */
+      --positive: #4EBA87;
+      --positive-container: #122E22;
+      --warning: #E0A948;
+      --warning-container: #2E2311;
+      --error: #F26B6B;
+      --error-container: #381418;
+      --focus: #E0637D;
+
+      /* Data series */
+      --data-1: #E0637D;
+      --data-2: #8E8E93;
+      --data-3: #D4AF37;
+      --data-4: #4EBA87;
+      --data-context: #3A3A3C;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Dashboard / Study Hub) */
+      --display-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-burgundy: 1px solid rgba(128, 0, 32, 0.65);
+      --panel-highlight: inset 0 1px 0 rgba(229, 229, 234, 0.06);
+      --burgundy-glow: radial-gradient(circle at 86% 14%, rgba(128, 0, 32, 0.32), transparent 52%),
+                       radial-gradient(circle at 12% 88%, rgba(74, 14, 23, 0.26), transparent 46%);
+      --card-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.75);
+      --accent-glow: 0 0 24px -4px rgba(128, 0, 32, 0.45);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.07em;
+      --burgundy-tint: rgba(128, 0, 32, 0.24);
+      --slate-tint: rgba(58, 58, 60, 0.36);
+      --glass-bg: rgba(26, 26, 26, 0.78);
+      --tab-badge-bg: rgba(13, 13, 13, 0.45);
+      --positive-border: rgba(78, 186, 135, 0.48);
+      --positive-wash: rgba(18, 46, 34, 0.35);
+      --burgundy-border-soft: rgba(128, 0, 32, 0.5);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--burgundy-glow);
+      border: var(--hairline-strong);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--panel-highlight), var(--card-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .course-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--tertiary);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 58ch;
+    }
+
+    .instructor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .meta-pill.burgundy {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Telemetry HUD in Hero */
+    .telemetry-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: var(--hairline-burgundy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight), var(--accent-glow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-val.accent { color: var(--tertiary); }
+    .stat-caption {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-muted);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Notice Cards Row (Exam Blueprint & Oral Dictionary Protocol) */
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .notice-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .notice-card.oral {
+      border-left-color: var(--tertiary);
+    }
+    .notice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .notice-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .score-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+    .breakdown-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .breakdown-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .breakdown-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .breakdown-pts {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .protocol-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .protocol-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .protocol-list li strong {
+      color: var(--on-surface);
+    }
+    .protocol-icon {
+      color: var(--tertiary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Navigation Tabs */
+    .lab-nav {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      box-shadow: var(--panel-highlight);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--accent-glow);
+    }
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+      background: var(--tab-badge-bg);
+      color: inherit;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Section Headers & Buttons */
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      padding-bottom: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.12;
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--accent-glow);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.7rem;
+    }
+    .btn[data-active="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* LECTURE MODULES */
+    .lecture-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lecture-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight);
+      overflow: hidden;
+    }
+    .lecture-card.mastered {
+      border-color: var(--positive-border);
+    }
+    .lecture-head {
+      padding: var(--space-lg);
+      background: linear-gradient(135deg, var(--surface-container) 0%, var(--primary-container) 180%);
+      border-bottom: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lecture-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .lecture-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .lecture-summary {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: grid;
+    }
+    .accordion-item {
+      border-bottom: var(--hairline);
+    }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      background: transparent;
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .acc-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--burgundy-border-soft);
+    }
+    .acc-chevron {
+      color: var(--on-surface-muted);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .accordion-trigger[aria-expanded="true"] .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--tertiary);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+    .accordion-body.open {
+      display: block;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .concept-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .concept-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .concept-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .exam-callout {
+      margin-top: var(--space-md);
+      background: var(--primary-container);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+    }
+    .exam-callout strong {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .step-chain {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .step-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .step-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--on-surface); }
+
+    /* MIND MAPS SECTION */
+    .mindmap-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-canvas-wrap {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 460px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      box-shadow: var(--panel-highlight);
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      min-height: 420px;
+      display: block;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .mm-node rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .mm-node.root rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .mm-node.selected rect,
+    .mm-node:hover rect {
+      fill: var(--primary-container-alt);
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .mm-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .mm-node .mm-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 400;
+    }
+    .mm-link {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .mm-link.accent {
+      stroke: var(--primary);
+      stroke-dasharray: 4 3;
+    }
+
+    .mindmap-inspector {
+      background: var(--surface-container);
+      border: var(--hairline-burgundy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight), var(--card-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .inspector-meta {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+    }
+
+    /* DICTIONARY SECTION */
+    .dict-controls {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+    .dict-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      min-height: 44px;
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .select-control {
+      padding-right: 2.25rem;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .alpha-btn {
+      min-width: 34px;
+      height: 34px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .alpha-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .alpha-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .term-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      box-shadow: var(--panel-highlight);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .term-card.reviewed {
+      border-color: var(--positive-border);
+      background: linear-gradient(180deg, var(--surface-container) 0%, var(--positive-wash) 100%);
+    }
+    .term-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .term-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .term-badge {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .term-def {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .term-def.masked {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+    .term-def.masked.revealed {
+      filter: none;
+      user-select: text;
+    }
+    .term-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-muted);
+    }
+    .check-btn {
+      background: transparent;
+      border: var(--hairline-strong);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      min-height: 32px;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .check-btn.checked {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* MODEL ESSAY SECTION */
+    .essay-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .essay-paper {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--panel-highlight), var(--card-shadow);
+    }
+    .essay-header {
+      border-bottom: var(--hairline-strong);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .essay-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+      font-weight: 500;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+      line-height: 1.12;
+    }
+    .essay-section {
+      margin-bottom: var(--space-xl);
+      max-width: 66ch;
+    }
+    .essay-section:last-child { margin-bottom: 0; }
+    .essay-section h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .essay-section p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .essay-term {
+      border-bottom: 1px dashed transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .essay-paper.show-terms .essay-term {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom-color: var(--tertiary);
+      padding: 0 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .essay-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sidebar-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .rubric-item input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* QUIZ SECTION */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-scoreboard {
+      background: var(--surface-container);
+      border: var(--hairline-burgundy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-text {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .q-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-opt {
+      min-height: 44px;
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .q-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .q-opt.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .q-opt.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .q-rationale {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface-variant);
+    }
+    .q-rationale.show { display: block; }
+    .q-rationale.is-wrong { border-left-color: var(--error); }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 960px) {
+      .hero-header { grid-template-columns: 1fr; }
+      .notice-grid { grid-template-columns: 1fr; }
+      .mindmap-workspace { grid-template-columns: 1fr; }
+      .essay-layout { grid-template-columns: 1fr; }
+      .dict-input-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-header { padding: var(--space-lg); }
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .essay-paper { padding: var(--space-lg); }
+      .tab-btn { flex: 1 1 45%; font-size: 0.8125rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- MASTHEAD -->
+    <header class="hero-header">
+      <div>
+        <div class="course-kicker">
+          <i data-lucide="feather" style="width:14px;height:14px;" aria-hidden="true"></i>
+          Classical Literary Criticism &amp; Aesthetics · Dr. Islam Aly El-Naggar
+        </div>
+        <h1 class="hero-title">The <em>Critical</em> Lab</h1>
+        <p class="hero-subtitle">Mastery Hub for Classical Literary Criticism (Plato &amp; Aristotle) — integrating all five course lectures, conceptual mind maps, the 79-term oral lexicon, the 25-mark synthesis essay, and exam simulations.</p>
+        <div class="instructor-strip">
+          <span class="meta-pill burgundy">
+            <i data-lucide="award" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Faculty of Arts · Academic Year 2026–2027
+          </span>
+          <span class="meta-pill">
+            <i data-lucide="book-open" style="width:14px;height:14px;" aria-hidden="true"></i>
+            5 Core Lectures · 79 Lexicon Terms
+          </span>
+          <span class="meta-pill">
+            <i data-lucide="scale" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Benchmark Text: Sophocles’ <em>Oedipus Rex</em>
+          </span>
+        </div>
+      </div>
+
+      <div class="telemetry-panel" aria-label="Study Mastery Progress">
+        <div class="telemetry-top">
+          <span class="telemetry-label">Study Readiness Telemetry</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Reset Progress
+          </button>
+        </div>
+        <div class="telemetry-grid">
+          <div class="stat-tile">
+            <div class="stat-val accent" id="stat-lectures">0/5</div>
+            <div class="stat-caption">Lectures Mastered</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="stat-terms">0/79</div>
+            <div class="stat-caption">A–Z Terms Checked</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="stat-quiz">--/10</div>
+            <div class="stat-caption">MCQ Practice</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span class="telemetry-label">Overall Course Readiness</span>
+            <span class="telemetry-label" id="stat-overall-pct" style="color:var(--tertiary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overall-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- EXAM & DICTIONARY NOTICE CARDS -->
+    <section class="notice-grid" aria-label="Exam Structure and Oral Project Instructions">
+      <article class="notice-card">
+        <div class="notice-header">
+          <div>
+            <div class="course-kicker" style="margin-bottom:2px;">Written Examination Blueprint</div>
+            <h2 class="notice-title">Final Exam Breakdown</h2>
+          </div>
+          <span class="score-badge">75 Marks Total</span>
+        </div>
+        <div class="breakdown-bars">
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Part I: 25 Multiple-Choice Questions (MCQs)</div>
+              <div class="breakdown-desc">Covers precise definitions, philosophical distinctions, and textual mechanics across all 5 lectures (2 marks each).</div>
+            </div>
+            <div class="breakdown-pts">50 Marks</div>
+          </div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Part II: Analytical Essay Question</div>
+              <div class="breakdown-desc">Structured academic argument addressing: <em>“Is Classical Theory Still Relevant Today?”</em> with modern &amp; classical synthesis.</div>
+            </div>
+            <div class="breakdown-pts">25 Marks</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="notice-card oral">
+        <div class="notice-header">
+          <div>
+            <div class="course-kicker" style="margin-bottom:2px;">Oral Exam &amp; Coursework Requirement</div>
+            <h2 class="notice-title">Critical Dictionary Protocol</h2>
+          </div>
+          <span class="score-badge" style="background:var(--surface-container-high);border-color:var(--outline);color:var(--on-surface);">Oral Assessment</span>
+        </div>
+        <ul class="protocol-list">
+          <li>
+            <i data-lucide="pen-tool" class="protocol-icon" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span><strong>Hand-Written Only:</strong> Must be written strictly by hand on <strong>large foolscap loose-leaf sheets</strong> (no computer-printed pages and no small pocket notebooks).</span>
+          </li>
+          <li>
+            <i data-lucide="arrow-down-a-z" class="protocol-icon" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span><strong>Strictly Alphabetical (A–Z):</strong> Survey lectures chronologically, then place every term into its proper letter section (omit letters with zero course terms).</span>
+          </li>
+          <li>
+            <i data-lucide="align-left" class="protocol-icon" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span><strong>Concise Definitions (1–1.5 Lines):</strong> Practice <em>brevity without loss of meaning</em> — state the exact core definition with zero filler words or padding.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="lab-nav" role="tablist" aria-label="Study Hub Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-lectures" aria-selected="true" aria-controls="panel-lectures" onclick="switchTab('lectures')">
+        <i data-lucide="layers" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Lecture Modules <span class="tab-count">5</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-mindmaps" aria-selected="false" aria-controls="panel-mindmaps" onclick="switchTab('mindmaps')">
+        <i data-lucide="git-fork" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Mind Maps <span class="tab-count">8</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-dictionary" aria-selected="false" aria-controls="panel-dictionary" onclick="switchTab('dictionary')">
+        <i data-lucide="book-a" style="width:16px;height:16px;" aria-hidden="true"></i>
+        A–Z Dictionary <span class="tab-count">79</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-essay" aria-selected="false" aria-controls="panel-essay" onclick="switchTab('essay')">
+        <i data-lucide="scroll-text" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Model Essay <span class="tab-count">25M</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+        <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+        MCQ Practice <span class="tab-count">10</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: LECTURE MODULES -->
+    <section id="panel-lectures" class="tab-panel active" role="tabpanel" aria-labelledby="tab-lectures">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Comprehensive Lecture Modules</h2>
+          <p class="section-sub">Structured curriculum breakdown from Introductory Criticism through Aristotelian Tragedy. Expand sections to study key distinctions and exam traps.</p>
+        </div>
+        <div class="lecture-pills" id="lecture-filter-bar">
+          <button type="button" class="btn btn-sm" data-active="true" onclick="filterLectureView('all', this)">All 5 Lectures</button>
+          <button type="button" class="btn btn-sm" onclick="filterLectureView('1', this)">L1: Intro</button>
+          <button type="button" class="btn btn-sm" onclick="filterLectureView('2', this)">L2: Plato</button>
+          <button type="button" class="btn btn-sm" onclick="filterLectureView('3', this)">L3: Aristotle</button>
+          <button type="button" class="btn btn-sm" onclick="filterLectureView('4', this)">L4: Tragedy</button>
+          <button type="button" class="btn btn-sm" onclick="filterLectureView('5', this)">L5: Plot &amp; Hero</button>
+        </div>
+      </div>
+
+      <div id="lectures-container" style="display:grid;gap:var(--space-lg);"></div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE MIND MAPS -->
+    <section id="panel-mindmaps" class="tab-panel" role="tabpanel" aria-labelledby="tab-mindmaps">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Interactive Theoretical Mind Maps</h2>
+          <p class="section-sub">Select a framework or lecture map, then click any node to inspect its classical definition, Greek terminology, and exam significance.</p>
+        </div>
+        <div class="lecture-pills" id="mindmap-selector-bar"></div>
+      </div>
+
+      <div class="mindmap-workspace">
+        <div class="mindmap-canvas-wrap">
+          <svg id="mindmap-svg" class="mindmap-svg" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Concept Mind Map"></svg>
+        </div>
+        <aside class="mindmap-inspector" id="mindmap-inspector">
+          <div class="inspector-kicker" id="mm-insp-kicker">Node Inspector</div>
+          <h3 class="inspector-title" id="mm-insp-title">Select a Node</h3>
+          <p class="inspector-body" id="mm-insp-desc">Click any node in the interactive concept tree to inspect its precise definition and role in Classical Literary Criticism.</p>
+          <div class="inspector-meta" id="mm-insp-meta">
+            <div><strong style="color:var(--on-surface);">Greek / Key Term:</strong> <span id="mm-insp-term" style="color:var(--tertiary);">—</span></div>
+            <div><strong style="color:var(--on-surface);">Exam Focus:</strong> <span id="mm-insp-exam" style="color:var(--on-surface-variant);">—</span></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="mm-jump-dict-btn" onclick="jumpToDictionaryFromMap()" style="display:none;">
+            <i data-lucide="search" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Find Related Term in A–Z Dictionary
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTER A-Z DICTIONARY (79 TERMS) -->
+    <section id="panel-dictionary" class="tab-panel" role="tabpanel" aria-labelledby="tab-dictionary">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Master A–Z Critical Dictionary (79 Terms)</h2>
+          <p class="section-sub">Concise 1–1.5 line definitions calibrated for foolscap handwritten transcription and oral examination recall. Letters K and Q contain no syllabus terms.</p>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="oral-drill-btn" onclick="toggleOralDrill(this)">
+            <i data-lucide="eye-off" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Oral Drill Mode: Off
+          </button>
+        </div>
+      </div>
+
+      <div class="dict-controls">
+        <div class="dict-input-row">
+          <div class="field-group">
+            <label class="field-label" for="dict-search">Search Terms or Definitions</label>
+            <input type="search" id="dict-search" class="input-control" placeholder="Type e.g. Mimesis, Catharsis, Eikasia, Hamartia…" oninput="filterDictionary()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dict-lecture-filter">Filter by Lecture</label>
+            <select id="dict-lecture-filter" class="select-control" onchange="filterDictionary()">
+              <option value="all">All Lectures (79 Terms)</option>
+              <option value="L1">Lecture 1: Introductory</option>
+              <option value="L2">Lecture 2: Plato’s Legacy</option>
+              <option value="L3">Lecture 3: Aristotle’s Poetics</option>
+              <option value="L4">Lecture 4: Tragedy &amp; Catharsis</option>
+              <option value="L5">Lecture 5: Plot &amp; Tragic Hero</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="clearDictionaryFilters()">Clear Filters</button>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:var(--space-xs);">Alphabetical Index (A–U)</div>
+          <div class="alpha-bar" id="alpha-bar"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-muted);">
+          <span id="dict-showing-count">Showing 79 of 79 terms</span>
+          <span>Tip: In Oral Drill Mode, definitions are blurred — recite aloud in 1–2 sentences, then click to verify.</span>
+        </div>
+      </div>
+
+      <div class="dict-grid" id="dict-grid"></div>
+    </section>
+
+    <!-- TAB 4: MODEL ESSAY (25 MARKS) -->
+    <section id="panel-essay" class="tab-panel" role="tabpanel" aria-labelledby="tab-essay">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">25-Mark Model Essay</h2>
+          <p class="section-sub">A disciplined ~1,000-word analytical model essay structured for maximum clarity, textual precision, and contemporary synthesis.</p>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="toggle-essay-terms-btn" onclick="toggleEssayTerms(this)">
+            <i data-lucide="highlighter" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Highlight Critical Terms
+          </button>
+        </div>
+      </div>
+
+      <div class="essay-layout">
+        <article class="essay-paper" id="essay-paper">
+          <div class="essay-header">
+            <div class="course-kicker">Exam Prompt · 25 Marks</div>
+            <h3 class="essay-title">Is Classical Theory Still Relevant Today? The Living Architecture of Literary Criticism</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm);">
+              <span class="meta-pill">~980 Words</span>
+              <span class="meta-pill">5 Structured Sections</span>
+              <span class="meta-pill burgundy">Plato · Aristotle · Contemporary Media</span>
+            </div>
+          </div>
+
+          <div class="essay-section">
+            <h3>Introduction: The Living Architecture of Classical Theory</h3>
+            <p>More than two millennia after Athens debated the civic power of tragic drama, classical literary theory remains the foundational grammar of narrative criticism. Rather than functioning as an antiquarian museum piece, the dialogue between Plato and Aristotle established the enduring poles of every modern debate over art’s truth, ethics, and architecture. To think classically is to evaluate works both aesthetically and through rigorous theoretical lenses—moving beyond impressionistic taste toward reasoned, evidence-based judgment. Because human storytelling continues to wrestle with illusion, causality, moral frailty, and emotional release, classical theory is not merely relevant today; it remains the indispensable operating system beneath contemporary media criticism, screenwriting, and cultural ethics.</p>
+          </div>
+
+          <div class="essay-section">
+            <h3>I. The Platonic Legacy in the Digital Age</h3>
+            <p>Plato’s radical skepticism toward artistic <span class="essay-term" data-term="Mimesis">mimesis</span> in Book X of the <em>Republic</em> finds an urgent, literal rebirth in twenty-first-century digital media. Plato argued that the artist operates at a third remove from eternal <span class="essay-term" data-term="Ideas (Forms)">Ideas</span>—imitating mere physical appearances rather than rational truth—and thereby confines audiences to <span class="essay-term" data-term="Eikasia">eikasia</span>, the lowest rung on his scale of knowledge, where shadows are mistaken for reality. Today, algorithmic echo chambers, deepfakes, hyper-curated social feeds, and immersive virtual reality construct precisely the shadow-cave Plato feared: simulated images capable of shaping belief without grounding in <span class="essay-term" data-term="Logos">logos</span>.</p>
+            <p>Equally pertinent is Plato’s controversial defense of <span class="essay-term" data-term="Censorship">censorship</span> and his warning against art’s anti-cathartic manipulation of emotion. When Plato banished unrestrained poets from the ideal polis, he recognized that aesthetic form is never politically neutral; art educates the soul before reason matures. Modern debates over hate-speech moderation, disinformation regulation, age ratings, and violent video games directly replay Plato’s core question: should society subordinate artistic freedom to the psychological and civic welfare of the state? Even when modern critics reject Plato’s banishment of fiction, every ethical critique of media propaganda or ideological distortion still argues inside Platonic categories.</p>
+          </div>
+
+          <div class="essay-section">
+            <h3>II. The Aristotelian Engine of Storytelling</h3>
+            <p>Whereas Plato distrusted poetry’s illusions, Aristotle’s <em>Poetics</em> furnished a scientific, teleological defense of narrative craft that still powers contemporary cinema, television, and fiction. Aristotle contended that poetry is superior to history because history records mere particular facts, whereas poetry reveals <span class="essay-term" data-term="Universal Truth">universal truth</span>—what may happen according to the law of probability (<span class="essay-term" data-term="Eikos (Probability)">eikos</span>) and necessity (<span class="essay-term" data-term="Necessity (Anagkaion)">anagkaion</span>). Modern Hollywood screenwriting manuals and prestige television rooms remain explicitly Aristotelian in their insistence that <span class="essay-term" data-term="Mythos (Plot)">mythos</span> (plot) is the soul of drama, and that character (<span class="essay-term" data-term="Ethos (Character)">ethos</span>) emerges meaningfully only through deliberate moral choice (<span class="essay-term" data-term="Proairesis">proairesis</span>) under pressure.</p>
+            <p>Every tightly constructed modern thriller or drama relies on Aristotle’s strict causal distinction between <em>propter hoc</em> (events occurring because of prior actions) and <em>post hoc</em> (mere episodic succession). When modern audiences criticize a film for “lazy writing” or contrived endings, they are invoking Aristotle’s rejection of the <span class="essay-term" data-term="Deus ex Machina">deus ex machina</span>—demanding that resolutions arise organically from internal plot logic rather than external coincidence. Likewise, modern twist-driven cinema depends on Aristotle’s mechanics of the <span class="essay-term" data-term="Complex Plot">complex plot</span>: <span class="essay-term" data-term="Peripeteia">peripeteia</span> (an ironic reversal where an action backfires) paired seamlessly with <span class="essay-term" data-term="Anagnorisis">anagnorisis</span> (a shattering recognition from ignorance to truth). Even Aristotle’s hierarchy of the six elements warns contemporary blockbusters that dazzling <span class="essay-term" data-term="Opsis (Spectacle)">opsis</span> (CGI spectacle) can never compensate for a hollow plot.</p>
+          </div>
+
+          <div class="essay-section">
+            <h3>III. The Tragic Hero &amp; Catharsis in Modern Culture</h3>
+            <p>Aristotle’s portrait of the ideal tragic hero—a figure of stature who occupies the moral middle ground (<span class="essay-term" data-term="Aurea Mediocritas">aurea mediocritas</span>) and falls not through pure depravity, but through <span class="essay-term" data-term="Hamartia">hamartia</span> (an error in judgment) and <span class="essay-term" data-term="Hubris">hubris</span>—explains the magnetic grip of modern antiheroes. In acclaimed series such as <em>Breaking Bad</em>, Walter White’s catastrophe is compelling precisely because he begins neither as an untouchable saint nor a cartoonish villain; his prideful refusal of charity and fatal miscalculations trigger an inevitable causal chain that mirrors Sophocles’ <em>Oedipus Rex</em>. Audiences recognize their own latent human <span class="essay-term" data-term="Frailty">frailty</span> in his descent.</p>
+            <p>Through this identification, contemporary drama and even psychological horror continue to deliver <span class="essay-term" data-term="Catharsis">catharsis</span>—the cognitive and emotional purgation of pity and fear. Far from inducing irrational paralysis as Plato feared, confronting staged suffering in a safe aesthetic frame allows modern audiences to externalize anxiety, experience shared vulnerability, and achieve spiritual renewal. What Aristotle identified as the highest mimetic pleasure—learning through pity and fear—explains why audiences voluntarily flock to devastating stories of grief, war, and moral reckoning.</p>
+          </div>
+
+          <div class="essay-section">
+            <h3>Conclusion: The Universal Compass of Narrative Art</h3>
+            <p>Classical literary theory endures because it addresses permanent realities of human cognition, ethics, and form. Plato remains the inescapable conscience of media ethics, forcing every generation to confront the deceptive power of images over truth. Aristotle remains the master architect of narrative structure, demonstrating how causal plots, flawed heroes, and emotional catharsis transform chaotic experience into intelligible meaning. Although modern schools—from formalism to cultural studies—have expanded the critical vocabulary, they continue to orbit the foundational questions posed in Athens. Classical theory is therefore not a relic of antiquity, but the enduring compass by which we still read, critique, and create art.</p>
+          </div>
+        </article>
+
+        <aside class="essay-sidebar">
+          <div class="sidebar-card">
+            <div class="inspector-kicker">25-Mark Exam Self-Check</div>
+            <h4 style="font-family:var(--font-headline);font-size:1.25rem;margin:0;color:var(--on-surface);">Examiner’s Grading Rubric</h4>
+            <p style="font-size:0.85rem;color:var(--on-surface-variant);margin:0;">Check off each structural pillar as you rehearse writing this essay under timed exam conditions:</p>
+            <div id="essay-rubric-list" style="display:grid;gap:var(--space-xs);"></div>
+          </div>
+
+          <div class="sidebar-card" id="essay-term-card">
+            <div class="inspector-kicker">Term Lookup</div>
+            <h4 id="essay-term-title" style="font-family:var(--font-headline);font-size:1.25rem;margin:0;color:var(--on-surface);">Interactive Glossary Bridge</h4>
+            <p id="essay-term-def" style="font-size:0.875rem;color:var(--on-surface-variant);margin:0;">Enable <strong>Highlight Critical Terms</strong> and click any highlighted term inside the essay to inspect its concise oral-exam definition.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 5: PRACTICE MCQ QUIZ -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Practice Exam Simulator (10 MCQs)</h2>
+          <p class="section-sub">Model questions drawn from Classical Theory exam banks covering Lectures 1–5. Instant feedback &amp; theoretical rationales included.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-quiz-btn" onclick="handleResetQuiz(this)">
+          Reset Quiz
+        </button>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-scoreboard">
+          <div style="display:flex;gap:var(--space-xl);flex-wrap:wrap;align-items:center;">
+            <div>
+              <div class="telemetry-label">Answered</div>
+              <div class="stat-val" id="quiz-answered">0 / 10</div>
+            </div>
+            <div>
+              <div class="telemetry-label">Correct Score</div>
+              <div class="stat-val accent" id="quiz-score">0 / 10</div>
+            </div>
+            <div>
+              <div class="telemetry-label">Projected 50-Mark MCQ Equivalent</div>
+              <div class="stat-val" id="quiz-projected">0 / 50</div>
+            </div>
+          </div>
+          <div style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-variant);" id="quiz-status-msg">
+            Select an option on any question below for immediate evaluation.
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA STORE (All strings backtick-quoted per Defensive JS guidelines)
+       ========================================================================= */
+
+    const LECTURES_DATA = [
+      {
+        id: `1`,
+        num: `Lecture 01`,
+        title: `Introductory Lecture: Foundations of Literary Criticism`,
+        summary: `Establishes what literary criticism is (an opinion supported by evidence), its strict four-phase methodology, the contrast between educated sensibility and impressionistic taste, and essential critical terminology.`,
+        sections: [
+          {
+            tag: `Core Definition`,
+            title: `What Literary Criticism Is — and Is Not`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Evidence-Based Argument</h4>
+                  <p>Literary criticism is an <strong>opinion supported by evidence</strong> relating to theme, style, setting, or historical/political context—engaging in reasoned study, comparison, analysis, interpretation, and evaluation.</p>
+                </div>
+                <div class="concept-box">
+                  <h4>What It Rejects</h4>
+                  <p>It is <strong>NOT</strong> mere fault-finding, plot summary, unverified opinion, emotional reaction, or purely impressionistic/subjective estimation.</p>
+                </div>
+              </div>
+              <div class="exam-callout"><strong>Exam Trap:</strong> Always select “opinion supported by evidence” or “verified opinion” over “neutral estimation” or “impressionistic response” in MCQs.</div>
+            `
+          },
+          {
+            tag: `Methodology`,
+            title: `The Four Sequential Steps of Criticism`,
+            html: `
+              <p>Criticism follows a disciplined, non-interchangeable four-phase progression:</p>
+              <div class="step-chain">
+                <div class="step-box">
+                  <div class="step-num">Step 01</div>
+                  <div class="step-name">Description</div>
+                  <p style="margin:0;font-size:0.85rem;">Objective observation of the text’s surface features, genre, structure, and literal elements.</p>
+                </div>
+                <div class="step-box">
+                  <div class="step-num">Step 02</div>
+                  <div class="step-name">Analysis</div>
+                  <p style="margin:0;font-size:0.85rem;">Examining how parts (style, motif, diction, form) interact to produce effects.</p>
+                </div>
+                <div class="step-box">
+                  <div class="step-num">Step 03</div>
+                  <div class="step-name">Interpretation</div>
+                  <p style="margin:0;font-size:0.85rem;">Synthesizing textual evidence and context to articulate deeper thematic meaning.</p>
+                </div>
+                <div class="step-box">
+                  <div class="step-num">Step 04</div>
+                  <div class="step-name">Judgment</div>
+                  <p style="margin:0;font-size:0.85rem;">Reasoned aesthetic and value evaluation backed by articulated critical criteria.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            tag: `Aesthetics & Vocabulary`,
+            title: `Educated Sensibility, Denotation vs. Connotation & Context`,
+            html: `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Distinction</th><th>Term A</th><th>Term B</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Meaning</strong></td><td><strong>Denotation:</strong> Precise, literal dictionary definition of a word.</td><td><strong>Connotation:</strong> Wide array of positive/negative associations words naturally carry.</td></tr>
+                    <tr><td><strong>Evaluation</strong></td><td><strong>Aesthetic Judgment:</strong> Articulates reasoned grounds for evaluating artistic taste and beauty.</td><td><strong>Personal Preference / Impressionistic Taste:</strong> Mere subjective liking or disliking without evidence.</td></tr>
+                    <tr><td><strong>Architecture</strong></td><td><strong>Form / Structure:</strong> How a literary work is organized and shaped (techniques, genre conventions).</td><td><strong>Content / Theme:</strong> What the work conveys—its ideas, motifs, and underlying claims.</td></tr>
+                    <tr><td><strong>Contextualizing</strong></td><td><strong>Historical-Biographical Context:</strong> Situating a text in its era to deepen understanding.</td><td><strong>Reductionism (Avoid):</strong> Flattening a complex artwork down to a single biographical or political cause.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="exam-callout"><strong>Classical Mindset:</strong> To think classically means to think <strong>both aesthetically and through theoretical lenses</strong>. A “classic” achieves enduring excellence and is suitable for teaching—never temporary or low-quality.</div>
+            `
+          }
+        ]
+      },
+      {
+        id: `2`,
+        num: `Lecture 02`,
+        title: `Plato’s Legacy: Metaphysics, Mimesis & Censorship`,
+        summary: `Explores the first literary critic’s dualistic metaphysics (Being vs. Becoming), why poetry sits at a third remove from Truth, his Diégesis taxonomy, the Scale of Knowledge, and why Republic Book X bans unwholesome poetry.`,
+        sections: [
+          {
+            tag: `Metaphysics`,
+            title: `Being vs. Becoming & Theory of Ideas (Forms)`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Metaphysical World of Being</h4>
+                  <p>The eternal, rational world of <strong>Limit</strong> and pure <strong>Ideas (Forms)</strong>—the origin and true essence of all reality, accessed through reason (<em>logos</em>) by the philosopher escaping the Cave (<em>Republic</em> VI) or the lover ascending beauty (<em>Symposium</em>).</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Physical World of Becoming</h4>
+                  <p>The changing, chaotic, boundless world of sensory experience and material appearances. Matter lacks true structure unless penetrated by the Idea.</p>
+                </div>
+              </div>
+              <div class="exam-callout"><strong>Pivotal Role:</strong> Plato is considered the <strong>first literary critic</strong> because all subsequent critical stances are either positive or negative responses to his views.</div>
+            `
+          },
+          {
+            tag: `Mimesis & Epistemology`,
+            title: `Third Remove from Truth & The Scale of Knowledge`,
+            html: `
+              <p>In <em>Republic</em> Book X, Plato degrades artistic <em>mimesis</em> as a shadow of a shadow—operating three degrees away from ideal truth:</p>
+              <div class="step-chain">
+                <div class="step-box">
+                  <div class="step-num">1st Reality</div>
+                  <div class="step-name">Ideas / Forms</div>
+                  <p style="margin:0;font-size:0.85rem;">Ideal Bed created by God / Demiurge (Cosmical Mimesis).</p>
+                </div>
+                <div class="step-box">
+                  <div class="step-num">2nd Remove</div>
+                  <div class="step-name">Natural &amp; Crafted Objects</div>
+                  <p style="margin:0;font-size:0.85rem;">Physical bed built by the Artificer / Carpenter (Technical Mimesis).</p>
+                </div>
+                <div class="step-box">
+                  <div class="step-num">3rd Remove</div>
+                  <div class="step-name">Artistic Imitation</div>
+                  <p style="margin:0;font-size:0.85rem;">Painted or poetic bed by the Artist—an illusion of appearance (Artistic Mimesis).</p>
+                </div>
+              </div>
+              <p style="margin-top:var(--space-md);"><strong>Ascending Scale of Knowledge (Republic VI):</strong> <em>Eikasia</em> (sensory imaging of shadows — where poets are confined) → <em>Pistis</em> (faith in physical permanence) → <em>Dianoia</em> (discursive mathematical understanding) → <em>Noesis</em> (true intuitive knowledge of Ideas).</p>
+            `
+          },
+          {
+            tag: `Taxonomy & Ethics`,
+            title: `Diégesis Taxonomy, Censorship & Anti-Cathartic Impact`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Three Modes of Diégesis</h4>
+                  <p><strong>1. Simple Narration:</strong> Poet speaks in his own person (dithyramb).<br><strong>2. Imitative Narration:</strong> Poet assumes other voices/personalities (tragedy/comedy).<br><strong>3. Mixed Narration:</strong> Combines both (epic poetry).</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Icastic vs. Fantastic (Sophist)</h4>
+                  <p><strong>Icastic:</strong> Making likenesses of actual things.<br><strong>Fantastic:</strong> Creating illusory images of non-existent or distorted things—condemned by Plato as harmful, alongside his rejection of <strong>perspectivism</strong>.</p>
+                </div>
+              </div>
+              <div class="exam-callout"><strong>Anti-Cathartic Warning:</strong> Unlike Aristotle, Plato believed tragic poetry waters and feeds irrational passions (grief, fear, lust), weakening reason and harming the soul and state—justifying strict <strong>censorship</strong> and banishment of poets from the Republic.</div>
+            `
+          }
+        ]
+      },
+      {
+        id: `3`,
+        num: `Lecture 03`,
+        title: `Aristotle’s Poetics & Teleological Defense`,
+        summary: `Examines Aristotle—disciple of Plato, tutor of Alexander the Great, and the first scientific critic—defending poetry via teleology, cognitive pleasure, and poetry’s superiority over history.`,
+        sections: [
+          {
+            tag: `Teleology`,
+            title: `Bringing Ideas Down to Earth: Physis vs. Nomos`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Teleology (Telos)</h4>
+                  <p>Aristotle views natural and artistic processes as goal-oriented toward an inherent end (<em>telos</em>). Unlike Plato’s transcendent heaven, Ideas reside inside physical things as their essential form.</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Physis vs. Nomos</h4>
+                  <p>Rather than treating art as mere arbitrary custom (<em>nomos</em>), the <em>Poetics</em> investigates the natural, formal causes (<em>physis</em>) of poetry—tracing how genres evolved from Homer and dithyrambs to reach their highest perfection in <strong>Tragedy</strong>.</p>
+                </div>
+              </div>
+              <div class="exam-callout"><strong>Textual Note:</strong> Aristotle’s <em>Poetics</em> was NOT originally written as a polished book for publication—it survives as dense lecture notes.</div>
+            `
+          },
+          {
+            tag: `Human Activity`,
+            title: `Theoría, Práxis, and Poíesis & Poetry vs. History`,
+            html: `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Human Sphere</th><th>Greek Term</th><th>Domain &amp; Function</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Thought</strong></td><td><em>Theoría</em></td><td>Contemplation and rational knowledge (philosophy, science).</td></tr>
+                    <tr><td><strong>Action</strong></td><td><em>Práxis</em></td><td>Moral conduct, ethics, and civic politics.</td></tr>
+                    <tr><td><strong>Production</strong></td><td><em>Poíesis</em></td><td>Making and craftsmanship—where Poetry and the arts belong under <em>mimesis</em>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="concept-box" style="margin-top:var(--space-md);">
+                <h4>Why Poetry Is Superior to History (Poetics IX)</h4>
+                <p><strong>History</strong> relates particular facts—<em>what has happened</em> (e.g., what Alcibiades did). <strong>Poetry</strong> relates universal truths—<em>what may happen</em> according to the law of probability or necessity, making poetry more philosophical and serious than history.</p>
+              </div>
+            `
+          },
+          {
+            tag: `Cognitive Mimesis`,
+            title: `Mimesis as Rational Learning & Classification Criteria`,
+            html: `
+              <p>Against Plato’s charge of irrational deception, Aristotle grounds poetry in humanity’s natural instinct for imitation and learning. Aesthetic pleasure is <strong>cognitive</strong>—an intellectual synthesis of recognition and emotion.</p>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>1. Medium</h4>
+                  <p>Rhythm, melody/music, and formal metre (used together or separately).</p>
+                </div>
+                <div class="concept-box">
+                  <h4>2. Object</h4>
+                  <p>“Men in action”—depicted as better than average (Epic/Tragedy), worse (Iambic/Comedy), or true to life.</p>
+                </div>
+                <div class="concept-box">
+                  <h4>3. Mode</h4>
+                  <p>Narrative (Epic/Iambic) versus Dramatic action on stage (Tragedy/Comedy).</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: `4`,
+        num: `Lecture 04`,
+        title: `The Six Elements of Tragedy & Catharsis`,
+        summary: `Dissects Aristotle’s formal definition of tragedy in Poetics VI, ranks the six formative constituents from Mythos to Opsis, and explains how Catharsis purges pity and fear.`,
+        sections: [
+          {
+            tag: `Definition`,
+            title: `Aristotle’s Definition of Tragedy (Poetics VI)`,
+            html: `
+              <div class="concept-box" style="border-left:3px solid var(--primary);">
+                <h4>Canonical Formulation</h4>
+                <p style="font-style:italic;color:var(--on-surface);">“Tragedy is an imitation of an action that is serious, complete, and of a certain magnitude; in language embellished with each kind of artistic ornament, the several kinds being found in separate parts of the play; in the form of action, not of narrative; through pity and fear effecting the proper purgation [<strong>catharsis</strong>] of these emotions.”</p>
+              </div>
+            `
+          },
+          {
+            tag: `Hierarchy`,
+            title: `The Six Formative Elements Ordered by Priority`,
+            html: `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Priority</th><th>Element (Greek)</th><th>Aristotelian Role</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1</strong></td><td><strong>Plot (<em>Mythos</em>)</strong></td><td><strong>The Soul of Tragedy.</strong> The causal arrangement of incidents; tragedy is an imitation of action, not of men alone.</td></tr>
+                    <tr><td><strong>2</strong></td><td><strong>Character (<em>Ethos</em>)</strong></td><td>Moral disposition revealed through deliberate choice (<em>proairesis</em>)—what a character chooses to pursue or avoid.</td></tr>
+                    <tr><td><strong>3</strong></td><td><strong>Thought (<em>Dianoia</em>)</strong></td><td>The intellectual/rhetorical power of characters to prove a thesis or express a universal maxim.</td></tr>
+                    <tr><td><strong>4</strong></td><td><strong>Diction (<em>Lexis</em>)</strong></td><td>Expression of meaning through metrical and artistic words, metaphor, and elevated style.</td></tr>
+                    <tr><td><strong>5</strong></td><td><strong>Choric Song (<em>Melopoeia</em>)</strong></td><td>Musical composition; the greatest of the sensory embellishments in tragedy.</td></tr>
+                    <tr><td><strong>6</strong></td><td><strong>Spectacle (<em>Opsis</em>)</strong></td><td>Stage setting, costumes, and visual effects; the <strong>least artistic</strong> element, belonging more to stagecraft than to poetry.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            tag: `Function`,
+            title: `Catharsis of Pity and Fear`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Pity (<em>Eleos</em>) &amp; Fear (<em>Phobos</em>)</h4>
+                  <p><strong>Pity</strong> is aroused by undeserved or disproportionate misfortune; <strong>Fear</strong> is aroused when the sufferer resembles us enough that we recognize our own vulnerability.</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Purgation &amp; Spiritual Renewal</h4>
+                  <p><strong>Catharsis</strong> purifies and purges pent-up emotions through art—bringing spiritual renewal, release from tension, and externalization of inner fears and anxiety.</p>
+                </div>
+              </div>
+              <div class="exam-callout"><strong>Superior Craft:</strong> Fear and pity should arise from the <strong>inner structure of the plot</strong> rather than cheap visual spectacle (<em>Opsis</em>).</div>
+            `
+          }
+        ]
+      },
+      {
+        id: `5`,
+        num: `Lecture 05`,
+        title: `Plot Structure & The Ideal Tragic Hero`,
+        summary: `Analyzes Simple vs. Complex vs. Episodic plots, the mechanics of Peripeteia, Anagnorisis, and Pathos, the causal law of Probability & Necessity, and Oedipus Rex as the benchmark tragic hero.`,
+        sections: [
+          {
+            tag: `Plot Taxonomy`,
+            title: `Simple, Complex & Episodic Plots + Plot Mechanics`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Simple vs. Complex vs. Episodic</h4>
+                  <p><strong>Simple:</strong> Single continuous fortune change without reversal or recognition.<br><strong>Complex (Best):</strong> Fortune change with <em>Peripeteia</em> and/or <em>Anagnorisis</em>.<br><strong>Episodic (Worst):</strong> Events follow one another without probable or necessary causal links.</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Peripeteia, Anagnorisis &amp; Pathos</h4>
+                  <p><strong>Peripeteia:</strong> Sudden reversal where action yields the opposite of its intent.<br><strong>Anagnorisis:</strong> Shift from ignorance to knowledge (best when simultaneous with reversal, as in <em>Oedipus Rex</em>).<br><strong>Pathos:</strong> Destructive/painful suffering on stage.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            tag: `Causality`,
+            title: `Probability & Necessity vs. Deus ex Machina`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>Propter Hoc vs. Post Hoc</h4>
+                  <p>Under <strong>Eikos</strong> (probability) and <strong>Anagkaion</strong> (necessity), incidents must arise <em>propter hoc</em> (<strong>because of</strong> preceding action)—never merely <em>post hoc</em> (<strong>after</strong> preceding action by chance).</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Rejection of Deus ex Machina</h4>
+                  <p>Literally “god from the machine.” Aristotle bans artificial, supernatural, or irrational external rescues; tragic resolution must emerge logically from inside the plot.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            tag: `Tragic Hero`,
+            title: `Four Character Requirements, Hamartia & Oedipus Rex`,
+            html: `
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h4>4 Traits of Character</h4>
+                  <p>1. <strong>Goodness / High Stature</strong> (noble, better than average).<br>2. <strong>Propriety / Decorum</strong> (fitting rank/type).<br>3. <strong>True to Life</strong> (realistic human frailty).<br>4. <strong>Consistency</strong> (even in inconsistency).</p>
+                </div>
+                <div class="concept-box">
+                  <h4>Aurea Mediocritas, Hamartia &amp; Hubris</h4>
+                  <p>Occupying the moral middle ground (neither pure saint nor depraved villain), the hero falls through <strong>Hamartia</strong> (fatal error in judgment/ignorance) and <strong>Hubris</strong> (excessive pride)—perfected in Sophocles’ <em>Oedipus Rex</em>.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    const MINDMAPS_DATA = {
+      l1: {
+        label: `L1: Criticism Framework`,
+        nodes: [
+          { id: `root`, x: 280, y: 20, w: 200, h: 52, root: true, title: `Literary Criticism`, sub: `Evidence-Based Study`, greek: `Kritikos (Discernment)`, exam: `Opinion supported by evidence—NOT fault-finding or plot summary.`, termRef: `Literary Criticism` },
+          { id: `n1`, x: 30, y: 140, w: 165, h: 48, title: `1. Description`, sub: `Phase I: Observation`, greek: `Surface Features`, exam: `First strict step in the 4-phase critical method.`, termRef: `Description` },
+          { id: `n2`, x: 208, y: 140, w: 165, h: 48, title: `2. Analysis`, sub: `Phase II: Mechanics`, greek: `Form, Style, Motif`, exam: `Examines how literary parts work together.`, termRef: `Analysis` },
+          { id: `n3`, x: 386, y: 140, w: 165, h: 48, title: `3. Interpretation`, sub: `Phase III: Meaning`, greek: `Context + Evidence`, exam: `Synthesizes theme without biographical reductionism.`, termRef: `Interpretation` },
+          { id: `n4`, x: 564, y: 140, w: 165, h: 48, title: `4. Judgment`, sub: `Phase IV: Evaluation`, greek: `Aesthetic Value`, exam: `Reasoned assessment via educated sensibility.`, termRef: `Judgment (Evaluation)` },
+          { id: `n5`, x: 75, y: 270, w: 185, h: 52, title: `Denotation vs. Connotation`, sub: `Literal vs. Associative`, greek: `Critical Language`, exam: `Distinguishes dictionary literalism from implied nuances.`, termRef: `Connotation` },
+          { id: `n6`, x: 288, y: 270, w: 185, h: 52, title: `Educated Sensibility`, sub: `vs. Impressionistic Taste`, greek: `Aesthetics`, exam: `Articulates reasons rather than mere personal liking.`, termRef: `Educated Sensibility` },
+          { id: `n7`, x: 500, y: 270, w: 185, h: 52, title: `Non-Reductionism`, sub: `Context without Flattening`, greek: `Historical Context`, exam: `Avoids reducing complex art to one biographical cause.`, termRef: `Reductionism` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` }, { from: `root`, to: `n3` }, { from: `root`, to: `n4` },
+          { from: `n1`, to: `n5`, accent: true }, { from: `n2`, to: `n6`, accent: true }, { from: `n3`, to: `n7`, accent: true }, { from: `n4`, to: `n6`, accent: true }
+        ]
+      },
+      l2: {
+        label: `L2: Plato’s Metaphysics`,
+        nodes: [
+          { id: `root`, x: 275, y: 20, w: 210, h: 52, root: true, title: `Realm of Ideas (Being)`, sub: `1st Reality · Demiurge`, greek: `Logos / Noesis`, exam: `Eternal, unchanging rational Forms accessed by philosophy.`, termRef: `Ideas (Forms)` },
+          { id: `n1`, x: 80, y: 135, w: 180, h: 50, title: `Physical World (Becoming)`, sub: `2nd Remove · Artificer`, greek: `Technical Mimesis`, exam: `Sensory copy of the ideal Form (e.g., carpenter’s bed).`, termRef: `Becoming (World of)` },
+          { id: `n2`, x: 490, y: 135, w: 190, h: 50, title: `Scale of Knowledge`, sub: `Republic Book VI`, greek: `Eikasia → Noesis`, exam: `Poets are trapped at Eikasia (lowest shadow imaging).`, termRef: `Eikasia` },
+          { id: `n3`, x: 80, y: 245, w: 180, h: 52, title: `Artistic Mimesis`, sub: `3rd Remove from Truth`, greek: `Shadow of a Shadow`, exam: `Poetry imitates sensory appearances without true knowledge.`, termRef: `Mimesis` },
+          { id: `n4`, x: 290, y: 245, w: 180, h: 52, title: `Diégesis Taxonomy`, sub: `Simple · Imitative · Mixed`, greek: `Classification of Speech`, exam: `Classifies narrative voice vs. dramatic impersonation.`, termRef: `Diégesis` },
+          { id: `n5`, x: 500, y: 245, w: 185, h: 52, title: `Censorship & Anti-Catharsis`, sub: `Republic Book X`, greek: `Moral & Civic Welfare`, exam: `Art feeds irrational passions, justifying state censorship.`, termRef: `Censorship` },
+          { id: `n6`, x: 280, y: 355, w: 200, h: 50, title: `Icastic vs. Fantastic`, sub: `Sophist Distinction`, greek: `No Perspectivism`, exam: `Plato condemns fantastic illusion and rejects perspectivism.`, termRef: `Fantastic Mimesis` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` }, { from: `n1`, to: `n3` },
+          { from: `n3`, to: `n4`, accent: true }, { from: `n2`, to: `n5`, accent: true }, { from: `n3`, to: `n6`, accent: true }
+        ]
+      },
+      l3: {
+        label: `L3: Aristotle’s Defense`,
+        nodes: [
+          { id: `root`, x: 270, y: 20, w: 220, h: 52, root: true, title: `Aristotle’s Poetics`, sub: `First Scientific Critic`, greek: `Teleology (Telos)`, exam: `Ideas dwell inside physical reality; art develops toward Tragedy.`, termRef: `Poetics` },
+          { id: `n1`, x: 40, y: 140, w: 195, h: 50, title: `Human Activity Triad`, sub: `Theoría · Práxis · Poíesis`, greek: `Poíesis = Making`, exam: `Places Poetry under rational production (mimesis).`, termRef: `Poiesis` },
+          { id: `n2`, x: 280, y: 140, w: 200, h: 50, title: `Poetry vs. History`, sub: `Poetics Chapter IX`, greek: `Universal vs. Particular`, exam: `Poetry is more philosophical—shows what MAY happen.`, termRef: `Universal Truth` },
+          { id: `n3`, x: 525, y: 140, w: 195, h: 50, title: `Physis vs. Nomos`, sub: `Organic Form vs. Custom`, greek: `Formal Causes`, exam: `Literature follows inherent organic laws, not mere convention.`, termRef: `Physis` },
+          { id: `n4`, x: 110, y: 280, w: 230, h: 54, title: `Cognitive Pleasure`, sub: `Learning via Mimesis`, greek: `Rational + Emotional`, exam: `Refutes Plato: imitation yields intellectual recognition and joy.`, termRef: `Mimesis` },
+          { id: `n5`, x: 420, y: 280, w: 230, h: 54, title: `3 Criteria of Imitation`, sub: `Medium · Object · Mode`, greek: `Men in Action`, exam: `Defines genres (Tragedy, Comedy, Epic, Iambic) systematically.`, termRef: `Genre` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` }, { from: `root`, to: `n3` },
+          { from: `n1`, to: `n4`, accent: true }, { from: `n2`, to: `n4`, accent: true }, { from: `n3`, to: `n5`, accent: true }
+        ]
+      },
+      l4: {
+        label: `L4: Six Elements`,
+        nodes: [
+          { id: `root`, x: 270, y: 20, w: 220, h: 52, root: true, title: `Tragedy (Poetics VI)`, sub: `Serious, Complete Action`, greek: `6 Constituent Elements`, exam: `Effects catharsis of pity and fear through dramatic action.`, termRef: `Catharsis` },
+          { id: `n1`, x: 45, y: 135, w: 195, h: 50, title: `1. Mythos (Plot)`, sub: `Highest Priority · Soul`, greek: `Arrangement of Incidents`, exam: `Primary element—tragedy can exist without character, never plot.`, termRef: `Mythos (Plot)` },
+          { id: `n2`, x: 280, y: 135, w: 200, h: 50, title: `2. Ethos (Character)`, sub: `Revealed via Choice`, greek: `Proairesis`, exam: `Moral quality proven by deliberate choices under crisis.`, termRef: `Ethos (Character)` },
+          { id: `n3`, x: 520, y: 135, w: 195, h: 50, title: `3. Dianoia (Thought)`, sub: `Rhetorical Argument`, greek: `Universal Maxims`, exam: `How characters argue, prove points, or state general truths.`, termRef: `Dianoia` },
+          { id: `n4`, x: 45, y: 255, w: 195, h: 50, title: `4. Lexis (Diction)`, sub: `Artistic Language`, greek: `Metre & Metaphor`, exam: `Verbal expression and embellished poetic language.`, termRef: `Lexis (Diction)` },
+          { id: `n5`, x: 280, y: 255, w: 200, h: 50, title: `5. Melopoeia (Song)`, sub: `Choric Embellishment`, greek: `Musical Rhythm`, exam: `Greatest of the sensory ornaments accompanying action.`, termRef: `Melopoeia (Song)` },
+          { id: `n6`, x: 520, y: 255, w: 195, h: 50, title: `6. Opsis (Spectacle)`, sub: `Lowest Priority`, greek: `Stagecraft Only`, exam: `Least artistic; true tragedy moves us even when read aloud.`, termRef: `Opsis (Spectacle)` },
+          { id: `n7`, x: 245, y: 360, w: 270, h: 52, title: `Catharsis of Pity & Fear`, sub: `Purgation & Spiritual Renewal`, greek: `Eleos & Phobos`, exam: `Externalizes inner anxiety and releases tension via plot.`, termRef: `Catharsis` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` }, { from: `root`, to: `n3` },
+          { from: `n1`, to: `n4` }, { from: `n2`, to: `n5` }, { from: `n3`, to: `n6` },
+          { from: `n1`, to: `n7`, accent: true }, { from: `n2`, to: `n7`, accent: true }
+        ]
+      },
+      l5: {
+        label: `L5: Plot & Hero`,
+        nodes: [
+          { id: `root`, x: 270, y: 20, w: 220, h: 52, root: true, title: `Complex Tragic Engine`, sub: `Benchmark: Oedipus Rex`, greek: `Eikos & Anagkaion`, exam: `Tight causal chain producing inevitable tragic downfall.`, termRef: `Complex Plot` },
+          { id: `n1`, x: 40, y: 135, w: 195, h: 50, title: `Peripeteia (Reversal)`, sub: `Intended vs. Actual Outcome`, greek: `Sudden Turn`, exam: `Action produces the opposite of what the hero intended.`, termRef: `Peripeteia` },
+          { id: `n2`, x: 280, y: 135, w: 200, h: 50, title: `Anagnorisis (Recognition)`, sub: `Ignorance → Knowledge`, greek: `Kinship Discovery`, exam: `Best when simultaneous with Peripeteia (Oedipus’ lineage).`, termRef: `Anagnorisis` },
+          { id: `n3`, x: 525, y: 135, w: 195, h: 50, title: `Pathos (Calamity)`, sub: `Scene of Suffering`, greek: `Agony & Ruin`, exam: `Painful or destructive action eliciting pity and fear.`, termRef: `Pathos` },
+          { id: `n4`, x: 75, y: 255, w: 265, h: 50, title: `Propter Hoc (Not Post Hoc)`, sub: `Rejects Deus ex Machina`, greek: `Causal Necessity`, exam: `Events happen BECAUSE of prior acts, never random divine rescue.`, termRef: `Post Hoc vs. Propter Hoc` },
+          { id: `n5`, x: 420, y: 255, w: 265, h: 50, title: `Tragic Hero: Hamartia`, sub: `Aurea Mediocritas & Hubris`, greek: `Error in Judgment`, exam: `Noble yet flawed figure falling through error, not pure vice.`, termRef: `Hamartia` },
+          { id: `n6`, x: 230, y: 360, w: 300, h: 50, title: `4 Character Pillars`, sub: `Good · Propriety · True to Life · Consistent`, greek: `Ethos Standards`, exam: `Hero must be noble enough for pity and human enough for fear.`, termRef: `Propriety` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` }, { from: `root`, to: `n3` },
+          { from: `n1`, to: `n4`, accent: true }, { from: `n2`, to: `n5`, accent: true }, { from: `n5`, to: `n6` }
+        ]
+      },
+      pva: {
+        label: `Plato vs. Aristotle`,
+        nodes: [
+          { id: `root`, x: 260, y: 20, w: 240, h: 52, root: true, title: `Classical Polemic`, sub: `Two Rival Paradigms`, greek: `Republic vs. Poetics`, exam: `Every Western critical stance responds to this foundational debate.`, termRef: `Literary Theory` },
+          { id: `n1`, x: 45, y: 135, w: 280, h: 54, title: `Plato: Transcendent Ideas`, sub: `Art is 3rd Remove (Illusion)`, greek: `Eikasia · Divine Madness`, exam: `Poets imitate shadows without rational knowledge of craft.`, termRef: `Mimesis` },
+          { id: `n2`, x: 435, y: 135, w: 280, h: 54, title: `Aristotle: Immanent Forms`, sub: `Art Reveals Universal Truth`, greek: `Telos · Cognitive Mimesis`, exam: `Poetry is more philosophical than history via probability.`, termRef: `Teleology (Telos)` },
+          { id: `n3`, x: 45, y: 255, w: 280, h: 54, title: `Plato: Anti-Cathartic Danger`, sub: `Feeds Passions · Censorship`, greek: `State Welfare First`, exam: `Emotional manipulation weakens reason; poetry must be censored.`, termRef: `Censorship` },
+          { id: `n4`, x: 435, y: 255, w: 280, h: 54, title: `Aristotle: Cathartic Release`, sub: `Purgation of Pity & Fear`, greek: `Spiritual Renewal`, exam: `Tragedy safely purifies emotions and integrates learning with pleasure.`, termRef: `Catharsis` },
+          { id: `n5`, x: 220, y: 365, w: 320, h: 48, title: `Shared Premise: Mimesis`, sub: `Both define art as imitation, but diverge on value`, greek: `Artistic Representation`, exam: `Plato condemns third-degree imitation; Aristotle redefines it as men in action.`, termRef: `Imitation` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` },
+          { from: `n1`, to: `n3` }, { from: `n2`, to: `n4` },
+          { from: `n3`, to: `n5`, accent: true }, { from: `n4`, to: `n5`, accent: true }
+        ]
+      },
+      pyramid: {
+        label: `Tragedy 6-Element Pyramid`,
+        nodes: [
+          { id: `root`, x: 255, y: 18, w: 250, h: 48, root: true, title: `1. Mythos (Plot) — Soul`, sub: `Highest Artistic Element`, greek: `Causal Action`, exam: `Priority #1: Structure of incidents drives tragic effect.`, termRef: `Mythos (Plot)` },
+          { id: `n2`, x: 215, y: 92, w: 330, h: 44, title: `2. Ethos (Character via Proairesis)`, sub: `Moral Choice & Stature`, greek: `Moral Agent`, exam: `Priority #2: Subordinate to action; reveals moral will.`, termRef: `Proairesis` },
+          { id: `n3`, x: 175, y: 160, w: 410, h: 44, title: `3. Dianoia (Thought & Rhetoric)`, sub: `Argument & Universal Truth`, greek: `Intellectual Content`, exam: `Priority #3: Proving claims or uttering general truths.`, termRef: `Dianoia` },
+          { id: `n4`, x: 135, y: 228, w: 490, h: 44, title: `4. Lexis (Diction & Poetic Ornament)`, sub: `Metrical Language`, greek: `Verbal Medium`, exam: `Priority #4: Metaphor, clarity, and elevated phrasing.`, termRef: `Lexis (Diction)` },
+          { id: `n5`, x: 95, y: 296, w: 570, h: 44, title: `5. Melopoeia (Choric Song & Rhythm)`, sub: `Greatest Sensory Ornament`, greek: `Musical Medium`, exam: `Priority #5: Enhances emotional resonance of tragic speech.`, termRef: `Melopoeia (Song)` },
+          { id: `n6`, x: 55, y: 364, w: 650, h: 44, title: `6. Opsis (Spectacle — Lowest Priority)`, sub: `Visual Effects, Costumes, Stagecraft`, greek: `Least Artistic`, exam: `Priority #6: Pity & fear must NOT rely on cheap stage horror.`, termRef: `Opsis (Spectacle)` }
+        ],
+        links: [
+          { from: `root`, to: `n2` }, { from: `n2`, to: `n3` }, { from: `n3`, to: `n4` }, { from: `n4`, to: `n5` }, { from: `n5`, to: `n6` }
+        ]
+      },
+      plotdyn: {
+        label: `Plot Dynamics Chain`,
+        nodes: [
+          { id: `root`, x: 35, y: 185, w: 155, h: 66, root: true, title: `1. Noble Hero`, sub: `Aurea Mediocritas`, greek: `Stature + Frailty`, exam: `Better than average yet humanly imperfect (Oedipus).`, termRef: `Aurea Mediocritas` },
+          { id: `n1`, x: 225, y: 80, w: 170, h: 58, title: `2. Hamartia / Hubris`, sub: `Error in Judgment`, greek: `Fatal Miscalculation`, exam: `Sets the tragic causal chain into irreversible motion.`, termRef: `Hamartia` },
+          { id: `n2`, x: 225, y: 280, w: 170, h: 58, title: `3. Propter Hoc Chain`, sub: `Eikos & Anagkaion`, greek: `No Deus ex Machina`, exam: `Every crisis follows by probability and necessity.`, termRef: `Necessity (Anagkaion)` },
+          { id: `n3`, x: 435, y: 80, w: 155, h: 58, title: `4. Peripeteia`, sub: `Ironic Reversal`, greek: `Fortune Flips`, exam: `Well-meant action triggers catastrophic opposite result.`, termRef: `Peripeteia` },
+          { id: `n4`, x: 435, y: 280, w: 155, h: 58, title: `5. Anagnorisis`, sub: `Truth Revealed`, greek: `Ignorance → Knowledge`, exam: `Coincides with reversal to shatter the hero’s identity.`, termRef: `Anagnorisis` },
+          { id: `n5`, x: 615, y: 185, w: 120, h: 66, title: `6. Catharsis`, sub: `Pity & Fear`, greek: `Purgation`, exam: `Audience experiences emotional release and renewal.`, termRef: `Catharsis` }
+        ],
+        links: [
+          { from: `root`, to: `n1` }, { from: `root`, to: `n2` },
+          { from: `n1`, to: `n3` }, { from: `n2`, to: `n4` },
+          { from: `n3`, to: `n4`, accent: true },
+          { from: `n3`, to: `n5` }, { from: `n4`, to: `n5` }
+        ]
+      }
+    };
+
+    /* EXACTLY 79 TERMS FROM A TO U — CONCISE 1 TO 1.5 LINE DEFINITIONS */
+    const DICTIONARY_TERMS = [
+      { id: 1, letter: `A`, lecture: `L1`, term: `Abstract`, def: `Existing in thought or as a generalized idea apart from concrete physical objects.` },
+      { id: 2, letter: `A`, lecture: `L1`, term: `Aesthetic Judgment`, def: `Critical evaluation that articulates reasoned grounds for assessing beauty and artistic taste.` },
+      { id: 3, letter: `A`, lecture: `L1`, term: `Aesthetics`, def: `The branch of philosophy studying the idea of beauty, aesthetic value, and critical judgments of taste.` },
+      { id: 4, letter: `A`, lecture: `L5`, term: `Anagnorisis`, def: `Tragic recognition where a character passes from ignorance to knowledge, ideally coinciding with reversal.` },
+      { id: 5, letter: `A`, lecture: `L1`, term: `Analysis`, def: `The second step of criticism, examining how a text’s formal parts and techniques produce meaning.` },
+      { id: 6, letter: `A`, lecture: `L2`, term: `Artificer`, def: `The craftsman in Plato’s hierarchy who constructs physical objects by imitating eternal Ideas.` },
+      { id: 7, letter: `A`, lecture: `L5`, term: `Aurea Mediocritas`, def: `The moral golden mean occupied by the tragic hero—neither wholly virtuous nor utterly depraved.` },
+
+      { id: 8, letter: `B`, lecture: `L2`, term: `Becoming (World of)`, def: `Plato’s fluctuating, chaotic physical world of sensory appearances subject to constant change.` },
+      { id: 9, letter: `B`, lecture: `L2`, term: `Being (Realm of)`, def: `Plato’s eternal, unchanging metaphysical world of rational Limit and pure Ideas accessed by logos.` },
+
+      { id: 10, letter: `C`, lecture: `L1`, term: `Canon`, def: `The body of literary works recognized by scholars and institutions as enduringly authoritative.` },
+      { id: 11, letter: `C`, lecture: `L4`, term: `Catharsis`, def: `The purgation or purification of pity and fear through tragic art, yielding spiritual renewal.` },
+      { id: 12, letter: `C`, lecture: `L2`, term: `Censorship`, def: `Plato’s state regulation banning poetry that corrupts reason, feeds passions, or harms civic virtue.` },
+      { id: 13, letter: `C`, lecture: `L1`, term: `Claim`, def: `An arguable critical assertion about a text that must be substantiated with textual evidence.` },
+      { id: 14, letter: `C`, lecture: `L1`, term: `Classic`, def: `A work of art achieving enduring excellence, formal restraint, and lasting educational value.` },
+      { id: 15, letter: `C`, lecture: `L5`, term: `Complex Plot`, def: `Aristotle’s highest plot type, driving a change of fortune through peripeteia and/or anagnorisis.` },
+      { id: 16, letter: `C`, lecture: `L1`, term: `Connotation`, def: `The wide array of emotional, cultural, and positive or negative associations carried by a word.` },
+      { id: 17, letter: `C`, lecture: `L5`, term: `Consistency`, def: `Aristotelian character requirement that actions remain true to the figure’s established nature.` },
+
+      { id: 18, letter: `D`, lecture: `L1`, term: `Decorum`, def: `Appropriateness of style, diction, and behavior suited to a literary genre and character’s status.` },
+      { id: 19, letter: `D`, lecture: `L2`, term: `Demiurge`, def: `The divine creator in Plato’s cosmology who shapes natural beings after the eternal Ideas.` },
+      { id: 20, letter: `D`, lecture: `L1`, term: `Denotation`, def: `The precise, literal dictionary definition of a word stripped of secondary associations.` },
+      { id: 21, letter: `D`, lecture: `L5`, term: `Depravity`, def: `Deep moral corruption or wickedness, which disqualifies a villain from being a true tragic hero.` },
+      { id: 22, letter: `D`, lecture: `L1`, term: `Description`, def: `The first step of criticism, objectively observing a literary text’s surface features and structure.` },
+      { id: 23, letter: `D`, lecture: `L5`, term: `Deus ex Machina`, def: `An artificial divine or coincidental plot rescue banned by Aristotle for breaking causal necessity.` },
+      { id: 24, letter: `D`, lecture: `L4`, term: `Dianoia`, def: `Thought—the third element of tragedy, expressing characters’ arguments and universal truths.` },
+      { id: 25, letter: `D`, lecture: `L2`, term: `Diégesis`, def: `Plato’s narrative taxonomy dividing speech into simple, imitative (dramatic), and mixed modes.` },
+
+      { id: 26, letter: `E`, lecture: `L1`, term: `Educated Sensibility`, def: `Disciplined critical responsiveness uniting informed aesthetic awareness with reasoned evidence.` },
+      { id: 27, letter: `E`, lecture: `L2`, term: `Eikasia`, def: `Sensory imaging of shadows—the lowest tier on Plato’s knowledge scale, to which poets are confined.` },
+      { id: 28, letter: `E`, lecture: `L5`, term: `Eikos (Probability)`, def: `Aristotle’s rule that dramatic events must unfold as likely outcomes of human nature and action.` },
+      { id: 29, letter: `E`, lecture: `L5`, term: `Episodic Plot`, def: `Aristotle’s weakest plot type, where scenes follow one another without probable or necessary causality.` },
+      { id: 30, letter: `E`, lecture: `L4`, term: `Ethos (Character)`, def: `The second element of tragedy, representing the moral agent revealed through deliberate choice.` },
+      { id: 31, letter: `E`, lecture: `L1`, term: `Euphemism`, def: `A mild or indirect expression substituted for a harsh, unpleasant, or impolite term.` },
+
+      { id: 32, letter: `F`, lecture: `L2`, term: `Fantastic Mimesis`, def: `Plato’s term for creating illusory images of non-existent things, condemned as harmful fiction.` },
+      { id: 33, letter: `F`, lecture: `L4`, term: `Fear (Phobos)`, def: `Tragic alarm provoked when the hero’s downfall reminds the audience of their own human vulnerability.` },
+      { id: 34, letter: `F`, lecture: `L1`, term: `Form vs. Content`, def: `The critical distinction between how a work is structured stylistically and what themes it conveys.` },
+      { id: 35, letter: `F`, lecture: `L5`, term: `Frailty`, def: `Universal human weakness in judgment or character from which tragic drama originates.` },
+
+      { id: 36, letter: `G`, lecture: `L1`, term: `Generalization`, def: `An unsupported sweeping claim that ignores textual nuance, evidence, and specific context.` },
+      { id: 37, letter: `G`, lecture: `L3`, term: `Genre`, def: `A distinct literary category (tragedy, comedy, epic) defined by its mimetic medium, object, and mode.` },
+
+      { id: 38, letter: `H`, lecture: `L5`, term: `Hamartia`, def: `A fatal error in judgment or human frailty leading a noble tragic hero toward catastrophe.` },
+      { id: 39, letter: `H`, lecture: `L1`, term: `Historical-Biographical Context`, def: `Situating a work within its author’s era and culture to illuminate meaning without reductionism.` },
+      { id: 40, letter: `H`, lecture: `L5`, term: `Hubris`, def: `Excessive pride, rash arrogance, or defiance of limits that precipitates a tragic hero’s error.` },
+
+      { id: 41, letter: `I`, lecture: `L2`, term: `Icastic Mimesis`, def: `Plato’s term for faithful artistic imitation producing accurate likenesses of actual physical things.` },
+      { id: 42, letter: `I`, lecture: `L2`, term: `Ideas (Forms)`, def: `Plato’s eternal, perfect rational essences that serve as the true origin of physical reality.` },
+      { id: 43, letter: `I`, lecture: `L1`, term: `Impressionistic Taste`, def: `Purely subjective emotional reaction to art lacking articulated reasons or textual evidence.` },
+      { id: 44, letter: `I`, lecture: `L1`, term: `Interpretation`, def: `The third critical step, synthesizing analysis and context to explain a text’s deeper meaning.` },
+
+      { id: 45, letter: `J`, lecture: `L1`, term: `Judgment (Evaluation)`, def: `The fourth critical step, assessing a literary work’s aesthetic, social, or moral value with evidence.` },
+
+      { id: 46, letter: `L`, lecture: `L4`, term: `Lexis (Diction)`, def: `The fourth element of tragedy, governing metrical phrasing, metaphor, and artistic language.` },
+      { id: 47, letter: `L`, lecture: `L1`, term: `Literary Criticism`, def: `Reasoned study, analysis, interpretation, and evaluation of literature supported by textual evidence.` },
+      { id: 48, letter: `L`, lecture: `L1`, term: `Literary Theory`, def: `Systematic philosophical frameworks and lenses explaining the nature, laws, and function of literature.` },
+      { id: 49, letter: `L`, lecture: `L2`, term: `Logos`, def: `The rational principle in humanity enabling the mind to grasp Plato’s eternal realm of Ideas.` },
+
+      { id: 50, letter: `M`, lecture: `L4`, term: `Magnitude`, def: `The proper scale and unified length a tragic plot needs to be grasped as an organic whole.` },
+      { id: 51, letter: `M`, lecture: `L4`, term: `Melopoeia (Song)`, def: `Choric melody—the fifth element of tragedy and greatest of its sensory embellishments.` },
+      { id: 52, letter: `M`, lecture: `L2`, term: `Metaphysical World`, def: `Plato’s non-physical realm of eternal Forms beyond sensory appearances and material decay.` },
+      { id: 53, letter: `M`, lecture: `L2`, term: `Mimesis`, def: `Artistic imitation—condemned by Plato at a third remove from truth, defended by Aristotle as cognitive.` },
+      { id: 54, letter: `M`, lecture: `L1`, term: `Motif`, def: `A recurring image, phrase, or symbolic element that reinforces a literary work’s central theme.` },
+      { id: 55, letter: `M`, lecture: `L4`, term: `Mythos (Plot)`, def: `The arrangement of incidents—the foremost element and “soul of tragedy” in Aristotle’s Poetics.` },
+
+      { id: 56, letter: `N`, lecture: `L5`, term: `Necessity (Anagkaion)`, def: `Aristotle’s causal law requiring tragic events to follow inevitably from preceding actions.` },
+      { id: 57, letter: `N`, lecture: `L2`, term: `Noesis`, def: `The highest level of Platonic knowledge: direct, intuitive rational grasp of eternal Ideas.` },
+      { id: 58, letter: `N`, lecture: `L3`, term: `Nomos`, def: `Human customs or social conventions, contrasted with physis (inherent natural laws of form).` },
+
+      { id: 59, letter: `O`, lecture: `L1`, term: `Objective Estimation`, def: `Critical assessment grounded in verifiable textual patterns rather than private bias.` },
+      { id: 60, letter: `O`, lecture: `L5`, term: `Oedipus Rex`, def: `Sophocles’ tragedy serving as Aristotle’s supreme model of complex plot and the tragic hero.` },
+      { id: 61, letter: `O`, lecture: `L4`, term: `Opsis (Spectacle)`, def: `Stage scenery and visual effects—the sixth and least artistic constituent of Aristotelian tragedy.` },
+
+      { id: 62, letter: `P`, lecture: `L5`, term: `Pathos`, def: `A destructive or painful scene of suffering (death, wounds, agony) central to tragic emotion.` },
+      { id: 63, letter: `P`, lecture: `L5`, term: `Peripeteia`, def: `A sudden ironic reversal of fortune in which a character’s action yields its opposite outcome.` },
+      { id: 64, letter: `P`, lecture: `L2`, term: `Perspectivism`, def: `Subjective visual or ideological distortion of truth, strictly rejected by Plato in art.` },
+      { id: 65, letter: `P`, lecture: `L3`, term: `Physis`, def: `Inherent organic nature governing how literary genres develop toward their proper perfection.` },
+      { id: 66, letter: `P`, lecture: `L2`, term: `Pistis`, def: `The second tier of Plato’s knowledge scale: common faith in the permanence of physical objects.` },
+      { id: 67, letter: `P`, lecture: `L4`, term: `Pity (Eleos)`, def: `Compassion evoked by witnessing a character suffer undeserved or disproportionate misfortune.` },
+      { id: 68, letter: `P`, lecture: `L3`, term: `Poetics`, def: `Aristotle’s foundational treatise analyzing poetry as rational mimesis and defending tragedy.` },
+      { id: 69, letter: `P`, lecture: `L3`, term: `Poiesis`, def: `Productive making—the Aristotelian sphere of human activity encompassing poetry and art.` },
+      { id: 70, letter: `P`, lecture: `L5`, term: `Post Hoc vs. Propter Hoc`, def: `Mere chronological succession (after this) versus tight causal connection (because of this).` },
+      { id: 71, letter: `P`, lecture: `L3`, term: `Praxis`, def: `Practical moral and political human action, distinct from contemplation (theoría) and making (poíesis).` },
+      { id: 72, letter: `P`, lecture: `L4`, term: `Proairesis`, def: `Deliberate moral choice revealing a tragic character’s true ethos through action.` },
+      { id: 73, letter: `P`, lecture: `L5`, term: `Propriety`, def: `Conformity of a character’s conduct and speech to accepted standards of rank, gender, and morals.` },
+
+      { id: 74, letter: `R`, lecture: `L1`, term: `Reductionism`, def: `Over-simplifying a complex literary work by explaining it solely through one biographical or social cause.` },
+
+      { id: 75, letter: `S`, lecture: `L5`, term: `Simple Plot`, def: `A unified tragic action that reaches a change of fortune without reversal or recognition.` },
+      { id: 76, letter: `S`, lecture: `L1`, term: `Structure`, def: `The deliberate architectural organization of parts, scenes, and patterns within a literary work.` },
+
+      { id: 77, letter: `T`, lecture: `L3`, term: `Teleology (Telos)`, def: `Aristotle’s principle that natural and artistic forms evolve purposefully toward an inherent end.` },
+      { id: 78, letter: `T`, lecture: `L3`, term: `Theoria`, def: `Philosophical contemplation and theoretical inquiry—Aristotle’s highest sphere of human activity.` },
+
+      { id: 79, letter: `U`, lecture: `L3`, term: `Universal Truth`, def: `General human probabilities conveyed by poetry, elevating fiction above particular historical fact.` }
+    ];
+
+    const ESSAY_RUBRIC = [
+      { id: `r1`, label: `Thesis & Classical Mindset`, desc: `Defines thinking classically (aesthetic + theoretical lenses) and frames Plato/Aristotle as living poles.` },
+      { id: `r2`, label: `Platonic Digital Critique`, desc: `Applies Mimesis (3rd remove), Eikasia, and Censorship to VR, deepfakes, and media ethics.` },
+      { id: `r3`, label: `Aristotelian Narrative Craft`, desc: `Applies Universal Truth, Mythos, Propter Hoc, Peripeteia, Anagnorisis, and no Deus ex Machina.` },
+      { id: `r4`, label: `Tragic Hero & Catharsis`, desc: `Demonstrates Hamartia, Hubris, and Aurea Mediocritas (e.g., Breaking Bad) plus Catharsis.` },
+      { id: `r5`, label: `Synthesis & Academic Tone`, desc: `Concludes without plot summary or filler; balances textual rigor with contemporary clarity.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        lecture: `Lecture 01`,
+        q: `Literary criticism is mainly concerned with providing a/an ________ of works of literature.`,
+        options: [
+          `opinion unsupported by evidence`,
+          `impressionistic response`,
+          `opinion supported by evidence`,
+          `neutral estimation`
+        ],
+        correct: 2,
+        rationale: `Criticism is a reasoned, structured argument—an opinion supported by textual evidence relating to theme, style, or context—never unverified, merely impressionistic, or neutrally detached.`
+      },
+      {
+        id: `q2`,
+        lecture: `Lecture 01`,
+        q: `What is the correct sequential order of the four steps/phases of literary criticism?`,
+        options: [
+          `Analysis – Interpretation – Description – Judgment`,
+          `Description – Analysis – Interpretation – Judgment`,
+          `Interpretation – Analysis – Judgment – Description`,
+          `Description – Analysis – Judgment – Interpretation`
+        ],
+        correct: 1,
+        rationale: `Criticism must progress from Description (observing features), to Analysis (how parts function), to Interpretation (deeper meaning), and finally to Judgment (reasoned evaluation).`
+      },
+      {
+        id: `q3`,
+        lecture: `Lecture 01`,
+        q: `What does it mean to think classically in literary criticism?`,
+        options: [
+          `To prioritize emotion over reason`,
+          `To think purely biographically`,
+          `To think both aesthetically and through theoretical lenses`,
+          `To memorize historical dates without evaluation`
+        ],
+        correct: 2,
+        rationale: `Thinking classically integrates aesthetic sensitivity with theoretical lenses—articulating reasoned grounds for beauty and value rather than relying on personal whim.`
+      },
+      {
+        id: `q4`,
+        lecture: `Lecture 02`,
+        q: `Why is Plato regarded by many critics as the “first literary critic”?`,
+        options: [
+          `He invented the first poetic meter in Athens`,
+          `All subsequent critical stances are either positive or negative responses to his views`,
+          `He defended tragic catharsis as pure cognitive pleasure`,
+          `He placed artists at the top of the Scale of Knowledge`
+        ],
+        correct: 1,
+        rationale: `Plato systematically raised the foundational questions of mimesis, genre classification, inspiration, and social ethics to which Aristotle and all later critics respond.`
+      },
+      {
+        id: `q5`,
+        lecture: `Lecture 02`,
+        q: `On Plato’s ascending Scale of Knowledge (Republic VI), to which level is the poet restricted?`,
+        options: [
+          `Noesis (intuitive knowledge of eternal Ideas)`,
+          `Dianoia (discursive mathematical understanding)`,
+          `Pistis (faith in physical permanence)`,
+          `Eikasia (sensory imaging of shadows)`
+        ],
+        correct: 3,
+        rationale: `Because poets imitate physical appearances rather than ideal Forms, Plato confines poetic imitation to Eikasia—the lowest tier of shadow-imaging.`
+      },
+      {
+        id: `q6`,
+        lecture: `Lecture 03`,
+        q: `Which statement accurately describes Aristotle’s historical and critical standing?`,
+        options: [
+          `Tutor of Plato and disciple of Alexander the Great`,
+          `Disciple of Plato, tutor of Alexander the Great, and the first scientific critic`,
+          `Adopter of Platonism in every branch of knowledge`,
+          `Author of Poetics originally published as a polished novel`
+        ],
+        correct: 1,
+        rationale: `Aristotle studied under Plato, tutored Alexander the Great, and authored the Poetics (surviving as lecture notes) using a systematic, scientific taxonomy of literary genres.`
+      },
+      {
+        id: `q7`,
+        lecture: `Lecture 03`,
+        q: `According to Aristotle (Poetics IX), why is poetry superior to history?`,
+        options: [
+          `Poetry uses supernatural deus ex machina endings`,
+          `History is written in verse while poetry is prose`,
+          `History records particular past facts, whereas poetry expresses universal truths by probability or necessity`,
+          `Poetry rejects all moral intelligibility`
+        ],
+        correct: 2,
+        rationale: `History relates what actually happened in particular cases; poetry conveys what may happen universally under the laws of probability (eikos) and necessity (anagkaion).`
+      },
+      {
+        id: `q8`,
+        lecture: `Lecture 04`,
+        q: `In Aristotle’s hierarchy of the Six Formative Elements of Tragedy, which element is the “soul” and which is the “least artistic”?`,
+        options: [
+          `Character (Ethos) is the soul; Diction (Lexis) is least artistic`,
+          `Plot (Mythos) is the soul; Spectacle (Opsis) is least artistic`,
+          `Thought (Dianoia) is the soul; Song (Melopoeia) is least artistic`,
+          `Spectacle (Opsis) is the soul; Plot (Mythos) is least artistic`
+        ],
+        correct: 1,
+        rationale: `Plot (Mythos) is the soul of tragedy because tragedy imitates action; Spectacle (Opsis) belongs more to stagecraft than to the poet’s essential art.`
+      },
+      {
+        id: `q9`,
+        lecture: `Lecture 04`,
+        q: `In Aristotelian Catharsis, purification or purgation of pity and fear brings about:`,
+        options: [
+          `Moral corruption and irrational paralysis`,
+          `Spiritual renewal, release from tension, and externalization of inner fears`,
+          `Indifference toward human suffering`,
+          `Complete rejection of cognitive learning`
+        ],
+        correct: 1,
+        rationale: `Aristotle defends tragic emotion: by safely identifying with the hero’s suffering, audiences purge pity and fear, achieving spiritual renewal and emotional release.`
+      },
+      {
+        id: `q10`,
+        lecture: `Lecture 05`,
+        q: `Which plot structure does Aristotle judge best, and which causal rule must govern its incidents?`,
+        options: [
+          `Episodic plot governed by post hoc coincidence and deus ex machina`,
+          `Simple plot lacking recognition or reversal`,
+          `Complex plot (with Peripeteia and Anagnorisis) governed by propter hoc necessity`,
+          `Mixed plot driven solely by visual spectacle`
+        ],
+        correct: 2,
+        rationale: `A complex plot uniting Peripeteia (reversal) and Anagnorisis (recognition) under strict propter hoc causality (probability and necessity) is Aristotle’s highest dramatic achievement.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      activeTab: `lectures`,
+      masteredLectures: [],
+      reviewedTerms: [],
+      quizAnswers: {},
+      rubricChecked: [],
+      activeMap: `l1`,
+      oralDrill: false,
+      showEssayTerms: false
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentLectureFilter = `all`;
+    let currentAlphaFilter = `ALL`;
+    let selectedMapNodeId = `root`;
+
+    const STORAGE_KEY = `the_critical_lab_progress_v1`;
+
+    async function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        /* Silently ignore if localStorage is unavailable */
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Silently ignore in standalone preview */
+        }
+      }
+    }
+
+    function updateTelemetry() {
+      const lecCount = appState.masteredLectures.length;
+      const termCount = appState.reviewedTerms.length;
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      for (let i = 0; i < answeredKeys.length; i++) {
+        const qId = answeredKeys[i];
+        const qObj = QUIZ_QUESTIONS.find(function (q) { return q.id === qId; });
+        if (qObj && appState.quizAnswers[qId] === qObj.correct) {
+          correctCount++;
+        }
+      }
+
+      const lecEl = document.getElementById(`stat-lectures`);
+      const termEl = document.getElementById(`stat-terms`);
+      const quizEl = document.getElementById(`stat-quiz`);
+      const pctEl = document.getElementById(`stat-overall-pct`);
+      const barEl = document.getElementById(`overall-progress-bar`);
+
+      if (lecEl) lecEl.textContent = `${lecCount}/5`;
+      if (termEl) termEl.textContent = `${termCount}/79`;
+      if (quizEl) quizEl.textContent = answeredKeys.length > 0 ? `${correctCount}/10` : `--/10`;
+
+      /* Weighted readiness: 40% lectures, 40% dictionary, 20% quiz completion */
+      const lecPct = (lecCount / 5) * 40;
+      const termPct = (termCount / 79) * 40;
+      const quizPct = (answeredKeys.length / 10) * 20;
+      const totalPct = Math.round(lecPct + termPct + quizPct);
+
+      if (pctEl) pctEl.textContent = `${totalPct}%`;
+      if (barEl) barEl.style.width = `${totalPct}%`;
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+    function switchTab(tabId) {
+      const tabs = [`lectures`, `mindmaps`, `dictionary`, `essay`, `quiz`];
+      for (let i = 0; i < tabs.length; i++) {
+        const t = tabs[i];
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) btn.setAttribute(`aria-selected`, t === tabId ? `true` : `false`);
+        if (panel) {
+          if (t === tabId) panel.classList.add(`active`);
+          else panel.classList.remove(`active`);
+        }
+      }
+      appState.activeTab = tabId;
+      saveAppState();
+    }
+
+    /* =========================================================================
+       LECTURE MODULES RENDERING
+       ========================================================================= */
+    function renderLectures() {
+      const container = document.getElementById(`lectures-container`);
+      if (!container) return;
+
+      const filtered = LECTURES_DATA.filter(function (lec) {
+        return currentLectureFilter === `all` || lec.id === currentLectureFilter;
+      });
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const lec = filtered[i];
+        const isMastered = appState.masteredLectures.indexOf(lec.id) !== -1;
+
+        let accHtml = ``;
+        for (let j = 0; j < lec.sections.length; j++) {
+          const sec = lec.sections[j];
+          const bodyId = `acc-${lec.id}-${j}`;
+          const isFirst = j === 0 && currentLectureFilter !== `all`;
+          accHtml += `
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="${isFirst ? `true` : `false`}" aria-controls="${bodyId}" onclick="toggleAccordion(this, '${bodyId}')">
+                <span class="accordion-trigger-left">
+                  <span class="acc-tag">${sec.tag}</span>
+                  <span>${sec.title}</span>
+                </span>
+                <i data-lucide="chevron-down" class="acc-chevron" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div id="${bodyId}" class="accordion-body ${isFirst ? `open` : ``}">
+                ${sec.html}
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="lecture-card ${isMastered ? `mastered` : ``}" id="lec-card-${lec.id}">
+            <div class="lecture-head">
+              <div>
+                <div class="lecture-num">${lec.num}</div>
+                <h3 class="lecture-title">${lec.title}</h3>
+              </div>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openMindMapForLecture('${lec.id}')">
+                  <i data-lucide="git-fork" style="width:14px;height:14px;" aria-hidden="true"></i>
+                  View Map
+                </button>
+                <button type="button" class="btn btn-sm ${isMastered ? `btn-primary` : ``}" onclick="toggleLectureMastered('${lec.id}')">
+                  <i data-lucide="${isMastered ? `check-circle` : `circle`}" style="width:14px;height:14px;" aria-hidden="true"></i>
+                  ${isMastered ? `Mastered` : `Mark Mastered`}
+                </button>
+              </div>
+            </div>
+            <div class="lecture-summary">${lec.summary}</div>
+            <div class="accordion-list">${accHtml}</div>
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function filterLectureView(filterVal, btnEl) {
+      currentLectureFilter = filterVal;
+      const bar = document.getElementById(`lecture-filter-bar`);
+      if (bar) {
+        const btns = bar.querySelectorAll(`button`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].setAttribute(`data-active`, `false`);
+        }
+      }
+      if (btnEl) btnEl.setAttribute(`data-active`, `true`);
+      renderLectures();
+    }
+
+    function toggleAccordion(trigger, bodyId) {
+      const body = document.getElementById(bodyId);
+      if (!body || !trigger) return;
+      const expanded = trigger.getAttribute(`aria-expanded`) === `true`;
+      trigger.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (expanded) body.classList.remove(`open`);
+      else body.classList.add(`open`);
+    }
+
+    function toggleLectureMastered(lecId) {
+      const idx = appState.masteredLectures.indexOf(lecId);
+      if (idx === -1) appState.masteredLectures.push(lecId);
+      else appState.masteredLectures.splice(idx, 1);
+      saveAppState();
+      updateTelemetry();
+      renderLectures();
+    }
+
+    function openMindMapForLecture(lecId) {
+      appState.activeMap = `l${lecId}`;
+      selectedMapNodeId = `root`;
+      switchTab(`mindmaps`);
+      renderMindMapSelectors();
+      renderMindMap();
+    }
+
+    /* =========================================================================
+       INTERACTIVE MIND MAPS
+       ========================================================================= */
+    function renderMindMapSelectors() {
+      const bar = document.getElementById(`mindmap-selector-bar`);
+      if (!bar) return;
+      const keys = Object.keys(MINDMAPS_DATA);
+      let html = ``;
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const active = appState.activeMap === k;
+        html += `<button type="button" class="btn btn-sm" data-active="${active ? `true` : `false`}" onclick="selectMindMap('${k}')">${MINDMAPS_DATA[k].label}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function selectMindMap(mapKey) {
+      appState.activeMap = mapKey;
+      selectedMapNodeId = `root`;
+      saveAppState();
+      renderMindMapSelectors();
+      renderMindMap();
+    }
+
+    function wrapSvgText(str, maxChars) {
+      const words = str.split(` `);
+      const lines = [];
+      let current = ``;
+      for (let i = 0; i < words.length; i++) {
+        const test = current ? `${current} ${words[i]}` : words[i];
+        if (test.length > maxChars && current) {
+          lines.push(current);
+          current = words[i];
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.slice(0, 2);
+    }
+
+    function renderMindMap() {
+      const svg = document.getElementById(`mindmap-svg`);
+      const mapData = MINDMAPS_DATA[appState.activeMap] || MINDMAPS_DATA.l1;
+      if (!svg || !mapData) return;
+
+      const nodeMap = {};
+      for (let i = 0; i < mapData.nodes.length; i++) {
+        nodeMap[mapData.nodes[i].id] = mapData.nodes[i];
+      }
+
+      let svgContent = ``;
+
+      /* Render curved links */
+      for (let i = 0; i < mapData.links.length; i++) {
+        const lnk = mapData.links[i];
+        const src = nodeMap[lnk.from];
+        const dst = nodeMap[lnk.to];
+        if (!src || !dst) continue;
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        const cy = (y1 + y2) / 2;
+        svgContent += `<path class="mm-link ${lnk.accent ? `accent` : ``}" d="M ${x1} ${y1} C ${x1} ${cy}, ${x2} ${cy}, ${x2} ${y2}" />`;
+      }
+
+      /* Render interactive nodes */
+      for (let i = 0; i < mapData.nodes.length; i++) {
+        const n = mapData.nodes[i];
+        const isSelected = n.id === selectedMapNodeId;
+        const cx = n.x + n.w / 2;
+        const titleLines = wrapSvgText(n.title, Math.floor(n.w / 7.5));
+        const ty = titleLines.length === 1 ? n.y + 21 : n.y + 16;
+
+        let titleSvg = `<text x="${cx}" y="${ty}" text-anchor="middle">${titleLines[0]}</text>`;
+        if (titleLines.length > 1) {
+          titleSvg += `<text x="${cx}" y="${ty + 13}" text-anchor="middle">${titleLines[1]}</text>`;
+        }
+        const subY = n.y + n.h - 9;
+
+        svgContent += `
+          <g class="mm-node ${n.root ? `root` : ``} ${isSelected ? `selected` : ``}" tabindex="0" role="button" aria-label="${n.title}" onclick="inspectMapNode('${n.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectMapNode('${n.id}');}">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" />
+            ${titleSvg}
+            <text x="${cx}" y="${subY}" text-anchor="middle" class="mm-sub">${n.sub}</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = svgContent;
+      inspectMapNode(selectedMapNodeId, true);
+    }
+
+    function inspectMapNode(nodeId, skipRender) {
+      const mapData = MINDMAPS_DATA[appState.activeMap] || MINDMAPS_DATA.l1;
+      const node = mapData.nodes.find(function (n) { return n.id === nodeId; }) || mapData.nodes[0];
+      if (!node) return;
+      selectedMapNodeId = node.id;
+
+      const kickerEl = document.getElementById(`mm-insp-kicker`);
+      const titleEl = document.getElementById(`mm-insp-title`);
+      const descEl = document.getElementById(`mm-insp-desc`);
+      const termEl = document.getElementById(`mm-insp-term`);
+      const examEl = document.getElementById(`mm-insp-exam`);
+      const jumpBtn = document.getElementById(`mm-jump-dict-btn`);
+
+      if (kickerEl) kickerEl.textContent = `${mapData.label} · ${node.sub}`;
+      if (titleEl) titleEl.textContent = node.title;
+      if (descEl) descEl.textContent = node.exam;
+      if (termEl) termEl.textContent = node.greek;
+      if (examEl) examEl.textContent = node.termRef || `Core Framework`;
+      if (jumpBtn) {
+        jumpBtn.style.display = node.termRef ? `inline-flex` : `none`;
+        jumpBtn.dataset.term = node.termRef || ``;
+      }
+
+      if (!skipRender) {
+        renderMindMap();
+      }
+    }
+
+    function jumpToDictionaryFromMap() {
+      const btn = document.getElementById(`mm-jump-dict-btn`);
+      const term = btn ? btn.dataset.term : ``;
+      switchTab(`dictionary`);
+      const searchEl = document.getElementById(`dict-search`);
+      const lecSel = document.getElementById(`dict-lecture-filter`);
+      currentAlphaFilter = `ALL`;
+      if (lecSel) lecSel.value = `all`;
+      if (searchEl) searchEl.value = term;
+      renderAlphaBar();
+      filterDictionary();
+    }
+
+    /* =========================================================================
+       MASTER A-Z DICTIONARY (79 TERMS)
+       ========================================================================= */
+    function renderAlphaBar() {
+      const bar = document.getElementById(`alpha-bar`);
+      if (!bar) return;
+      const letters = [`ALL`, `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `J`, `L`, `M`, `N`, `O`, `P`, `R`, `S`, `T`, `U`];
+      let html = ``;
+      for (let i = 0; i < letters.length; i++) {
+        const l = letters[i];
+        html += `<button type="button" class="alpha-btn ${currentAlphaFilter === l ? `active` : ``}" onclick="setAlphaFilter('${l}')">${l}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function setAlphaFilter(letter) {
+      currentAlphaFilter = letter;
+      renderAlphaBar();
+      filterDictionary();
+    }
+
+    function clearDictionaryFilters() {
+      const searchEl = document.getElementById(`dict-search`);
+      const lecSel = document.getElementById(`dict-lecture-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (lecSel) lecSel.value = `all`;
+      currentAlphaFilter = `ALL`;
+      renderAlphaBar();
+      filterDictionary();
+    }
+
+    function toggleOralDrill(btn) {
+      appState.oralDrill = !appState.oralDrill;
+      if (btn) {
+        btn.setAttribute(`data-active`, appState.oralDrill ? `true` : `false`);
+        btn.innerHTML = `<i data-lucide="${appState.oralDrill ? `eye` : `eye-off`}" style="width:14px;height:14px;" aria-hidden="true"></i> Oral Drill Mode: ${appState.oralDrill ? `On` : `Off`}`;
+      }
+      saveAppState();
+      filterDictionary();
+      refreshIcons();
+    }
+
+    function toggleTermReviewed(termId) {
+      const idx = appState.reviewedTerms.indexOf(termId);
+      if (idx === -1) appState.reviewedTerms.push(termId);
+      else appState.reviewedTerms.splice(idx, 1);
+      saveAppState();
+      updateTelemetry();
+      filterDictionary();
+    }
+
+    function revealMaskedDef(el) {
+      if (el && el.classList.contains(`masked`)) {
+        el.classList.toggle(`revealed`);
+      }
+    }
+
+    function filterDictionary() {
+      const grid = document.getElementById(`dict-grid`);
+      const countEl = document.getElementById(`dict-showing-count`);
+      const searchEl = document.getElementById(`dict-search`);
+      const lecSel = document.getElementById(`dict-lecture-filter`);
+      if (!grid) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const lecVal = lecSel ? lecSel.value : `all`;
+
+      const results = DICTIONARY_TERMS.filter(function (item) {
+        const matchAlpha = currentAlphaFilter === `ALL` || item.letter === currentAlphaFilter;
+        const matchLec = lecVal === `all` || item.lecture === lecVal;
+        const matchQuery = !query || item.term.toLowerCase().indexOf(query) !== -1 || item.def.toLowerCase().indexOf(query) !== -1;
+        return matchAlpha && matchLec && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${results.length} of ${DICTIONARY_TERMS.length} terms`;
+      }
+
+      if (results.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <i data-lucide="search-x" style="width:28px;height:28px;color:var(--tertiary);" aria-hidden="true"></i>
+            <div><strong>No dictionary entries match your current filter.</strong></div>
+            <div style="font-size:0.85rem;">Try clearing your search keyword or resetting the letter filter.</div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="clearDictionaryFilters()">Reset Dictionary Filters</button>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < results.length; i++) {
+        const t = results[i];
+        const isRev = appState.reviewedTerms.indexOf(t.id) !== -1;
+        html += `
+          <article class="term-card ${isRev ? `reviewed` : ``}">
+            <div>
+              <div class="term-top">
+                <h3 class="term-name">${t.term}</h3>
+                <span class="term-badge">${t.letter} · ${t.lecture}</span>
+              </div>
+              <p class="term-def ${appState.oralDrill ? `masked` : ``}" onclick="revealMaskedDef(this)">${t.def}</p>
+            </div>
+            <div class="term-foot">
+              <span>#${String(t.id).padStart(2, `0`)}</span>
+              <button type="button" class="check-btn ${isRev ? `checked` : ``}" onclick="toggleTermReviewed(${t.id})">
+                <i data-lucide="${isRev ? `check` : `plus`}" style="width:12px;height:12px;" aria-hidden="true"></i>
+                ${isRev ? `Reviewed` : `Mark Reviewed`}
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      grid.innerHTML = html;
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       MODEL ESSAY INTERACTIONS
+       ========================================================================= */
+    function toggleEssayTerms(btn) {
+      appState.showEssayTerms = !appState.showEssayTerms;
+      const paper = document.getElementById(`essay-paper`);
+      if (paper) {
+        if (appState.showEssayTerms) paper.classList.add(`show-terms`);
+        else paper.classList.remove(`show-terms`);
+      }
+      if (btn) btn.setAttribute(`data-active`, appState.showEssayTerms ? `true` : `false`);
+      saveAppState();
+    }
+
+    function bindEssayTermClicks() {
+      const terms = document.querySelectorAll(`.essay-term`);
+      for (let i = 0; i < terms.length; i++) {
+        terms[i].addEventListener(`click`, function () {
+          if (!appState.showEssayTerms) return;
+          const targetName = this.getAttribute(`data-term`);
+          const found = DICTIONARY_TERMS.find(function (d) { return d.term === targetName; });
+          const titleEl = document.getElementById(`essay-term-title`);
+          const defEl = document.getElementById(`essay-term-def`);
+          if (found && titleEl && defEl) {
+            titleEl.textContent = found.term;
+            defEl.textContent = `${found.def} (${found.lecture} · Entry #${found.id})`;
+          }
+        });
+      }
+    }
+
+    function renderEssayRubric() {
+      const list = document.getElementById(`essay-rubric-list`);
+      if (!list) return;
+      let html = ``;
+      for (let i = 0; i < ESSAY_RUBRIC.length; i++) {
+        const item = ESSAY_RUBRIC[i];
+        const checked = appState.rubricChecked.indexOf(item.id) !== -1;
+        html += `
+          <label class="rubric-item">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleRubricItem('${item.id}')">
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;color:var(--on-surface);">${item.label}</div>
+              <div style="font-size:0.8rem;color:var(--on-surface-variant);">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }
+      list.innerHTML = html;
+    }
+
+    function toggleRubricItem(id) {
+      const idx = appState.rubricChecked.indexOf(id);
+      if (idx === -1) appState.rubricChecked.push(id);
+      else appState.rubricChecked.splice(idx, 1);
+      saveAppState();
+    }
+
+    /* =========================================================================
+       PRACTICE MCQ QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const list = document.getElementById(`quiz-list`);
+      if (!list) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        const userAns = appState.quizAnswers[q.id];
+        const isAnswered = typeof userAns === `number`;
+        if (isAnswered) {
+          answeredCount++;
+          if (userAns === q.correct) correctCount++;
+        }
+
+        let optsHtml = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        for (let j = 0; j < q.options.length; j++) {
+          let cls = `q-opt`;
+          if (isAnswered) {
+            if (j === q.correct) cls += ` correct`;
+            else if (j === userAns && userAns !== q.correct) cls += ` wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz('${q.id}', ${j})">
+              <span style="font-family:var(--font-label);font-weight:600;color:var(--tertiary);">${letters[j]}.</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        const isWrong = isAnswered && userAns !== q.correct;
+        html += `
+          <article class="q-card">
+            <div class="q-meta">
+              <span class="acc-tag">${q.lecture}</span>
+              <span style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-muted);">Question ${i + 1} of 10</span>
+            </div>
+            <h3 class="q-text">${q.q}</h3>
+            <div class="q-options">${optsHtml}</div>
+            <div class="q-rationale ${isAnswered ? `show` : ``} ${isWrong ? `is-wrong` : ``}">
+              <strong style="color:${isWrong ? `var(--error)` : `var(--positive)`};">${isWrong ? `Incorrect:` : `Correct:`}</strong> ${q.rationale}
+            </div>
+          </article>
+        `;
+      }
+
+      list.innerHTML = html;
+
+      const ansEl = document.getElementById(`quiz-answered`);
+      const scrEl = document.getElementById(`quiz-score`);
+      const prjEl = document.getElementById(`quiz-projected`);
+      const msgEl = document.getElementById(`quiz-status-msg`);
+
+      if (ansEl) ansEl.textContent = `${answeredCount} / 10`;
+      if (scrEl) scrEl.textContent = `${correctCount} / 10`;
+      if (prjEl) prjEl.textContent = `${correctCount * 5} / 50`;
+      if (msgEl) {
+        msgEl.textContent = answeredCount === 10
+          ? `Simulation Complete! Final projected score: ${correctCount * 5}/50 marks.`
+          : `Select an option on any question below for immediate evaluation.`;
+      }
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      saveAppState();
+      updateTelemetry();
+      renderQuiz();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset Quiz`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.quizAnswers = {};
+      saveAppState();
+      updateTelemetry();
+      renderQuiz();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveAppState();
+      applyFullRender();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function applyFullRender() {
+      switchTab(appState.activeTab || `lectures`);
+      renderLectures();
+      renderMindMapSelectors();
+      renderMindMap();
+      renderAlphaBar();
+      filterDictionary();
+      renderEssayRubric();
+      renderQuiz();
+      updateTelemetry();
+
+      const drillBtn = document.getElementById(`oral-drill-btn`);
+      if (drillBtn) {
+        drillBtn.setAttribute(`data-active`, appState.oralDrill ? `true` : `false`);
+        drillBtn.innerHTML = `<i data-lucide="${appState.oralDrill ? `eye` : `eye-off`}" style="width:14px;height:14px;" aria-hidden="true"></i> Oral Drill Mode: ${appState.oralDrill ? `On` : `Off`}`;
+      }
+      const essayBtn = document.getElementById(`toggle-essay-terms-btn`);
+      const essayPaper = document.getElementById(`essay-paper`);
+      if (essayBtn) essayBtn.setAttribute(`data-active`, appState.showEssayTerms ? `true` : `false`);
+      if (essayPaper) {
+        if (appState.showEssayTerms) essayPaper.classList.add(`show-terms`);
+        else essayPaper.classList.remove(`show-terms`);
+      }
+
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      let loaded = false;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            loaded = true;
+          }
+        }
+      } catch (e) {
+        /* Fall back to notebookAppApi or default state */
+      }
+
+      if (!loaded && window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        } catch (e) {
+          /* Fall back to default state */
+        }
+      }
+
+      bindEssayTermClicks();
+      applyFullRender();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
