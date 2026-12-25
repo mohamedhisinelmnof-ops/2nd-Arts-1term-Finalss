@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Literary Criticism Exams – Kafrelsheikh University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a08; --bg2:#17110c; --card:#1d1610; --card2:#251c14;
+  --line:#3a2c1e; --text:#f1e6d3; --muted:#a8957b;
+  --lamp:#f0b34a; --lamp-soft:rgba(240,179,74,.16);
+  --ok:#7fc98f; --ok-bg:rgba(127,201,143,.12);
+  --bad:#e07a6a; --bad-bg:rgba(224,122,106,.12);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"Cairo","Segoe UI",system-ui,sans-serif;color:var(--text);min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(240,179,74,.22), transparent 62%),
+    radial-gradient(600px 400px at 100% 100%, rgba(240,179,74,.06), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+  background-attachment:fixed;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(29,22,16,.6);margin-bottom:22px;transition:.2s}
+.back:hover{color:var(--lamp);border-color:var(--lamp)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lamp);text-align:center;direction:ltr}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1.05;text-align:center;margin:8px 0 6px;direction:ltr}
+h1 em{color:var(--lamp);font-style:italic}
+.sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.tab{background:var(--card);border:1.5px solid var(--line);border-radius:18px;color:var(--text);padding:12px 6px;cursor:pointer;font:700 14px/1.3 "Cairo",sans-serif;transition:.2s;text-align:center}
+.tab small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px;direction:ltr}
+.tab.on{border-color:var(--lamp);background:var(--lamp-soft);box-shadow:0 0 28px rgba(240,179,74,.15)}
+.tab:hover{border-color:var(--lamp)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px;gap:8px}
+.pill{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 12px;color:var(--lamp);font-weight:600;direction:ltr;white-space:nowrap}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-bottom:24px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a2b,var(--lamp));border-radius:99px;box-shadow:0 0 14px rgba(240,179,74,.6);transition:width .4s ease;float:right}
+.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);text-align:center;direction:ltr;margin-bottom:10px}
+.q{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,5.4vw,28px);font-weight:700;line-height:1.38;text-align:center;direction:ltr;margin-bottom:22px}
+.q.tf{font-size:clamp(23px,5.8vw,30px)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;direction:ltr;text-align:left;width:100%;background:var(--bg2);border:1.5px solid var(--line);color:var(--text);border-radius:var(--r);padding:15px 16px;font:600 16px/1.4 "Cairo",sans-serif;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--lamp);transform:translateY(-1px)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;transition:.18s}
+.opt.sel{border-color:var(--lamp);background:var(--lamp-soft);box-shadow:0 0 0 3px rgba(240,179,74,.1),0 0 24px rgba(240,179,74,.12)}
+.opt.sel .dot{border-color:var(--lamp)}
+.opt.sel .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lamp)}
+.opt .ltr{flex:none;font-weight:700;color:var(--lamp);width:18px}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfrow .opt{justify-content:center;font-size:19px;padding:20px 10px}
+.nav{display:flex;gap:12px;margin-top:24px}
+.btn{flex:1;border:0;border-radius:16px;padding:14px;font:700 16px "Cairo",sans-serif;cursor:pointer;transition:.18s}
+.btn.primary{background:linear-gradient(180deg,#f6c56a,#d99a2f);color:#2a1a05;box-shadow:0 8px 22px rgba(240,179,74,.25)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--bg2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed;filter:none}
+.hidden{display:none!important}
+.score{text-align:center;padding:8px 0 4px}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:conic-gradient(var(--lamp) calc(var(--p)*1%), var(--bg) 0);box-shadow:0 0 40px rgba(240,179,74,.2)}
+.ring>div{width:140px;height:140px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:700;direction:ltr;text-align:center;line-height:1.05}
+.ring small{display:block;font:600 14px "Cairo";color:var(--muted);margin-top:4px}
+.verdict{font-size:20px;font-weight:700;margin:6px 0 4px}
+.detail{color:var(--muted);font-size:15px;line-height:1.7}
+.review{margin-top:22px;display:grid;gap:12px}
+.rv{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg2);direction:ltr;text-align:left}
+.rv.ok{border-color:rgba(127,201,143,.5);background:var(--ok-bg)}
+.rv.no{border-color:rgba(224,122,106,.5);background:var(--bad-bg)}
+.rv h4{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.35;margin-bottom:8px}
+.rv p{font-size:14px;line-height:1.55}
+.rv .y{color:var(--ok)} .rv .n{color:var(--bad)}
+.rv .flag{margin-top:8px;font-size:12.5px;color:var(--lamp);direction:rtl;text-align:right;line-height:1.6}
+.rv .part{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.resetrow{text-align:center;margin-top:22px}
+.reset{background:transparent;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:10px 18px;font:600 14px "Cairo",sans-serif;cursor:pointer;transition:.2s}
+.reset:hover{color:var(--bad);border-color:var(--bad)}
+.foot{text-align:center;color:var(--muted);margin-top:26px;font-size:14px}
+@media (max-width:480px){.tab{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+<div class="wrap">
+  <a class="back" href="literary-criticism.html">→ Back to subjects · رجوع</a>
+  <div class="eyebrow">Introduction to Literary Criticism · Exams</div>
+  <h1>Past <em>papers.</em></h1>
+  <p class="sub">مدخل للنقد الأدبي — جامعة كفر الشيخ، كلية الآداب، الفرقة الأولى</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section class="card" id="quiz">
+    <div class="meta"><span class="pill" id="count"></span><span id="progTxt"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="sec" id="secName"></div>
+    <div class="q" id="qText"></div>
+    <div id="body"></div>
+    <div class="nav">
+      <button class="btn primary" id="next">التالي ⬅</button>
+      <button class="btn ghost" id="prev">➡ السابق</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="score">
+      <div class="ring" id="ring"><div id="scoreBox"></div></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="nav"><button class="btn primary" id="retry">إعادة الامتحان ↻</button><button class="btn ghost" id="toggleReview">مراجعة الإجابات</button></div>
+    <div class="nav" style="margin-top:12px"><button class="btn ghost hidden" id="onlyWrong">عرض الأخطاء فقط</button></div>
+    <div class="review hidden" id="review"></div>
+  </section>
+
+  <div class="resetrow"><button class="reset" id="resetAll">🗑 إعادة تعيين التقدم (Reset progress)</button></div>
+  <p class="foot">Good luck on your finals. بالتوفيق</p>
+</div>
+
+<script>
+/* =====================================================================
+   بيانات الامتحانات
+   mcq(سؤال, [اختيارات], رقم الإجابة الصحيحة من 0, flag)
+   tf(جملة, true/false, flag)
+   flag: "inf"  = الإجابة مش معلّمة بوضوح في الورقة (مستنتجة)
+         "diff" = علامة الورقة بتقول حاجة تانية، والإجابة هنا حسب المنهج
+   كل جزء ليه marks (الدرجة الكلية) وبتتوزع على عدد أسئلته.
+   ===================================================================== */
+const mcq=(q,o,a,f)=>({t:"mcq",q,o,a,f});
+const tf=(q,a,f)=>({t:"tf",q,a:a?1:0,f});
+
+const EXAMS=[
+/* ---------------------------- 2022–2023 (3/6/2023) ---------------------------- */
+{
+ title:"امتحان 2023",sub:"2nd term · 2021–2022 · Model A",
+ parts:[
+ {name:"I · Choose the correct answer",marks:30,items:[
+  mcq("Unity of action in tragedy means that there are no --------- that advance the action.",["flashbacks","antiheros","subplots","subthemes"],2),
+  mcq("An imitation of an action that is ridiculous/naïve is -------------.",["Tragicomedy","drama","comedy","Tragedy"],2),
+  mcq("The tragic hero must be ---------.",["virtuous","villainous","true to life","evil"],2),
+  mcq("----------- means a mistake in judgement which leads to tragic end.",["Hamartia","Hubris","Anagnorisis","a & b"],3),
+  mcq("---------- is the struggle within the plot between two opposing forces in a drama and fiction.",["climax","plot","conflict","None"],2),
+  mcq("---------- is the section of the plot at the start of the play which provides background information about the characters, their situation, and their relationship to each other.",["Exposition","Resolution","Rising action","Climax"],0),
+  mcq("A sudden reversal of the hero’s fortune from good to bad defined as ---------------.",["tragedy","peripeteia","resolution","catharsis"],1),
+  mcq("In The Republic, poets are ----------.",["awarded","banished","Punished","celebrated"],1),
+  mcq("----------- is the point in a play in which a principal character recognizes the true nature of their own circumstances.",["Anagnorisis","Catharsis","Peripeteia","Exposition"],0),
+  mcq("All of the following are qualities of classicism except --------.",["Excellence","high class","morality","vulgarity"],3),
+  mcq("In poetics, Aristotle condemns --------------.",["complex plot","the deus ex machina","catharsis","All"],1),
+  mcq("What news does the messenger bring from Corinth?",["that Polybus is dead","that Oedipus is adopted son","that Polybus was not Oedipus’s father","All"],3),
+  mcq("For Aristotle, the highest point in the discipline of poetry is --------------.",["Tragedy","Comedy","Tragicomedy","all"],0),
+  mcq("-------------- sets literature free from Radical moralism.",["Aristotle","Plato","Aeschylus","Sophocles"],0),
+  mcq("The reality of Oedipus is that he is ----------- while the truth is that he is -------------.",["Jocasta’s son & King Laius’ killer","King Laius’ son & Jocasta’s son","Jocasta’s husband & Creon’s nephew","Jocasta’s son & Creon’s brother-in-law"],3),
+  mcq("When, at the beginning of the play, Tiresias as a blind man knows the whole truth and by the end of the play when Oedipus knows the whole truth when he got his eyes blinded, this can be explained as a type of ----------.",["Verbal irony","dramatic irony","situational irony","None"],2),
+  mcq("-------- Character does not change throughout the work.",["Stock","Flat","Static","all"],3),
+  mcq("When the audience knows that Oedipus is real killer of King Laius while he himself is not conscious of this fact, this is explained as a type of -------------.",["Verbal irony","dramatic irony","situational irony","None"],1),
+  mcq("In the tragic action, the purgation process of pity and fear is called --------.",["hubris","tragedy","anagnorisis","catharsis"],3),
+  mcq("The manner of imitation in tragedies is ----------- while in epic is ------------.",["narration & action","action & narration","language & rhythm","rhythm & language"],1),
+  mcq("Plato is an enemy of any kind of perspectivism in art, because ----------",["perspective shows things as they seem to be to an observer.","perspective shows things as they actually are in themselves","perspective shows things as in mathematical relationships.","All"],0),
+  mcq("For Aristotle, in a/an------------ plot, there are two basic parts: beginning and middle.",["simple","episodic","complex","a & b"],1),
+  mcq("Color, language, and rhythm are all ------------ of imitation.",["objects","media","manners","All"],1),
+  mcq("Plato was against ----------.",["catharsis & idealism","imitation & idealism","catharsis & imitation","idealism & Truth."],2),
+  mcq("Which of the following is a fundamental idea of Plato?",["Theory of forms","Theory of idealism","Theory of Tragedy","a & b"],3),
+  mcq("Plato could have accepted -------------- poetry.",["romantic","mythical","moral","All"],2),
+  mcq("All of the following classical figures are tragedians except ------------.",["Euripides","Aristophanes","Sophocles","Aeschylus"],1),
+  mcq("The medium of imitation in music is -------------.",["Melody","Words","Colour","None"],0),
+  mcq("The object of imitation in ---------- is a serious character.",["tragedy","epic","comedy","a & b"],3),
+  mcq("Plato and Aristotle’s philosophies epitomize -------------- & ------------ respectively.",["Realism & Idealism","Idealism & Realism","Metaphysics & Abstract thinking","All"],1)
+ ]},
+ {name:"II · True or False",marks:30,items:[
+  tf("An epilogue is the speech given to the audience by an actor before the start of the play.",false),
+  tf("The people of Thebes want Oedipus to leave their city in order to get rid of the plague.",true),
+  tf("In truth, Jocasta is Oedipus’ mother-in-law.",false),
+  tf("For Plato, playwrights and poets do tell the truth.",false),
+  tf("Plato was an idealist.",true),
+  tf("Denouement is the section of plot at the middle of a play.",false),
+  tf("Comedy aims to portray men as worse than they are in real life.",true),
+  tf("All the elements of epic do exist in tragedy.",true),
+  tf("Catharsis can be achieved through a simple plot.",false),
+  tf("Aristotle poetics was originally written in the form of a book.",false),
+  tf("Aristotle’s theory of literature may be considered to be the answer to Socrates’ philosophy.",false),
+  tf("Plato distinguished between two worlds.",true),
+  tf("Classics do not care about unities.",false),
+  tf("“Classic” may be used to refer to a work proper for the study in school classes.",true),
+  tf("Diction is considered the most important constituent of the Aristotelian tragedy.",false),
+  tf("Plato was basically a literary critic.",false),
+  tf("In classics, reason is more important than emotion.",true),
+  tf("Aristotle agrees with Platonism in all areas of knowledge.",false),
+  tf("Plato doesn’t believe in catharsis at all, but he praised scientific approach.",true),
+  tf("Tragic hero is a man whose misfortune is brought about by vice/depravity.",false),
+  tf("Aristotle makes an organic combination of the two theories of “teaching” and “pleasure”.",true),
+  tf("Deus ex machina is sometimes used in comedy.",false),
+  tf("In simple plots, there is no complication of events.",true),
+  tf("Aristotle divided tragedy to six elements.",true),
+  tf("Both Plato and Aristotle care about the essence of things.",false),
+  tf("Plato is against poetry in itself.",false),
+  tf("Aristotle wrote thoroughly on the rise of comedy.",false),
+  tf("Horace and Longinus are the two classical figures whose concerns are beauty and pleasure.",true),
+  tf("Aristotle is considered to be the first literary critic.",false),
+  tf("“What kind of rumours? I’m looking into every story,” this can shed light on Oedipus’ goodness.",true)
+ ]}]
+},
+/* ---------------------------- 2023–2024 (5/6/2024) ---------------------------- */
+{
+ title:"امتحان 2024",sub:"2nd term · 2023–2024 · Model A",
+ parts:[
+ {name:"I · Choose the correct answer",marks:30,items:[
+  mcq("Plato’s view of art is closely bound up with his theory of --------.",["forms","Catharsis","decorum","a & b"],0),
+  mcq("----------- is the section of plot at the end of a play.",["Exposition","Denouement","Climax","None"],1),
+  mcq("The word “classic” literary means ---------------.",["superior & Permanent","ancient & first-class","excellent & modern","a & b"],3),
+  mcq("The correct order of the steps of criticism is -------------.",["Analysis – Interpretation – Description – Judgement.","Description – Analysis – Interpretation – Judgement.","Interpretation – Analysis – Judgement – Description.","Description – Analysis – Judgement – Interpretation."],1),
+  mcq("Literary criticism is mainly concerned with providing a/an ------ of works of literature.",["unverified opinion","emotional response","subjective estimation","opinion supported by evidence"],3),
+  mcq("Whereas the term ----------- is explained as a recognition or discovery of another character’s true identity, it’s ------------ that is defined as a reversal either from good to bad or bad to good; It’s turning point in the action.",["Catharsis & Anagnorsis","Anagnorsis & catharsis.","Anagnorsis & perpeteia","Perpeteia, Anagnorsis."],2),
+  mcq("Catharsis cannot be attained via ------------plot.",["Simple","Episodic","Complex","a & b"],0),
+  mcq("In the stage of Judgement, the critic attempts at ----------------.",["making meaning(s) from a text","evaluating the artistic worth","describing the text","deconstructing the text"],1),
+  mcq("Melody is a common -------- of imitation in Music.",["medium","manner","object","All"],0),
+  mcq("In ---------, the critic is seeking different perspectives to make meanings of the text.",["Description","Analysis","Interpretation","Judgement"],2,"diff"),
+  mcq("Serious character is a common ------------of imitation in tragedy.",["medium","manner","object","All"],2,"diff"),
+  mcq("Aristotle does not insist upon the unity of ------------.",["time & action","time and place","place & action","None"],1,"inf"),
+  mcq("Aristotle was the --------------------.",["tutor of Plato and the disciple of Alexander the Great","tutor of Plato and the tutor of Alexander the Great","disciple of Plato and the tutor of Alexander the Great","disciple of Plato and the disciple of Alexander the Great"],2),
+  mcq("Which of the following can NOT be considered a tragic hero?",["A Good character above average","A good person with a certain frailty","An alien creature","All"],2),
+  mcq("Aristotle is the originator of the Theory of ---------- in Literature.",["Genres","Imitation","Catharsis","All"],0),
+  mcq("For Aristotle, in a simple plot, there is no -------------.",["beginning","middle","end","All"],1),
+  mcq("Catharsis CANNOT be achieved through simple plot because there is no -------.",["conflict","complication of events","definite end","a & b"],3),
+  mcq("The medium of imitation in dancing is--------------.",["Language","Color","Rhythm","Voice"],2),
+  mcq("A Classical work of art is a work of art which ------------.",["is public & of low quality","succeeds on short terms","achieves permanent excellence","is unsuitable for teaching at school"],2),
+  mcq("------------- is a plot device whereby a seemingly unsolvable problem in a story is suddenly and abruptly resolved by an unexpected and unlikely occurrence.",["Chorus","Resolution","Deus ex machina","Spectacle"],2),
+  mcq("Both Plato and Aristotle --------------------------------.",["free art from radical morality","care about the essence of things","makes an organic combination between “teaching” and “pleasure”","Build their theory on a general theory of reality"],3,"inf"),
+  mcq("Which of the following summarizes Plato’s position on art/literature -------------.",["Poets are good for society","help people to achieve catharsis","art can achieve morality and pleasure","None"],3,"inf"),
+  mcq("For Aristotle, comedy aims to ----------",["portray men as better than they are in real life","portray men as worse than they are in real life","represent men as the average persons in the real life","a & b"],1,"inf"),
+  mcq("Aristotle was an advocate of/supporting ----------.",["catharsis & idealism","imitation & idealism","catharsis & imitation","idealism & Truth."],2),
+  mcq("Plato is considered to be-------------.",["the first literary critic","the first scientific critic","the first Idealist critic","a & b"],0),
+  mcq("Anagnorisis means ------------------------",["a mistake in judgement which leads to tragic end","A sudden reversal of the hero’s fortune from good to bad","when recognizing the true nature of the hero’s own circumstances","providing background information about the characters"],2),
+  mcq("Unity of action in tragedy means that there are no --------- that advance the action.",["flashbacks","antiheros","subplots","subthemes"],2),
+  mcq("----------- means a mistake in judgement which leads to tragic end.",["Hamartia","Hubris","Anagnorisis","a & b"],3),
+  mcq("---------- is the section of the plot at the start of the play which provides background information about the characters.",["Exposition","Resolution","Rising action","Climax"],0),
+  mcq("Plato is considered by many critics to be the first literary critic because --------.",["he was the first thinker to produce a work on literary criticism","all views on literature either agreed to or differed from Plato’s","he firmly believed in the educational and cathartic benefits of poetry for society","a & b"],1),
+  mcq("“Disease infects fruit blossoms in our land, … infects our herds of grazing cattle, makes women in labour lose their children” is considered part of the -------.",["exposition","rising action","falling action","anagnorisis"],0,"diff"),
+  mcq("“I have sent away Creon to learn from him what I might do or say to save our city”. This statement signifies that Oedipus is a good character --------------.",["as viewed via his words","as viewed via his actions","as viewed by other characters","as he viewed talking to himself in a soliloquy"],1),
+  mcq("Which of the following statements signifies that Oedipus is a good man as viewed by other characters?",["I shall assist you willingly in every way","I have sent away Creon to learn from him what I might do or say to save our city","I would be a hard-hearted man indeed, if I did not pity suppliants like these","the city celebrates you as its saviour"],3,"diff"),
+  mcq("Which of the following statements signifies that Oedipus is a good man as viewed via his words/claims?",["I shall assist you willingly in every way.","I would be a hard-hearted man indeed, if I did not pity suppliants like these.","I have sent away Creon to learn from him what I might do or say to save our city.","a & b"],3,"diff"),
+  mcq("Which aspect of Oedipus’ goodness is stated in this quote: “if the murderer’s afraid, I tell him to avoid the danger of the major charge by speaking out against himself”?",["Oedipus is a trusted ruler","Oedipus is a good negotiator","Oedipus is good at assuring his people","a & b"],3),
+  mcq("Knowing the whole truth, Jocasta hangs herself and Oedipus gouges out his eyes. This part in the play constitutes -------- according to the Aristotelian plot.",["falling action","catastrophic end","climax","anagnorisis"],1,"inf"),
+  mcq("“I say that you yourself are the very man you’re looking for” is a statement by Tiresias that showcases Oedipus’ -----------.",["rashness","skill in solving riddles","ignorance","All"],3),
+  mcq("By the end of the play, Oedipus knows the whole truth as he got his eyes blinded. This can be explained as a type of ----------.",["verbal irony","dramatic irony","situational irony","romantic irony"],2),
+  mcq("In reality, Jocasta is ------------ and Creon is -------------.",["Oedipus’ mother & Oedipus’ brother-in-law","Oedipus’ wife & Oedipus’ Uncle","Oedipus’ mother & Oedipus’ Uncle","Oedipus’ wife & Oedipus’ brother-in-law"],3),
+  mcq("When the audience knows that Jocasta is Oedipus’s true mother while he himself is not aware of this fact, this is explained as a type of -------------.",["verbal irony","dramatic irony","situational irony","None"],1)
+ ]},
+ {name:"II · True or False",marks:30,items:[
+  tf("For Plato, playwrights and poets falsify truth.",true),
+  tf("There are a finite number of interpretations of a literary text.",false),
+  tf("Aristotle is considered to be the first scientific literary critic.",true,"diff"),
+  tf("Good literary criticism leaves its reader with a mere description of the text.",false,"diff"),
+  tf("Narration is a common medium of imitation in Epic.",false,"diff"),
+  tf("In the phase of analysis, the critic tends to deconstruct the text.",true),
+  tf("Average characters are common object of imitation in tragedy.",false),
+  tf("A tragic hero cannot be villainous.",true,"diff"),
+  tf("All the elements of tragedy do exist in epic.",false,"diff"),
+  tf("According to Aristotle the denouement of the plot can occur suddenly.",false,"diff"),
+  tf("For Plato, poets are good for society for helping people to have catharsis.",false,"diff"),
+  tf("Thought is considered the most important constituent of the Aristotelian tragedy.",false,"inf"),
+  tf("Classicism is a term that resists articulation.",true,"inf"),
+  tf("Deus ex machina is sometimes used in tragedy.",true),
+  tf("Plato was against poetry in itself.",false,"diff"),
+  tf("Aristotle sets literature free from Radical moralism.",true),
+  tf("Serious modern playwrights make the best use of Deus ex machina.",false),
+  tf("In Oedipus Rex, the spectacle of Jocasta hanging herself and Oedipus stabbing out his own eyes with gold pins is necessary for reaching catharsis.",false,"inf"),
+  tf("For Aristotle, Comedy is a more developed/perfect genre than lampoon.",true),
+  tf("Whereas the manner of imitation in tragedy is narration, in the epic it is action.",false,"diff")
+ ]}]
+},
+/* ---------------------------- بنك الدكتور (Catharsis & Tragic Hero) ---------------------------- */
+{
+ title:"بنك الدكتور",sub:"Catharsis & Tragic Hero · 2026–27",
+ parts:[
+ {name:"Dr Islam El-Naggar · Question bank",marks:3,items:[
+  mcq("Catharsis is a purification or purgation of the emotions such as ---------- and ----------- primarily through art.",["pity and disgust","fear and reverence/awe","pity and fear","All"],2),
+  mcq("In catharsis, purification or purgation brings about ------------.",["spiritual renewal","release from tension","externalization of inner fears and anxiety","All"],3),
+  mcq("In catharsis, purification or purgation brings about ------------.",["Depression and sadness","Anger and frustration","release from tension/cognitive clarification","internalization of the hero’s suffering","identification with the hero’s suffering","All"],2)
+ ]}]
+}];
+
+const FLAG_TXT={
+  inf:"⚠ الإجابة دي مش معلّمة بوضوح في الورقة، اتحددت حسب المنهج — راجعها مع الدكتور.",
+  diff:"⚠ علامة الورقة بتقول حاجة تانية، والإجابة المعروضة حسب المنهج — راجعها مع الدكتور."
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L="ABCDEF";
+let E,flat,cur,picks,wrongOnly=false,exIdx=0,done=false;
+const KEY="lit-criticism-exams-v1";
+let store={last:0,ex:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.ex)store=r;}catch(e){}
+function save(){
+  store.last=exIdx;
+  store.ex[exIdx]={picks,cur,done};
+  try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+}
+
+function build(ex){
+  const out=[];
+  ex.parts.forEach((p,pi)=>{
+    const w=p.marks/p.items.length;
+    p.items.forEach((it,i)=>out.push({...it,part:p.name,n:i+1,of:p.items.length,w,pi}));
+  });
+  return out;
+}
+function start(i,fresh){
+  exIdx=i;E=EXAMS[i];flat=build(E);cur=0;done=false;picks=new Array(flat.length).fill(null);
+  const sv=store.ex[i];
+  if(!fresh&&sv&&Array.isArray(sv.picks)&&sv.picks.length===flat.length){
+    picks=sv.picks;cur=Math.min(sv.cur||0,flat.length-1);done=!!sv.done;
+  }
+  if(fresh)delete store.ex[i];
+  [...document.querySelectorAll(".tab")].forEach((t,k)=>t.classList.toggle("on",k===i));
+  $("result").classList.add("hidden");$("review").classList.add("hidden");$("onlyWrong").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  if(done){showResult();}else{render();}
+  save();
+}
+EXAMS.forEach((e,i)=>{
+  const b=document.createElement("button");b.className="tab";
+  b.innerHTML=esc(e.title)+"<small>"+esc(e.sub)+"</small>";
+  b.onclick=()=>start(i);$("tabs").appendChild(b);
+});
+
+function render(){
+  const it=flat[cur],n=flat.length;
+  $("count").textContent=(cur+1)+" / "+n;
+  const answered=picks.filter(p=>p!==null).length,pct=Math.round(answered/n*100);
+  $("prog").style.width=pct+"%";$("progTxt").textContent="التقدم: "+pct+"%";
+  $("secName").textContent="Part "+it.part+" · Q"+it.n+" / "+it.of;
+  const q=$("qText");q.textContent=it.q;q.classList.toggle("tf",it.t==="tf");
+  const body=$("body");body.innerHTML="";
+  if(it.t==="mcq"){
+    const w=document.createElement("div");w.className="opts";
+    it.o.forEach((t,i)=>{
+      const b=document.createElement("button");b.className="opt"+(picks[cur]===i?" sel":"");
+      b.innerHTML='<span class="dot"></span><span class="ltr">'+L[i]+'</span><span>'+esc(t)+'</span>';
+      b.onclick=()=>{picks[cur]=i;save();render();};w.appendChild(b);
+    });
+    body.appendChild(w);
+  }else{
+    const w=document.createElement("div");w.className="tfrow";
+    [["True ✓",1],["False ✗",0]].forEach(([t,v])=>{
+      const b=document.createElement("button");b.className="opt"+(picks[cur]===v?" sel":"");
+      b.textContent=t;b.onclick=()=>{picks[cur]=v;save();render();};w.appendChild(b);
+    });
+    body.appendChild(w);
+  }
+  $("prev").disabled=cur===0;$("next").disabled=picks[cur]===null;
+  $("next").textContent=cur===n-1?"إنهاء ✓":"التالي ⬅";
+}
+$("next").onclick=()=>{if(cur===flat.length-1){finish();}else{cur++;save();render();window.scrollTo({top:0,behavior:"smooth"});}};
+$("prev").onclick=()=>{if(cur>0){cur--;save();render();}};
+
+const fmt=x=>(Math.round(x*100)/100).toString();
+function ans(it,v){return it.t==="mcq"?it.o[v]:(v===1?"True":"False");}
+function finish(){done=true;save();showResult();}
+function showResult(){
+  let score=0,total=0,right=0;
+  flat.forEach((it,k)=>{total+=it.w;if(picks[k]===it.a){score+=it.w;right++;}});
+  const pct=Math.round(score/total*100);
+  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+  $("scoreBox").innerHTML='<div>'+fmt(score)+'<small>من '+fmt(total)+'</small></div>';
+  $("ring").style.setProperty("--p",pct);
+  $("verdict").textContent=pct>=90?"ممتاز! 🔥":pct>=70?"جيد جدًا 👏":pct>=50?"كويس، راجع الغلط وهتبقى أحسن":"محتاج مراجعة تانية 📖";
+  const parts=E.parts.map((p,pi)=>{let s=0,c=0;flat.forEach((it,k)=>{if(it.pi===pi){c++;if(picks[k]===it.a)s+=it.w;}});return p.name.split(" · ")[0]+": "+fmt(s)+" / "+p.marks;});
+  $("detail").innerHTML="الإجابات الصح: "+right+" من "+flat.length+" — النسبة "+pct+"%"+(E.parts.length>1?"<br>"+parts.join(" · "):"");
+  wrongOnly=false;$("onlyWrong").textContent="عرض الأخطاء فقط";$("onlyWrong").classList.remove("hidden");
+  drawReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function drawReview(){
+  $("review").innerHTML=flat.map((it,k)=>{
+    const ok=picks[k]===it.a;if(wrongOnly&&ok)return"";
+    return '<div class="rv '+(ok?'ok':'no')+'"><div class="part">'+esc(it.part)+' · Q'+it.n+'</div><h4>'+esc(it.q)+'</h4>'+
+      '<p class="'+(ok?'y':'n')+'">Your answer: '+esc(ans(it,picks[k]))+(ok?' ✓':' ✗')+'</p>'+
+      (ok?'':'<p class="y">Correct: '+esc(ans(it,it.a))+'</p>')+
+      (it.f?'<div class="flag">'+FLAG_TXT[it.f]+'</div>':'')+'</div>';
+  }).join("")||'<p class="detail" style="text-align:center">مفيش أخطاء 🎉</p>';
+}
+$("toggleReview").onclick=()=>$("review").classList.toggle("hidden");
+$("onlyWrong").onclick=()=>{wrongOnly=!wrongOnly;$("onlyWrong").textContent=wrongOnly?"عرض كل الإجابات":"عرض الأخطاء فقط";$("review").classList.remove("hidden");drawReview();};
+$("retry").onclick=()=>start(exIdx,true);
+$("resetAll").onclick=()=>{
+  if(!confirm("متأكد إنك عايز تمسح التقدم في كل الامتحانات؟"))return;
+  store={last:exIdx,ex:{}};
+  try{localStorage.removeItem(KEY);}catch(e){}
+  start(exIdx,true);window.scrollTo({top:0,behavior:"smooth"});
+};
+start(store.last>=0&&store.last<EXAMS.length?store.last:0);
+
+/* floating dust */
+(function(){
+  const c=$("dust"),x=c.getContext("2d");let W,H,P=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  size();addEventListener("resize",size);
+  for(let i=0;i<45;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.15+.03,d:Math.random()*6});
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  (function loop(t){
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y-=p.s/300;if(p.y<0)p.y=1;
+      const px=(p.x+Math.sin(t/3000+p.d)*.02)*W,py=p.y*H;
+      x.beginPath();x.arc(px,py,p.r,0,6.3);x.fillStyle="rgba(240,179,74,"+(.12+.18*Math.abs(Math.sin(t/2000+p.d)))+")";x.fill();});
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
+</html>
