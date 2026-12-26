@@ -399,6 +399,18 @@
         text-align: right;
         line-height: 1.6;
       }
+      .hint {
+        margin-top: 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .opt .dot.sq {
+        border-radius: 6px;
+      }
+      .opt.sel .dot.sq::after {
+        border-radius: 3px;
+      }
       .rv .exp {
         margin-top: 8px;
         font-size: 13.5px;
@@ -509,644 +521,54 @@
    كل جزء ليه marks (الدرجة الكلية) وبتتوزع على عدد أسئلته.
    ===================================================================== */
       const mcq = (q, o, a, f, e, lec) => ({ t: "mcq", q, o, a, f, e, lec });
+      const multi = (q, o, a, f, e, lec) => ({ t: "multi", q, o, a, f, e, lec });
       const tf = (q, a, f) => ({ t: "tf", q, a: a ? 1 : 0, f });
 
       const EXAMS = [
-        /* ---------------------------- 2022–2023 (3/6/2023) ---------------------------- */
+        /* ---------------------------- امتحان النقد الأدبي (25 MCQ) ---------------------------- */
         {
-          title: "امتحان 2023",
-          sub: "2nd term · 2021–2022 · Model A",
+          id: "exam25",
+          title: "اسئلة الامتحانات السابقة من أ/محمد",
+          sub: "Kafrelsheikh · 25 MCQ",
           parts: [
             {
-              name: "I · Choose the correct answer",
-              marks: 30,
+              name: "Choose the correct answer",
+              marks: 25,
               items: [
-                mcq(
-                  "Unity of action in tragedy means that there are no --------- that advance the action.",
-                  ["flashbacks", "antiheros", "subplots", "subthemes"],
-                  2,
-                ),
-                mcq(
-                  "An imitation of an action that is ridiculous/naïve is -------------.",
-                  ["Tragicomedy", "drama", "comedy", "Tragedy"],
-                  2,
-                ),
-                mcq(
-                  "The tragic hero must be ---------.",
-                  ["virtuous", "villainous", "true to life", "evil"],
-                  2,
-                ),
-                mcq(
-                  "----------- means a mistake in judgement which leads to tragic end.",
-                  ["Hamartia", "Hubris", "Anagnorisis", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "---------- is the struggle within the plot between two opposing forces in a drama and fiction.",
-                  ["climax", "plot", "conflict", "None"],
-                  2,
-                ),
-                mcq(
-                  "---------- is the section of the plot at the start of the play which provides background information about the characters, their situation, and their relationship to each other.",
-                  ["Exposition", "Resolution", "Rising action", "Climax"],
-                  0,
-                ),
-                mcq(
-                  "A sudden reversal of the hero’s fortune from good to bad defined as ---------------.",
-                  ["tragedy", "peripeteia", "resolution", "catharsis"],
-                  1,
-                ),
-                mcq(
-                  "In The Republic, poets are ----------.",
-                  ["awarded", "banished", "Punished", "celebrated"],
-                  1,
-                ),
-                mcq(
-                  "----------- is the point in a play in which a principal character recognizes the true nature of their own circumstances.",
-                  ["Anagnorisis", "Catharsis", "Peripeteia", "Exposition"],
-                  0,
-                ),
-                mcq(
-                  "All of the following are qualities of classicism except --------.",
-                  ["Excellence", "high class", "morality", "vulgarity"],
-                  3,
-                ),
-                mcq(
-                  "In poetics, Aristotle condemns --------------.",
-                  ["complex plot", "the deus ex machina", "catharsis", "All"],
-                  1,
-                ),
-                mcq(
-                  "What news does the messenger bring from Corinth?",
-                  [
-                    "that Polybus is dead",
-                    "that Oedipus is adopted son",
-                    "that Polybus was not Oedipus’s father",
-                    "All",
-                  ],
-                  3,
-                ),
-                mcq(
-                  "For Aristotle, the highest point in the discipline of poetry is --------------.",
-                  ["Tragedy", "Comedy", "Tragicomedy", "all"],
-                  0,
-                ),
-                mcq(
-                  "-------------- sets literature free from Radical moralism.",
-                  ["Aristotle", "Plato", "Aeschylus", "Sophocles"],
-                  0,
-                ),
-                mcq(
-                  "The reality of Oedipus is that he is ----------- while the truth is that he is -------------.",
-                  [
-                    "Jocasta’s son & King Laius’ killer",
-                    "King Laius’ son & Jocasta’s son",
-                    "Jocasta’s husband & Creon’s nephew",
-                    "Jocasta’s son & Creon’s brother-in-law",
-                  ],
-                  3,
-                ),
-                mcq(
-                  "When, at the beginning of the play, Tiresias as a blind man knows the whole truth and by the end of the play when Oedipus knows the whole truth when he got his eyes blinded, this can be explained as a type of ----------.",
-                  ["Verbal irony", "dramatic irony", "situational irony", "None"],
-                  2,
-                ),
-                mcq(
-                  "-------- Character does not change throughout the work.",
-                  ["Stock", "Flat", "Static", "all"],
-                  3,
-                ),
-                mcq(
-                  "When the audience knows that Oedipus is real killer of King Laius while he himself is not conscious of this fact, this is explained as a type of -------------.",
-                  ["Verbal irony", "dramatic irony", "situational irony", "None"],
-                  1,
-                ),
-                mcq(
-                  "In the tragic action, the purgation process of pity and fear is called --------.",
-                  ["hubris", "tragedy", "anagnorisis", "catharsis"],
-                  3,
-                ),
-                mcq(
-                  "The manner of imitation in tragedies is ----------- while in epic is ------------.",
-                  [
-                    "narration & action",
-                    "action & narration",
-                    "language & rhythm",
-                    "rhythm & language",
-                  ],
-                  1,
-                ),
-                mcq(
-                  "Plato is an enemy of any kind of perspectivism in art, because ----------",
-                  [
-                    "perspective shows things as they seem to be to an observer.",
-                    "perspective shows things as they actually are in themselves",
-                    "perspective shows things as in mathematical relationships.",
-                    "All",
-                  ],
-                  0,
-                ),
-                mcq(
-                  "For Aristotle, in a/an------------ plot, there are two basic parts: beginning and middle.",
-                  ["simple", "episodic", "complex", "a & b"],
-                  1,
-                ),
-                mcq(
-                  "Color, language, and rhythm are all ------------ of imitation.",
-                  ["objects", "media", "manners", "All"],
-                  1,
-                ),
-                mcq(
-                  "Plato was against ----------.",
-                  [
-                    "catharsis & idealism",
-                    "imitation & idealism",
-                    "catharsis & imitation",
-                    "idealism & Truth.",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Which of the following is a fundamental idea of Plato?",
-                  ["Theory of forms", "Theory of idealism", "Theory of Tragedy", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "Plato could have accepted -------------- poetry.",
-                  ["romantic", "mythical", "moral", "All"],
-                  2,
-                ),
-                mcq(
-                  "All of the following classical figures are tragedians except ------------.",
-                  ["Euripides", "Aristophanes", "Sophocles", "Aeschylus"],
-                  1,
-                ),
-                mcq(
-                  "The medium of imitation in music is -------------.",
-                  ["Melody", "Words", "Colour", "None"],
-                  0,
-                ),
-                mcq(
-                  "The object of imitation in ---------- is a serious character.",
-                  ["tragedy", "epic", "comedy", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "Plato and Aristotle’s philosophies epitomize -------------- & ------------ respectively.",
-                  [
-                    "Realism & Idealism",
-                    "Idealism & Realism",
-                    "Metaphysics & Abstract thinking",
-                    "All",
-                  ],
-                  1,
-                ),
-              ],
-            },
-            {
-              name: "II · True or False",
-              marks: 30,
-              items: [
-                tf(
-                  "An epilogue is the speech given to the audience by an actor before the start of the play.",
-                  false,
-                ),
-                tf(
-                  "The people of Thebes want Oedipus to leave their city in order to get rid of the plague.",
-                  true,
-                ),
-                tf("In truth, Jocasta is Oedipus’ mother-in-law.", false),
-                tf("For Plato, playwrights and poets do tell the truth.", false),
-                tf("Plato was an idealist.", true),
-                tf("Denouement is the section of plot at the middle of a play.", false),
-                tf("Comedy aims to portray men as worse than they are in real life.", true),
-                tf("All the elements of epic do exist in tragedy.", true),
-                tf("Catharsis can be achieved through a simple plot.", false),
-                tf("Aristotle poetics was originally written in the form of a book.", false),
-                tf(
-                  "Aristotle’s theory of literature may be considered to be the answer to Socrates’ philosophy.",
-                  false,
-                ),
-                tf("Plato distinguished between two worlds.", true),
-                tf("Classics do not care about unities.", false),
-                tf(
-                  "“Classic” may be used to refer to a work proper for the study in school classes.",
-                  true,
-                ),
-                tf(
-                  "Diction is considered the most important constituent of the Aristotelian tragedy.",
-                  false,
-                ),
-                tf("Plato was basically a literary critic.", false),
-                tf("In classics, reason is more important than emotion.", true),
-                tf("Aristotle agrees with Platonism in all areas of knowledge.", false),
-                tf(
-                  "Plato doesn’t believe in catharsis at all, but he praised scientific approach.",
-                  true,
-                ),
-                tf(
-                  "Tragic hero is a man whose misfortune is brought about by vice/depravity.",
-                  false,
-                ),
-                tf(
-                  "Aristotle makes an organic combination of the two theories of “teaching” and “pleasure”.",
-                  true,
-                ),
-                tf("Deus ex machina is sometimes used in comedy.", false),
-                tf("In simple plots, there is no complication of events.", true),
-                tf("Aristotle divided tragedy to six elements.", true),
-                tf("Both Plato and Aristotle care about the essence of things.", false),
-                tf("Plato is against poetry in itself.", false),
-                tf("Aristotle wrote thoroughly on the rise of comedy.", false),
-                tf(
-                  "Horace and Longinus are the two classical figures whose concerns are beauty and pleasure.",
-                  true,
-                ),
-                tf("Aristotle is considered to be the first literary critic.", false),
-                tf(
-                  "“What kind of rumours? I’m looking into every story,” this can shed light on Oedipus’ goodness.",
-                  true,
-                ),
-              ],
-            },
-          ],
-        },
-        /* ---------------------------- 2023–2024 (5/6/2024) ---------------------------- */
-        {
-          title: "امتحان 2024",
-          sub: "2nd term · 2023–2024 · Model A",
-          parts: [
-            {
-              name: "I · Choose the correct answer",
-              marks: 30,
-              items: [
-                mcq(
-                  "Plato’s view of art is closely bound up with his theory of --------.",
-                  ["forms", "Catharsis", "decorum", "a & b"],
-                  0,
-                ),
-                mcq(
-                  "----------- is the section of plot at the end of a play.",
-                  ["Exposition", "Denouement", "Climax", "None"],
-                  1,
-                ),
-                mcq(
-                  "The word “classic” literary means ---------------.",
-                  ["superior & Permanent", "ancient & first-class", "excellent & modern", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "The correct order of the steps of criticism is -------------.",
-                  [
-                    "Analysis – Interpretation – Description – Judgement.",
-                    "Description – Analysis – Interpretation – Judgement.",
-                    "Interpretation – Analysis – Judgement – Description.",
-                    "Description – Analysis – Judgement – Interpretation.",
-                  ],
-                  1,
-                ),
-                mcq(
-                  "Literary criticism is mainly concerned with providing a/an ------ of works of literature.",
-                  [
-                    "unverified opinion",
-                    "emotional response",
-                    "subjective estimation",
-                    "opinion supported by evidence",
-                  ],
-                  3,
-                ),
-                mcq(
-                  "Whereas the term ----------- is explained as a recognition or discovery of another character’s true identity, it’s ------------ that is defined as a reversal either from good to bad or bad to good; It’s turning point in the action.",
-                  [
-                    "Catharsis & Anagnorsis",
-                    "Anagnorsis & catharsis.",
-                    "Anagnorsis & perpeteia",
-                    "Perpeteia, Anagnorsis.",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Catharsis cannot be attained via ------------plot.",
-                  ["Simple", "Episodic", "Complex", "a & b"],
-                  0,
-                ),
-                mcq(
-                  "In the stage of Judgement, the critic attempts at ----------------.",
-                  [
-                    "making meaning(s) from a text",
-                    "evaluating the artistic worth",
-                    "describing the text",
-                    "deconstructing the text",
-                  ],
-                  1,
-                ),
-                mcq(
-                  "Melody is a common -------- of imitation in Music.",
-                  ["medium", "manner", "object", "All"],
-                  0,
-                ),
-                mcq(
-                  "In ---------, the critic is seeking different perspectives to make meanings of the text.",
-                  ["Description", "Analysis", "Interpretation", "Judgement"],
-                  2,
-                  "diff",
-                ),
-                mcq(
-                  "Serious character is a common ------------of imitation in tragedy.",
-                  ["medium", "manner", "object", "All"],
-                  2,
-                  "diff",
-                ),
-                mcq(
-                  "Aristotle does not insist upon the unity of ------------.",
-                  ["time & action", "time and place", "place & action", "None"],
-                  1,
-                  "inf",
-                ),
-                mcq(
-                  "Aristotle was the --------------------.",
-                  [
-                    "tutor of Plato and the disciple of Alexander the Great",
-                    "tutor of Plato and the tutor of Alexander the Great",
-                    "disciple of Plato and the tutor of Alexander the Great",
-                    "disciple of Plato and the disciple of Alexander the Great",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Which of the following can NOT be considered a tragic hero?",
-                  [
-                    "A Good character above average",
-                    "A good person with a certain frailty",
-                    "An alien creature",
-                    "All",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Aristotle is the originator of the Theory of ---------- in Literature.",
-                  ["Genres", "Imitation", "Catharsis", "All"],
-                  0,
-                ),
-                mcq(
-                  "For Aristotle, in a simple plot, there is no -------------.",
-                  ["beginning", "middle", "end", "All"],
-                  1,
-                ),
-                mcq(
-                  "Catharsis CANNOT be achieved through simple plot because there is no -------.",
-                  ["conflict", "complication of events", "definite end", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "The medium of imitation in dancing is--------------.",
-                  ["Language", "Color", "Rhythm", "Voice"],
-                  2,
-                ),
-                mcq(
-                  "A Classical work of art is a work of art which ------------.",
-                  [
-                    "is public & of low quality",
-                    "succeeds on short terms",
-                    "achieves permanent excellence",
-                    "is unsuitable for teaching at school",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "------------- is a plot device whereby a seemingly unsolvable problem in a story is suddenly and abruptly resolved by an unexpected and unlikely occurrence.",
-                  ["Chorus", "Resolution", "Deus ex machina", "Spectacle"],
-                  2,
-                ),
-                mcq(
-                  "Both Plato and Aristotle --------------------------------.",
-                  [
-                    "free art from radical morality",
-                    "care about the essence of things",
-                    "makes an organic combination between “teaching” and “pleasure”",
-                    "Build their theory on a general theory of reality",
-                  ],
-                  3,
-                  "inf",
-                ),
-                mcq(
-                  "Which of the following summarizes Plato’s position on art/literature -------------.",
-                  [
-                    "Poets are good for society",
-                    "help people to achieve catharsis",
-                    "art can achieve morality and pleasure",
-                    "None",
-                  ],
-                  3,
-                  "inf",
-                ),
-                mcq(
-                  "For Aristotle, comedy aims to ----------",
-                  [
-                    "portray men as better than they are in real life",
-                    "portray men as worse than they are in real life",
-                    "represent men as the average persons in the real life",
-                    "a & b",
-                  ],
-                  1,
-                  "inf",
-                ),
-                mcq(
-                  "Aristotle was an advocate of/supporting ----------.",
-                  [
-                    "catharsis & idealism",
-                    "imitation & idealism",
-                    "catharsis & imitation",
-                    "idealism & Truth.",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Plato is considered to be-------------.",
-                  [
-                    "the first literary critic",
-                    "the first scientific critic",
-                    "the first Idealist critic",
-                    "a & b",
-                  ],
-                  0,
-                ),
-                mcq(
-                  "Anagnorisis means ------------------------",
-                  [
-                    "a mistake in judgement which leads to tragic end",
-                    "A sudden reversal of the hero’s fortune from good to bad",
-                    "when recognizing the true nature of the hero’s own circumstances",
-                    "providing background information about the characters",
-                  ],
-                  2,
-                ),
-                mcq(
-                  "Unity of action in tragedy means that there are no --------- that advance the action.",
-                  ["flashbacks", "antiheros", "subplots", "subthemes"],
-                  2,
-                ),
-                mcq(
-                  "----------- means a mistake in judgement which leads to tragic end.",
-                  ["Hamartia", "Hubris", "Anagnorisis", "a & b"],
-                  3,
-                ),
-                mcq(
-                  "---------- is the section of the plot at the start of the play which provides background information about the characters.",
-                  ["Exposition", "Resolution", "Rising action", "Climax"],
-                  0,
-                ),
-                mcq(
-                  "Plato is considered by many critics to be the first literary critic because --------.",
-                  [
-                    "he was the first thinker to produce a work on literary criticism",
-                    "all views on literature either agreed to or differed from Plato’s",
-                    "he firmly believed in the educational and cathartic benefits of poetry for society",
-                    "a & b",
-                  ],
-                  1,
-                ),
-                mcq(
-                  "“Disease infects fruit blossoms in our land, … infects our herds of grazing cattle, makes women in labour lose their children” is considered part of the -------.",
-                  ["exposition", "rising action", "falling action", "anagnorisis"],
-                  0,
-                  "diff",
-                ),
-                mcq(
-                  "“I have sent away Creon to learn from him what I might do or say to save our city”. This statement signifies that Oedipus is a good character --------------.",
-                  [
-                    "as viewed via his words",
-                    "as viewed via his actions",
-                    "as viewed by other characters",
-                    "as he viewed talking to himself in a soliloquy",
-                  ],
-                  1,
-                ),
-                mcq(
-                  "Which of the following statements signifies that Oedipus is a good man as viewed by other characters?",
-                  [
-                    "I shall assist you willingly in every way",
-                    "I have sent away Creon to learn from him what I might do or say to save our city",
-                    "I would be a hard-hearted man indeed, if I did not pity suppliants like these",
-                    "the city celebrates you as its saviour",
-                  ],
-                  3,
-                  "diff",
-                ),
-                mcq(
-                  "Which of the following statements signifies that Oedipus is a good man as viewed via his words/claims?",
-                  [
-                    "I shall assist you willingly in every way.",
-                    "I would be a hard-hearted man indeed, if I did not pity suppliants like these.",
-                    "I have sent away Creon to learn from him what I might do or say to save our city.",
-                    "a & b",
-                  ],
-                  3,
-                  "diff",
-                ),
-                mcq(
-                  "Which aspect of Oedipus’ goodness is stated in this quote: “if the murderer’s afraid, I tell him to avoid the danger of the major charge by speaking out against himself”?",
-                  [
-                    "Oedipus is a trusted ruler",
-                    "Oedipus is a good negotiator",
-                    "Oedipus is good at assuring his people",
-                    "a & b",
-                  ],
-                  3,
-                ),
-                mcq(
-                  "Knowing the whole truth, Jocasta hangs herself and Oedipus gouges out his eyes. This part in the play constitutes -------- according to the Aristotelian plot.",
-                  ["falling action", "catastrophic end", "climax", "anagnorisis"],
-                  1,
-                  "inf",
-                ),
-                mcq(
-                  "“I say that you yourself are the very man you’re looking for” is a statement by Tiresias that showcases Oedipus’ -----------.",
-                  ["rashness", "skill in solving riddles", "ignorance", "All"],
-                  3,
-                ),
-                mcq(
-                  "By the end of the play, Oedipus knows the whole truth as he got his eyes blinded. This can be explained as a type of ----------.",
-                  ["verbal irony", "dramatic irony", "situational irony", "romantic irony"],
-                  2,
-                ),
-                mcq(
-                  "In reality, Jocasta is ------------ and Creon is -------------.",
-                  [
-                    "Oedipus’ mother & Oedipus’ brother-in-law",
-                    "Oedipus’ wife & Oedipus’ Uncle",
-                    "Oedipus’ mother & Oedipus’ Uncle",
-                    "Oedipus’ wife & Oedipus’ brother-in-law",
-                  ],
-                  3,
-                ),
-                mcq(
-                  "When the audience knows that Jocasta is Oedipus’s true mother while he himself is not aware of this fact, this is explained as a type of -------------.",
-                  ["verbal irony", "dramatic irony", "situational irony", "None"],
-                  1,
-                ),
-              ],
-            },
-            {
-              name: "II · True or False",
-              marks: 30,
-              items: [
-                tf("For Plato, playwrights and poets falsify truth.", true),
-                tf("There are a finite number of interpretations of a literary text.", false),
-                tf(
-                  "Aristotle is considered to be the first scientific literary critic.",
-                  true,
-                  "diff",
-                ),
-                tf(
-                  "Good literary criticism leaves its reader with a mere description of the text.",
-                  false,
-                  "diff",
-                ),
-                tf("Narration is a common medium of imitation in Epic.", false, "diff"),
-                tf("In the phase of analysis, the critic tends to deconstruct the text.", true),
-                tf("Average characters are common object of imitation in tragedy.", false),
-                tf("A tragic hero cannot be villainous.", true, "diff"),
-                tf("All the elements of tragedy do exist in epic.", false, "diff"),
-                tf(
-                  "According to Aristotle the denouement of the plot can occur suddenly.",
-                  false,
-                  "diff",
-                ),
-                tf(
-                  "For Plato, poets are good for society for helping people to have catharsis.",
-                  false,
-                  "diff",
-                ),
-                tf(
-                  "Thought is considered the most important constituent of the Aristotelian tragedy.",
-                  false,
-                  "inf",
-                ),
-                tf("Classicism is a term that resists articulation.", true, "inf"),
-                tf("Deus ex machina is sometimes used in tragedy.", true),
-                tf("Plato was against poetry in itself.", false, "diff"),
-                tf("Aristotle sets literature free from Radical moralism.", true),
-                tf("Serious modern playwrights make the best use of Deus ex machina.", false),
-                tf(
-                  "In Oedipus Rex, the spectacle of Jocasta hanging herself and Oedipus stabbing out his own eyes with gold pins is necessary for reaching catharsis.",
-                  false,
-                  "inf",
-                ),
-                tf("For Aristotle, Comedy is a more developed/perfect genre than lampoon.", true),
-                tf(
-                  "Whereas the manner of imitation in tragedy is narration, in the epic it is action.",
-                  false,
-                  "diff",
-                ),
+                mcq("The correct order of the steps/phases of criticism is ...........", ["Analysis – Interpretation – Description – Judgement", "Description – Analysis – Interpretation – Judgement", "Interpretation – Analysis – Judgement – Description", "Description – Analysis – Judgement – Interpretation"], 1, undefined, "النقد بيبدأ بوصف العمل (إيه الموجود؟)، بعدين تحليله (تفكيكه)، بعدين تفسيره (استخراج المعنى)، وآخرًا إصدار الحكم النهائي عليه."),
+                mcq("........... is the section of the plot at the start of the play which triggers events.", ["Resolution", "inciting force", "Rising action", "Climax"], 1, undefined, "كلمة triggers معناها «يطلق أو يبدأ شرارة الحدث»، وده الدور المباشر لـ inciting force."),
+                mcq("Literary criticism is mainly concerned with providing a/an ........... of works of literature.", ["objective estimation", "opinion supported with evidence", "subjective estimation", "a & b"], 3, undefined, "النقد الحقيقي موضوعي (objective) ومبني على أدلة من النص، مش مجرد رأي شخصي عاطفي (subjective)."),
+                mcq("Whereas the term ........... is explained as a recognition or discovery of another character's true identity, it's ........... that is defined as a reversal either from good to bad or bad to good.", ["Catharsis & Anagnorisis", "Anagnorisis, catharsis", "Anagnorisis & peripeteia", "Peripeteia, Anagnorisis"], 2, undefined, "اربط كلمة recognition (تعرّف) بمصطلح Anagnorisis، وكلمة reversal (انقلاب) بمصطلح Peripeteia."),
+                mcq("Classical work of art is a work of art which ...........", ["is public & of low quality", "succeeds on short terms", "achieves temporary excellence", "is convenient for teaching at school"], 3, undefined, "العمل الكلاسيكي نموذج خالد وعالي الجودة، علشان كده بيتعمد كمادة مناسبة للتدريس (مش منخفض الجودة ولا نجاحه مؤقت)."),
+                mcq("Which type of plot leads to catharsis?", ["Simple", "Complex", "Episodic", "b & c"], 1, undefined, "يرى أرسطو أن الحبكة المعقدة (اللي فيها انقلاب واكتشاف) هي الأفضل والأقدر على تحقيق التطهير."),
+                mcq("In ..........., we examine the merits and demerits and finally evaluate the artistic worth.", ["Interpretation", "Analysis", "Description", "Judgement"], 3, undefined, "كلمة evaluate (يقيّم) وفحص المميزات والعيوب (merits and demerits) هما جوهر المرحلة الأخيرة في النقد: الحكم (Judgement)."),
+                mcq("Language is a common ........... of imitation in both Poetry and prose.", ["medium", "manner", "object", "All"], 0, undefined, "عند أرسطو الأدب بيحاكي الحياة باستخدام «اللغة» كوسيط (medium)، زي ما الرسام بيستخدم الألوان."),
+                mcq("In the stage of ANALYSIS, the critic ...........", ["attempts at answering the whats", "attempts at deconstructing the text", "attempts at the making of meaning from a text", "examines the merits and demerits in a given text"], 1, undefined, "التحليل (Analysis) معناه تفكيك الشيء (deconstructing) لمعرفة إزاي اتبنى وإيه أجزاؤه وإزاي بتتفاعل."),
+                mcq("Men in action is the common ........... of imitation in ...........", ["medium & Epic", "manner & Tragedy", "object & Epic", "a & b"], 2, undefined, "الشيء اللي بيتحاكى (object) في الملحمة والتراجيديا هو البشر وهم بيعملوا أفعال (men in action)."),
+                mcq("........... are common object of imitation in tragedy.", ["low characters", "ridiculous", "average characters", "None"], 3, undefined, "التراجيديا بتحاكي شخصيات نبيلة وأفضل من الواقع (better than real life)، مش الشخصيات الدنيا أو المضحكة أو العادية."),
+                mcq("Unity of Time in tragedy means that ...........", ["there are no subplots that advance the action.", "all the actions of the play take place during one sun cycle.", "all the actions of the play take place in one place.", "None"], 1, undefined, "وحدة الزمن معناها إن أحداث المسرحية كلها بتحصل خلال دورة شمسية واحدة."),
+                mcq("Whereas Plato's view of art is closely bound up with his theory of ..........., Aristotle is closely bound up with his theory of ...........", ["forms & genres", "Catharsis & Imitation", "Catharsis & Imitation of Imitation", "a & b"], 0, undefined, "نظرية المُثل (forms) مرتبطة بأفلاطون، ونظرية الأنواع الأدبية (genres) مرتبطة بأرسطو. (في الـ PDF مكتوب الإجابة: Forms & genres)."),
+                mcq("The medium of imitation in ........... is rhythm.", ["Music", "dancing", "drama", "Painting"], 1, undefined, "الإيقاع (rhythm) هو وسيط المحاكاة في الرقص (dancing)."),
+                mcq("Aristotle was the ...........", ["tutor of Plato and the disciple of Alexander the Great", "tutor of Plato and the tutor of Alexander the Great", "disciple of Plato and the tutor of Alexander the Great", "disciple of Plato and the disciple of Alexander the Great"], 2, undefined, "أرسطو كان تلميذ أفلاطون ومعلّم الإسكندر الأكبر."),
+                mcq("Which of the following can Not be considered a tragic hero?", ["A person of noble birth", "A good person with a certain frailty", "A Robot", "All"], 2, undefined, "البطل التراجيدي إنسان من أصل نبيل عنده نقطة ضعف بشرية (tragic flaw) علشان نحس تجاهه بالشفقة والخوف، فالروبوت مينفعش."),
+                mcq("Plato agrees that ...........", ["Poets are good for society", "poetry helps people to achieve catharsis", "art can achieve morality and pleasure", "None"], 3, undefined, "أفلاطون هاجم الشعراء ورأى أنهم خطر على المجتمع ومبيحققوش التطهير؛ كل الخيارات الإيجابية دي آراء أرسطو مش أفلاطون."),
+                mcq("Catharsis CANNOT be achieved through episodic plot because ...........", ["There is no tragic heroes", "No complication of events", "There is no definite end", "There is no conflict"], 2, undefined, "الحبكة العرضية (episodic) أحداثها منفصلة وغير مرتبطة سببيًا، فمفيهاش نهاية محددة تحقق التطهير."),
+                mcq("In Poetics, Aristotle condemns ...........", ["complex plot", "the deus ex machina", "catharsis", "All"], 1, undefined, "أرسطو بينتقد الحل الإلهي المفاجئ (deus ex machina) لأن حل العقدة لازم ينبع من منطق الحبكة نفسها."),
+                mcq("Plato could be considered to be ........... for all the critical stances are either a positive or negative response to his views.", ["the first literary critic", "the first scientific critic", "the first Idealist critic", "a & b"], 0, undefined, "كل المواقف النقدية بعد أفلاطون هي استجابة إيجابية أو سلبية لآرائه، فهو أول ناقد أدبي."),
+                mcq("Plato ...........", ["frees art from radical morality", "cares about the essence of things", "makes an organic combination between \"teaching\" and \"pleasure\"", "None"], 1, undefined, "أفلاطون بيهتم بجوهر الأشياء (essence) لأن فلسفته قائمة على نظرية المُثل."),
+                mcq("Which of the following summarizes Aristotle's position on art/literature ...........", ["Poets are dangerous for society", "poetry maintains radical morality", "art can achieve morality and pleasure", "catharsis is a negative feeling"], 2, undefined, "موقف أرسطو: الفن يقدر يجمع بين الأخلاق والمتعة (morality and pleasure)."),
+                mcq("For Aristotle, comedy aims to ...........", ["portray men as better than they are in real life", "portray men as worse than they are in real life", "represent men as the average persons in the real life", "a & b"], 1, undefined, "عكس التراجيديا تمامًا: التراجيديا بتصوّر الناس أفضل من الواقع، والكوميديا بتصوّرهم أسوأ (أكتر عيبًا أو سخرية)."),
+                mcq("For Aristotle, ........... is not necessary in a good tragedy.", ["catharsis", "spectacle", "plot", "All"], 1, undefined, "أرسطو يعتبر الحبكة (plot) روح التراجيديا، أما المنظر المسرحي (spectacle) فهو الأقل أهمية ويمكن الاستغناء عنه."),
+                mcq("Catharsis CANNOT be achieved through episodic plot because there is no ...........", ["conflict", "complication of events", "definite end", "a & b"], 2, undefined, "نفس فكرة السؤال 18: غياب التسلسل السببي يؤدي لعدم وجود نهاية محددة ومقنعة تحقق التطهير.")
               ],
             },
           ],
         },
         /* ---------------------------- بنك الدكتور (Catharsis & Tragic Hero) ---------------------------- */
         {
+          id: "bank",
           title: "بنك الدكتور",
-          sub: "Catharsis & Tragic Hero · 2026–27",
+          sub: "Classical Theory & Tragic Hero · 2026–27",
           parts: [
             {
               name: "Dr Islam El-Naggar · Question bank",
@@ -1181,11 +603,58 @@
                 ),
               ],
             },
+            {
+              name: "Classical Theory · Choose the correct answer",
+              marks: 19,
+              items: [
+mcq("Literary criticism is mainly concerned with providing a/an ------ of works of literature.", ["neutral estimation", "opinion unsupported by evidence", "subjective estimation", "None"], 3, undefined, null),
+multi("(Literary) criticism is mainly concerned with providing a/an ------ of works of literature. (Select all that apply)", ["opinion unsupported by evidence", "unverified opinion", "emotional response", "impressionistic response", "verified opinion", "subjective estimation", "opinion supported by evidence", "neutral estimation", "objective estimation"], [4, 6, 8], undefined, "أكتر من إجابة صح: النقد الأدبي رأي مدعوم بالأدلة (verified / supported by evidence) وتقدير موضوعي (objective)."),
+mcq("The correct order of the steps/phases of criticism is ----------.", ["Analysis – Interpretation – Description – Judgement", "Description – Analysis – Interpretation – Judgement", "Interpretation – Analysis – Judgement – Description", "Description – Analysis – Judgement – Interpretation"], 1, undefined, null),
+mcq("In the stage of Judgement, the critic attempts at ----------------.", ["making meaning(s) from a text", "evaluating the artistic worth", "describing the text", "deconstructing the text"], 1, undefined, null),
+mcq("In ------------, the critic is seeking different perspectives to make meanings of the text.", ["Description", "Analysis", "Interpretation", "Judgement"], 2, undefined, null),
+mcq("In the stage of ANALYSIS, the critic -----------------.", ["attempts at answering the whats", "attempts at deconstructing the text", "attempts at the making of meaning from a text", "examines the merits and demerits in a given text"], 1, undefined, null),
+mcq("What does it mean to think classically?", ["to think through lenses", "to think aesthetically", "to think theoretically", "to think both aesthetically and through lenses"], 1, undefined, null),
+mcq("-------------- is a branch of philosophy which is concerned with the study of the idea of beauty and examines the philosophy of aesthetic value.", ["Aesthetics", "Poetics", "Platonism", "Literary theory"], 0, undefined, null),
+mcq("Aesthetics is a branch of philosophy which -------------", ["is concerned with the study of the idea of beauty.", "examines the philosophy of aesthetic value", "draws upon critical judgements of artistic taste", "All"], 3, undefined, null),
+mcq("A Classical work of art is a work of art which ------------.", ["is public & of low-quality", "succeeds on short terms", "achieves temporary excellence", "is convenient for teaching at school"], 3, undefined, null),
+mcq("----------- is considered by many critics to be the first literary critic.", ["Plato", "Horace", "Longinus", "Aristotle"], 0, undefined, null),
+mcq("----------- is considered by many critics to be the first Scientific critic.", ["Plato", "Horace", "Longinus", "Aristotle"], 3, undefined, null),
+mcq("Plato could be considered to be------------- for all the critical stances are either positive or negative responses to his views.", ["the first literary critic", "the first scientific critic", "the first Idealist critic", "a & b"], 0, undefined, null),
+mcq("Aristotle could be considered to be------------- for he is the first to lay the foundations of the function of arts/literature.", ["the first literary critic", "the first scientific critic", "the first Idealist critic", "a & b"], 3, undefined, "أرسطو هو أول ناقد أدبي (الـ Poetics أقدم عمل منهجي في نظرية الأدب) وأول ناقد علمي (درس الأدب بالملاحظة والتصنيف والتحليل، عكس أفلاطون المثالي)."),
+mcq("----------- is considered by many critics to be the first literary critic for originating the first systematic theory on art/literature.", ["Plato", "Horace", "Longinus", "Aristotle"], 3, undefined, "أرسطو هو أول من وضع تحليلًا منهجيًا للبنية الأدبية، وحدد مكونات التراجيديا والمحاكاة (mimesis) والتطهير (catharsis)."),
+mcq("Plato agrees that ----------------.", ["poets are good for society", "poets help people to achieve catharsis", "art can achieve morality and pleasure", "art distorts reality"], 3, undefined, null),
+mcq("Aristotle was the --------------------.", ["tutor of Plato and the disciple of Alexander the Great", "tutor of Plato and the tutor of Alexander the Great", "disciple of Plato and the tutor of Alexander the Great", "disciple of Plato and the disciple of Alexander the Great"], 2, undefined, null),
+mcq("Plato believed that we could access the metaphysical world through/via ------------------.", ["cathartic effect of literature", "geometrical shapes", "the physical world of appearances", "The didactic aspect of poetry"], 1, undefined, null),
+mcq("Both Plato and Aristotle ----------------.", ["art can be used as a means to instruct as well to please", "all forms of art are modes of imitation that move you away from truth", "discuss the theory of literature as part of a general theory of reality.", "agree that all forms of art are considered dangerous modes of imitation."], 2, undefined, null)
+              ],
+            },
+            {
+              name: "Classical Theory · True or False",
+              marks: 15,
+              items: [
+tf("There are an infinite number of interpretations of a literary text.", true),
+tf("Good literary criticism leaves its reader with a mere description of the text.", false),
+tf("The process of criticism is only limited to evaluating the pros within the text.", false),
+tf("In the phase of judgement, the critic tends to deconstruct the text.", false),
+tf("In classic, reason is not important, but emotion is very important.", false),
+tf("Euphemism is a word or phrase that describes directly unpleasant or impolite.", false),
+tf("Plato defined classicism in terms of aesthetic tendency.", false),
+tf("Plato was against poetry in itself.", false),
+tf("For Plato, playwrights and poets falsify truth.", true),
+tf("Aristotle is considered to be the first idealist literary critic.", false),
+tf("Classicism is a term that resists articulation.", true),
+tf("Plato is an enemy of any kind of perspectivism in art.", true),
+tf("Aristotle’s poetics was originally written in the form of a book.", false),
+tf("Plato distinguished between two worlds; physical and metaphysical.", true),
+tf("Aristotle adopts/advocates Platonism in all areas of knowledge.", false)
+              ],
+            },
           ],
         },
         /* ---------------------------- فورم الدكتور (25 MCQ) ---------------------------- */
         {
-          title: "أسئلة من  ألاء",
+          id: "form",
+          title: "بنك اسئلة من ألاء",
           sub: "Classical Literary Criticism · 25 MCQ",
           parts: [
             {
@@ -1468,7 +937,7 @@
           /[&<>"]/g,
           (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
         );
-      const L = "ABCDEF";
+      const L = "ABCDEFGHI";
       let E,
         flat,
         cur,
@@ -1476,15 +945,15 @@
         wrongOnly = false,
         exIdx = 0,
         done = false;
-      const KEY = "lit-criticism-exams-v1";
-      let store = { last: 0, ex: {} };
+      const KEY = "lit-criticism-exams-v2";
+      let store = { last: "", ex: {} };
       try {
         const r = JSON.parse(localStorage.getItem(KEY) || "null");
         if (r && r.ex) store = r;
       } catch (e) {}
       function save() {
-        store.last = exIdx;
-        store.ex[exIdx] = { picks, cur, done };
+        store.last = EXAMS[exIdx].id;
+        store.ex[EXAMS[exIdx].id] = { picks, cur, done };
         try {
           localStorage.setItem(KEY, JSON.stringify(store));
         } catch (e) {}
@@ -1507,13 +976,13 @@
         cur = 0;
         done = false;
         picks = new Array(flat.length).fill(null);
-        const sv = store.ex[i];
+        const sv = store.ex[EXAMS[i].id];
         if (!fresh && sv && Array.isArray(sv.picks) && sv.picks.length === flat.length) {
           picks = sv.picks;
           cur = Math.min(sv.cur || 0, flat.length - 1);
           done = !!sv.done;
         }
-        if (fresh) delete store.ex[i];
+        if (fresh) delete store.ex[EXAMS[i].id];
         [...document.querySelectorAll(".tab")].forEach((t, k) => t.classList.toggle("on", k === i));
         $("result").classList.add("hidden");
         $("review").classList.add("hidden");
@@ -1555,7 +1024,37 @@
         q.classList.toggle("tf", it.t === "tf");
         const body = $("body");
         body.innerHTML = "";
-        if (it.t === "mcq") {
+        if (it.t === "multi") {
+          const w = document.createElement("div");
+          w.className = "opts";
+          const cs = picks[cur] || [];
+          it.o.forEach((t, i) => {
+            const b = document.createElement("button");
+            b.className = "opt" + (cs.includes(i) ? " sel" : "");
+            b.innerHTML =
+              '<span class="dot sq"></span><span class="ltr">' +
+              L[i] +
+              "</span><span>" +
+              esc(t) +
+              "</span>";
+            b.onclick = () => {
+              const a = (picks[cur] || []).slice();
+              const k = a.indexOf(i);
+              if (k >= 0) a.splice(k, 1);
+              else a.push(i);
+              a.sort((x, y) => x - y);
+              picks[cur] = a.length ? a : null;
+              save();
+              render();
+            };
+            w.appendChild(b);
+          });
+          body.appendChild(w);
+          const h = document.createElement("div");
+          h.className = "hint";
+          h.textContent = "ممكن أكتر من إجابة صح — اختار كل الإجابات الصحيحة";
+          body.appendChild(h);
+        } else if (it.t === "mcq") {
           const w = document.createElement("div");
           w.className = "opts";
           it.o.forEach((t, i) => {
@@ -1618,7 +1117,14 @@
 
       const fmt = (x) => (Math.round(x * 100) / 100).toString();
       function ans(it, v) {
+        if (v === null || v === undefined) return "—";
+        if (it.t === "multi") return v.map((i) => it.o[i]).join(" | ");
         return it.t === "mcq" ? it.o[v] : v === 1 ? "True" : "False";
+      }
+      function isOk(it, v) {
+        if (it.t === "multi")
+          return Array.isArray(v) && v.length === it.a.length && v.every((x, i) => x === it.a[i]);
+        return v === it.a;
       }
       function finish() {
         done = true;
@@ -1631,7 +1137,7 @@
           right = 0;
         flat.forEach((it, k) => {
           total += it.w;
-          if (picks[k] === it.a) {
+          if (isOk(it, picks[k])) {
             score += it.w;
             right++;
           }
@@ -1656,7 +1162,7 @@
           flat.forEach((it, k) => {
             if (it.pi === pi) {
               c++;
-              if (picks[k] === it.a) s += it.w;
+              if (isOk(it, picks[k])) s += it.w;
             }
           });
           return p.name.split(" · ")[0] + ": " + fmt(s) + " / " + p.marks;
@@ -1680,7 +1186,7 @@
         $("review").innerHTML =
           flat
             .map((it, k) => {
-              const ok = picks[k] === it.a;
+              const ok = isOk(it, picks[k]);
               if (wrongOnly && ok) return "";
               return (
                 '<div class="rv ' +
@@ -1716,14 +1222,14 @@
       $("retry").onclick = () => start(exIdx, true);
       $("resetAll").onclick = () => {
         if (!confirm("متأكد إنك عايز تمسح التقدم في كل الامتحانات؟")) return;
-        store = { last: exIdx, ex: {} };
+        store = { last: EXAMS[exIdx].id, ex: {} };
         try {
           localStorage.removeItem(KEY);
         } catch (e) {}
         start(exIdx, true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      start(store.last >= 0 && store.last < EXAMS.length ? store.last : 0);
+      start(Math.max(0, EXAMS.findIndex((e) => e.id === store.last)));
 
       /* floating dust */
       (function () {
